@@ -1,0 +1,356 @@
+{
+  "date": "2026-11-29",
+  "weekday_zh": "周日",
+  "generated_at_cst": "2026-11-29 09:18:50 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 1 条高信噪比动态（GUI-RL 论文 0 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 1 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] GigaChat 4（37B/708B）混合架构发布与社区热议。",
+    "近期顶会关键节点提醒：AAAI 2027（1 天后 2026-11-30）、NeurIPS 2026（7 天后 2026-12-06）、ICLR 2027（17 天后 2026-12-16）。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Latent Space：GigaChat 4（37B/708B）混合架构发布与社区热议（1M 有效上下文）"
+  ],
+  "special_conference_banner": null,
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-gigachat-4-37b-and-708b-activity-822-ai-sage-s",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "GigaChat 4（37B/708B）混合架构发布与社区热议",
+      "title_en": "GigaChat 4 37B and 708B (Activity: 822): AI SAGE/Sber(?) released GigaChat 4: a compact GigaChat",
+      "one_line_pain": "针对超长上下文键值缓存开销过大的痛点，从头训练融合Gated Delta Net、MLA与DSA的双规模混合模型",
+      "metric_badges": [
+        {
+          "text": "1M 有效上下文",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "708B-A41B / 37B-A4B",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLaMA/comments/1y64uaj/gigachat_4_37b_and_708b/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "GigaChat 4 37B and 708B (Activity: 822): AI SAGE/Sber(?) released GigaChat 4: a compact GigaChat 4 37B A4B and MoE-scale GigaChat 4 708B A41B, trained from scratch with a hybrid architecture combining Gated Delta Net + MLA + DSA for reduced KV-cache and claimed effective 1M context. They published base, pre-/mid-training checkpoints, Hugging Face weights , and an 83-page technical report covering pretraining, RL, OPD, and reward/verification issues; reported evals put 708B A41B near DeepSeek V4 Flash 0731 and 37B A4B around Qwen 3.6 35B A3B, with agentic demos including MIDI generation, YouTube-to-YTP video creation, 3D model generation, and a browser OS prototype. Top technical discussion centers on feasibility and ecosystem details: commenters ask how a team can finance training a 700B -class model without obvious monetization, whether the linked llama.cpp PR came from the authors, and why the 37B model has a more restrictive license than prior MIT-licensed releases. Another thread questions why Chinese models still lead in benchmarks and what recipe differences—data, RL, synthetic pipelines, infra, or evaluation targeting—are preventing the gap from closing. \n Commenters questioned the feasibility of training a 708B-parameter model without obvious monetization, asking about the size of the team, training budget, and GPU access—especially given that the parent company is reportedly sanctioned. The technical concern is whether GigaChat had access to sufficient large-scale accelerator clusters for pretraining/fine-tuning at this parameter scale.",
+      "four_elements": {
+        "pain_point": "① 传统大模型在超长上下文（如百万级词元）推理时，键值缓存（KV-cache）显存占用随序列长度线性膨胀，导致长程智能体交互与长文档处理成本高、响应慢；同时开源界少见公开预训练与中期训练中间检查点的 700B 级从头训练模型。",
+        "mechanism": "② 从头训练两档混合专家（MoE）规模模型（37B 总参/4B 激活与 708B 总参/41B 激活），采用混合注意力架构，将 Gated Delta Net、MLA 与 DSA 组合使用以压缩键值缓存并宣称实现 1M 有效上下文（所给材料未展开 MLA 与 DSA 的具体层间配比及实现细节）；后训练阶段结合强化学习（RL）、OPD（原文未展开全称）以及奖励与验证流程，并开源基础模型、预训练/中期训练检查点及 83 页技术报告。",
+        "experiments_summary": "③ 所给新闻摘要仅给出定性接近关系：宣称 708B A41B 评测表现接近 DeepSeek V4 Flash 0731，37B A4B 接近 Qwen 3.6 35B A3B，并展示了 MIDI 生成、YouTube 转 YTP 视频、3D 模型生成及浏览器操作系统原型等智能体演示；具体基准名称、分项得分、评测分母（样本数或尝试次数）、卡数及随机种子数原文均未单列。",
+        "repro_and_reference": "④ 已公开 Hugging Face 权重、预训练/中期训练检查点及 83 页技术报告，且存在外部 llama.cpp 适配拉取请求（社区质疑是否由官方提交）。从头复现 708B 级模型需要超大规模算力集群，普通实验室完全不可行；仅基于 37B A4B 权重做微调或推理验证门槛相对可控，但需注意 37B 版本许可证较此前 MIT 协议更为严格，且所给材料未给出训练代码仓库链接。",
+        "experiment_rows": [],
+        "backbone_and_params": "从头训练的混合专家模型：GigaChat 4 37B A4B（总参 37B、激活 4B）与 GigaChat 4 708B A41B（总参 708B、激活 41B）",
+        "gpu_and_duration": "所给材料未单列（社区同时质疑受制裁背景下的大规模算力集群获取与训练预算）",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "值得读技术报告暂缓复现",
+        "verdict_reason": "该条目仅为二次新闻汇总，缺乏可核验的基准数字与消融细节，但公开预/中期检查点及涵盖 RL/OPD/奖励验证的 83 页报告对研究长上下文混合架构和后训练流程具有直接参考价值。",
+        "critique_points": [
+          "核心假设失效与泛化风险：模型依赖 Gated Delta Net、MLA 与 DSA 的混合压缩机制宣称实现 1M 有效上下文，但在超长程多跳检索、精确信息回溯或分布外长轨迹智能体任务中，状态压缩类机制常出现记忆衰减；所给材料仅列举 MIDI、3D 与浏览器原型等演示，缺乏针对长上下文有效长度的量化压力测试，需查阅技术报告核实其在真实长程任务下的退化边界。",
+          "基线公平性与口径缺失：材料仅笼统声称 708B A41B 接近 DeepSeek V4 Flash 0731、37B A4B 接近 Qwen 3.6 35B A3B，未披露具体基准清单、指标分母、采样次数与随机种子方差，也未说明训练词元总量与算力预算；且 37B A4B 在总参和激活参数上均略高于 35B A3B，仅凭定性转述无法排除评测提示词偏差或参数规模红利。",
+          "机制贡献与规模/数据混杂：该工作同时改动了底层混合架构（Gated Delta Net + MLA + DSA）、从头预训练/中期训练数据以及 RL/OPD 奖励验证流水线，所给材料未提供同数据、同算力预算下的架构消融实验；研究者在精读 83 页技术报告时，应重点核查是否存在受控对照实验，以区分混合架构本身与后训练配方各自的独立收益。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.1
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-qwen-code-desktop-v0-29-0",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen Code 桌面端 v0.29.0 更新",
+      "title_en": "Qwen Code Desktop v0.29.0",
+      "one_line_takeaway": "包含渠道测试修复、文档对齐及运行态后台代理基础改动，属于常规工程迭代版本。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.0",
+      "published_date": "2026-11-28",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2611-34777",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "全败组破解：长程智能体 RL 选项拼接",
+      "title_en": "When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL",
+      "one_line_takeaway": "针对长程智能体强化学习全零奖励组无梯度痛点，提出拼接学习者条件选项的破局方案。",
+      "url": "https://arxiv.org/abs/2611.34777",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34777"
+    },
+    {
+      "slug": "fold-gui-rl-2611-32993",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "解剖锚定与置信度校准临床建模",
+      "title_en": "Decision-Native Multimodal Clinical Modeling via Anatomical Grounding and Confidence Calibration",
+      "one_line_takeaway": "针对三维 CT 决策引入解剖定位与置信度校准，缓解自回归生成在医学场景的过度自信。",
+      "url": "https://arxiv.org/abs/2611.32993",
+      "published_date": "2026-11-24",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.32993"
+    },
+    {
+      "slug": "fold-gui-rl-2611-34852",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "DRBench Pro：深度研究基准",
+      "title_en": "DRBench Pro: A Knowledge-Centric Benchmark for Professional Deep Research Agents",
+      "one_line_takeaway": "提出面向专业深度研究智能体的知识中心评测基准，但与视觉或 GUI 控制关联较弱。",
+      "url": "https://arxiv.org/abs/2611.34852",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34852"
+    },
+    {
+      "slug": "fold-gui-rl-2611-34813",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "以代码解视觉：编码智能体视觉推理",
+      "title_en": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
+      "one_line_takeaway": "对比编码智能体与视频生成模型的视觉推理能力，揭示结构化代码在视觉理解上的优势。",
+      "url": "https://arxiv.org/abs/2611.34813",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34813"
+    },
+    {
+      "slug": "fold-vlm-infra-2611-34147",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "模型自主上下文管理机制研究",
+      "title_en": "Letting Models Manage Their Own Context: Where We Stand",
+      "one_line_takeaway": "对比框架强制压缩与模型自主决定上下文取舍，直击长程智能体记忆管理核心痛点。",
+      "url": "https://arxiv.org/abs/2611.34147",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34147"
+    },
+    {
+      "slug": "fold-vlm-infra-release-v0-29-0",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "通义 Qwen Code v0.29.0 发布",
+      "title_en": "Release v0.29.0",
+      "one_line_takeaway": "新增故障切换后中断回合的断点恢复能力，并支持网页端归档对话的本地即时检索。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.0",
+      "published_date": "2026-11-28",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2611-34079",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "WorldBridge：零散视角三维世界生成",
+      "title_en": "WorldBridge: Bridging Scattered Views for Coherent 3D World Generation",
+      "one_line_takeaway": "研究从无重叠或少重叠的零散图像生成连贯三维场景，偏重三维重建而远离智能体决策。",
+      "url": "https://arxiv.org/abs/2611.34079",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34079"
+    },
+    {
+      "slug": "fold-vlm-infra-harness-adapter",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "AsyncGRPO 训练的轻量智能体适配器",
+      "title_en": "Harness adapter",
+      "one_line_takeaway": "基于异步 GRPO 训练开源适配层，保持基准精度的同时减少约四成输出词元。",
+      "url": "https://x.com/yb2698/status/2126323962774945958",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-40",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen TypeScript SDK v0.1.40 发布",
+      "title_en": "SDK TypeScript Release v0.1.40",
+      "one_line_takeaway": "常规版本维护更新，仅同步打包最新版命令行工具，无核心架构或算法层面改动。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.40",
+      "published_date": "2026-11-28",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2611-34693",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "ShowNow：细粒度投机流式世界模型",
+      "title_en": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
+      "one_line_takeaway": "提出细粒度投机流式生成框架，降低交互式世界模型响应用户动作时的输入延迟。",
+      "url": "https://arxiv.org/abs/2611.34693",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34693"
+    },
+    {
+      "slug": "fold-vlm-infra-api-efficiency",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek 延迟工具加载优化缓存",
+      "title_en": "API efficiency",
+      "one_line_takeaway": "将新增工具定义追加至对话末尾以保留前缀缓存，提升智能体多轮调用时的接口效率。",
+      "url": "https://x.com/0xLogicrw/status/2126264363635953768",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2611-34756",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "长程智能体自适应同策略蒸馏框架",
+      "title_en": "Collect for Coverage, Replay with Evidence: Adaptive and Efficient On-Policy Distillation for Long-Horizon Agents",
+      "one_line_takeaway": "结合覆盖度采样与前缀回放，显著降低长程智能体在线同策略蒸馏的环境交互成本。",
+      "url": "https://arxiv.org/abs/2611.34756",
+      "published_date": "2026-11-25",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.34756"
+    },
+    {
+      "slug": "fold-gui-rl-2611-33457",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "以可玩性为反馈的智能体游戏开发",
+      "title_en": "Playfulness as Feedback for Agentic Game Development",
+      "one_line_takeaway": "将可玩性指标引入智能体自动生成游戏的闭环反馈，应用偏娱乐生成而非核心决策。",
+      "url": "https://arxiv.org/abs/2611.33457",
+      "published_date": "2026-11-24",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.33457"
+    },
+    {
+      "slug": "fold-vlm-infra-what-models-harness-do-you-use-for-ml-rl",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "ML 与 RL 实验智能体框架讨论",
+      "title_en": "What models/harness do you use for ML/RL research and experimentation? [D] (Activity: 43): The p",
+      "one_line_takeaway": "社区征集复杂博弈强化学习研究中的代码智能体使用经验，属于日常问答帖无新方法。",
+      "url": "https://www.reddit.com/r/MachineLearning/comments/1y6k7ds/what_modelsharness_do_you_use_for_mlrl_research/",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-a-more-skeptical-technical-point-was-that",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek 网页端配额收紧观察",
+      "title_en": "A more skeptical technical point was that DeepSeek had reportedly tightened UI/API quota behavio",
+      "one_line_takeaway": "针对配额传闻的反向观察，指出编辑按钮等交互受限情况，技术与科研参考价值较低。",
+      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/?ainews_item=87",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2611-32786",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "仿真代理条件下的机器人视频世界模型",
+      "title_en": "Simulator-as-Proxy World Model for Robot Manipulation",
+      "one_line_takeaway": "检验以显式仿真渲染为条件的机器人视频世界模型一致性，聚焦具身操作而非桌面交互。",
+      "url": "https://arxiv.org/abs/2611.32786",
+      "published_date": "2026-11-24",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.32786"
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-on-ascend",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek 通信库升级与昇腾适配",
+      "title_en": "DeepSeek on Ascend",
+      "one_line_takeaway": "DeepEP 升级至 2.6 并支持昇腾集群通信原语，同时推进 SM100 算子适配。",
+      "url": "https://x.com/teortaxesTex/status/2126209404601319535",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-one-technically-focused-benchmark-discussion",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "国产模型评测领先原因技术讨论",
+      "title_en": "One technically focused benchmark discussion asked why Chinese models still appear ahead in the ",
+      "one_line_takeaway": "社区探讨国产模型评测占优的训练配方与基础设施因素，缺乏实证数据与代码支撑。",
+      "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/?ainews_item=58",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-post-training-thesis",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "后训练范式观点与 Halo 竞赛",
+      "title_en": "Post-training thesis",
+      "one_line_takeaway": "行业观点认为开源模型可通过后训练低成本追平前沿，并附带百万算力竞赛动态。",
+      "url": "https://x.com/ClementDelangue/status/2126329405093867686",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

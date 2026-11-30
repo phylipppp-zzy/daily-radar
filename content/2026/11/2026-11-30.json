@@ -1,0 +1,92 @@
+{
+  "date": "2026-11-30",
+  "weekday_zh": "周一",
+  "generated_at_cst": "2026-11-30 09:18:16 CST",
+  "global_trend_summary": [
+    "今日各监控信源无命中核心高优阈值的论文或重大框架版本，总览页如实留空不凑数。"
+  ],
+  "highlights_top3": [],
+  "special_conference_banner": {
+    "slug": "aaai-2027",
+    "name": "AAAI 2027",
+    "ccf_grade": "A",
+    "headline": "🎯 AAAI 2027 放榜特刊窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/aaai-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "deterministic-verified",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "deterministic-verified",
+    "source_origin": "live_web"
+  },
+  "featured_items": [],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-other-open-releases",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "文心 5.5 Flash 开源 280B MoE 与 vLLM 投机解码",
+      "title_en": "Other open releases",
+      "one_line_takeaway": "开源百万上下文 14B 激活 MoE 模型并适配 vLLM 投机采样，均值接受超四词元。",
+      "url": "https://x.com/vllm_project/status/2125086905989730518",
+      "published_date": "2026-11-25",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-41",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "通义千问 TypeScript SDK v0.1.41 例行发布",
+      "title_en": "SDK TypeScript Release v0.1.41",
+      "one_line_takeaway": "例行更新内置命令行版本的小补丁发布，对多模态基建及智能体研究无实质增量。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.41",
+      "published_date": "2026-11-29",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-new-video-on-how-post-training-became-the",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "后训练成为 AI 进展核心与未来研究方向访谈视频",
+      "title_en": "New video on how post-training became the center of AI progress, the most important research…",
+      "one_line_takeaway": "探讨后训练成为核心驱动力及递归自我改进对研究范式的影响，适合了解领域宏观方向。",
+      "url": "https://bsky.app/profile/natolambert.bsky.social/post/3n3fan7a3is2a",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Bluesky AI Researchers",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-data-partnership",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "知乎与 DeepSeek 达成带溯源的内容检索合作",
+      "title_en": "Data partnership",
+      "one_line_takeaway": "知乎与 DeepSeek 推出带创作者署名和原文链接的检索合作，属于行业数据生态动态。",
+      "url": "https://x.com/ZhihuFrontier/status/2126212350470660562",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-some-encouraging-rumors-from-china",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "网传 DeepSeek 放开网页限额与算力恢复传闻",
+      "title_en": "Some encouraging rumors from China",
+      "one_line_takeaway": "基于社交媒体截图的未经证实算力与限额猜测传闻，缺乏官方依据与技术研究参考价值。",
+      "url": "https://www.reddit.com/r/DeepSeek/comments/1y63lvy/some_encouraging_rumors_from_china/",
+      "published_date": "2026-11-28",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

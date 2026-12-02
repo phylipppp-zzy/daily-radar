@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-02",
+  "weekday_zh": "周三",
+  "generated_at_cst": "2026-12-02 09:21:25 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 3 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 2 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] Ergo生态首发多精度权重、DSpark草稿模型及vLLM/SGL…；[VLM/RL底座] 亚马逊开源1.1T参数百万上下文代码智能体模型Ergo-1.0。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Latent Space：Ergo生态首发多精度权重、DSpark草稿模型及vLLM/SGLang推理适配（vLLM 301.9 tok/s/user）",
+    "• [VLM/RL底座] Latent Space：亚马逊开源1.1T参数百万上下文代码智能体模型Ergo-1.0（1.1T MoE / 55B激活 / 1M上下文）",
+    "• [GUI-RL] NUS Show Lab：PRFT：面向多模态推理蒸馏的前缀拒绝微调（4B +6.7% / 9B +4.7% 准确率）"
+  ],
+  "special_conference_banner": {
+    "slug": "aaai-2027",
+    "name": "AAAI 2027",
+    "ccf_grade": "A",
+    "headline": "🎯 AAAI 2027 放榜特刊窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/aaai-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-ecosystem-weights-ship-in-bf16-mxfp8-and-mxfp4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Ergo生态首发多精度权重、DSpark草稿模型及vLLM/SGLang推理适配",
+      "title_en": "Ecosystem : Weights ship in BF16, MXFP8 and MXFP4 with a DSpark draft model",
+      "one_line_pain": "针对超大模型首发部署难与解码慢问题，提供多精度量化权重、DSpark草稿模型及vLLM/SGLang推理适配",
+      "metric_badges": [
+        {
+          "text": "vLLM 301.9 tok/s/user",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "SGLang 76K tok/s/GPU",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://x.com/vllm_project/status/2127847623948439921",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Ecosystem : Weights ship in BF16, MXFP8 and MXFP4 with a DSpark draft model. vLLM reports 301.9 tok/s/user at batch size 1 on GB300 with Day-0 LoRA RL ( @vllm_project ). SGLang reports a 76K tok/s/GPU recipe on Vera Rubin ( @sgl_project ).",
+      "four_elements": {
+        "pain_point": "超大规模开源混合专家模型（元数据提示拆自 Amazon Ergo 1.1T-A55B 报道）在发布初期常面临显存占用过高、缺少主流推理引擎首发支持、单用户生成慢或高并发吞吐不足的问题，且往往难在发布当天直接跑通低秩微调强化学习（LoRA RL）流程。",
+        "mechanism": "本条为生态与推理适配快讯，未提出新算法，核心改动集中在推理部署三环：第一，权重侧同步提供 16 位脑浮点（BF16）与微缩放 8 位/4 位浮点（MXFP8、MXFP4）格式以降低显存与访存压力；第二，解码侧配套提供 DSpark 草稿模型，用于推测解码提速；第三，引擎侧由 vLLM 提供首日 LoRA 强化学习支持，由 SGLang 提供面向新硬件的高吞吐部署配方。",
+        "experiments_summary": "所给材料仅给出两条社区自报推理速度：vLLM 在 GB300 上、批大小为 1 且开启 Day-0 LoRA RL 时达到 301.9 tok/s/user；SGLang 在 Vera Rubin 硬件上报告 76K tok/s/GPU 的吞吐配方。模型参数规模仅在元数据来源标题中提及 1.1T-A55B，正文未单列两项测试各自采用的权重精度、是否启用 DSpark 草稿模型、输入输出长度、总卡数、并发规模、随机种子数以及量化/推测解码后的任务精度变化。",
+        "repro_and_reference": "所给材料未提供 GitHub 代码仓、Hugging Face 权重链接或具体配置脚本，仅提及 @vllm_project 与 @sgl_project 两个社区账号。两项指标依赖 GB300 与 Vera Rubin 旗舰新卡，普通实验室复现硬件门槛极高，且缺少完整测试口径，现阶段仅适合作为生态跟踪线索。",
+        "experiment_rows": [
+          {
+            "benchmark": "vLLM 推理速度报告",
+            "metric": "单用户生成速度",
+            "value": "301.9 tok/s/user",
+            "baseline_delta": "",
+            "setup_note": "GB300、batch size=1、Day-0 LoRA RL；权重精度、是否启用DSpark、序列长度与总卡数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "SGLang 推理吞吐报告",
+            "metric": "单卡吞吐",
+            "value": "76K tok/s/GPU",
+            "baseline_delta": "",
+            "setup_note": "Vera Rubin；并发数、权重精度、序列长度与总卡数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "正文原文未单列（元数据 split_from 显示来自 Amazon Ergo 1.1T-A55B 相关报道；另提及配套 DSpark 草稿模型，参数量未单列）",
+        "gpu_and_duration": "推理分别提及 GB300（vLLM）与 Vera Rubin（SGLang），卡数、训练用卡及耗时所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "生态快讯缺细节需补测",
+        "verdict_reason": "所给材料仅是简短新闻摘要，给出了 GB300 上 301.9 tok/s/user 与 Vera Rubin 上 76K tok/s/GPU 两个高速度数字，但缺失精度档位、序列长度、卡数与质量掉点等核心口径，无法据此判断真实工程收益。",
+        "critique_points": [
+          "MXFP8/MXFP4 低比特量化与 DSpark 草稿模型推测解码在长上下文、高熵生成或分布偏移任务上容易出现精度掉点或草稿接受率骤降，当前材料未给出任何质量评测与不同长度下的速度曲线，需在标准任务上补测精度损失与接受率。",
+          "vLLM 的 301.9 tok/s/user（GB300、batch size=1）与 SGLang 的 76K tok/s/GPU（Vera Rubin）所处硬件平台、吞吐分母（单用户延迟 vs 单卡总吞吐）及并发条件均不同，且缺少无基线对照与多次测量波动，无法横向比较，需统一硬件与输入输出长度做对照基准。",
+          "结果将新一代硬件（GB300/Vera Rubin）算力红利、MXFP8/MXFP4 量化、DSpark 推测解码与引擎内核优化混在单一速度数字中，未提供逐项消融，无法拆分算力升级与软件机制各自的贡献，需固定硬件逐一开关量化与草稿模型进行对照实验。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.6
+    },
+    {
+      "slug": "vlm-infra-amazon-releases-ergo-1",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "亚马逊开源1.1T参数百万上下文代码智能体模型Ergo-1.0",
+      "title_en": "Amazon releases Ergo-1",
+      "one_line_pain": "针对开源模型在超长程软件工程与代码智能体任务落后闭源的痛点，开源1.1T总参55B激活、百万上下文MoE模型",
+      "metric_badges": [
+        {
+          "text": "1.1T MoE / 55B激活 / 1M上下文",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "4/5代码智能体基准领先",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLaMA/comments/1yaabsc/amazon_releases_ergo10_11t_55b_active_moe_1m/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Amazon releases Ergo-1.0 (1.1T / 55B active MoE, 1M context) (Activity: 399): Amazon announced Ergo-1.0, a 1.1T -parameter MoE with 55B active parameters and 1M context, positioned as an open-weights agentic/software-engineering model. The benchmark chart shows Ergo leading 4/5 coding-agent benchmarks—AI SWE 65.4 , Ultra Long Horizon 20.5 , Code Quality 32.1 , FrontierSWE v2 31.5 —and placing second on DeepSWE at 74.2 , behind Kimi K3.1 Pro; weights are available on Hugging Face in MXFP4 626GB , MXFP8 1.17TB , and BF16 2.22TB , with SGLang/vLLM recipes linked in the post. Comments were mostly practical skepticism/humor about the enormous model size and consumer-GPU feasibility, e.g. joking about running the 2.22TB BF16 checkpoint on an RX580 or RTX 3060. One commenter noted the release was unexpected, reflecting surprise that Amazon released such a large ungated open-weights model. \n A commenter quotes Amazon’s claimed evaluation result: Ergo-1.0 allegedly “outperforms every open-weights model we tested” and also beats prior proprietary models named GPT-5.5 and Opus 4.8 . The post title’s specs imply a very large MoE system at 1.1T total parameters with 55B active per token and a 1M token context window, making it notable if the open-weight benchmark claims hold up.",
+      "four_elements": {
+        "pain_point": "开源权重模型在复杂软件工程、超长程多步交互与大型代码库维护任务上长期落后于头部闭源模型；同时，百万级上下文的代码智能体若采用稠密架构，单步推理算力与显存开销难以承受。",
+        "mechanism": "本条为社区快讯而非技术报告，未披露训练数据、强化学习环境或路由算法细节。已公开的架构与发布规格为：采用总参数 1.1T、每 token 激活 55B 的稀疏混合专家（MoE）结构以平衡知识容量与单步计算量；支持 100 万（1M）token 上下文窗口以容纳长程代码与智能体轨迹；权重无门控（ungated）开放，提供 4 位/8 位微缩放浮点（MXFP4 626GB、MXFP8 1.17TB）与 16 位脑浮点（BF16 2.22TB）三种格式及 SGLang/vLLM 部署方案。",
+        "experiments_summary": "材料转述官方评测图表给出 5 项代码智能体基准成绩，称 Ergo-1.0 在其中 4 项领先：AI SWE 65.4、Ultra Long Horizon 20.5、Code Quality 32.1、FrontierSWE v2 31.5；在 DeepSWE 上得 74.2，排第二（落后于 Kimi K3.1 Pro）。另有评论转述官方宣称其超过所测全部开源模型及 GPT-5.5、Opus 4.8。但原文未单列各基准指标分母（单次通过率还是多次尝试）、评测框架（harness）、步数与上下文预算、对照模型具体分数差、测试所用权重精度、评测卡数与随机种子数。",
+        "repro_and_reference": "文中称权重已发布至 Hugging Face（MXFP4 626GB、MXFP8 1.17TB、BF16 2.22TB）并附 SGLang/vLLM 推理方案，但所给材料未含实际链接，也未提及训练代码或数据开源。最小 MXFP4 权重即达 626GB，消费级显卡无法运行，仅推理复测就需要多卡高端数据中心节点，复现训练门槛极高。",
+        "experiment_rows": [
+          {
+            "benchmark": "AI SWE",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "65.4",
+            "baseline_delta": "",
+            "setup_note": "称领先；分母、尝试次数、评测框架、权重精度与预算原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Ultra Long Horizon",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "20.5",
+            "baseline_delta": "",
+            "setup_note": "称领先；分母、步数上限、评测框架与权重精度原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Code Quality",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "32.1",
+            "baseline_delta": "",
+            "setup_note": "称领先；评分器定义、分母与权重精度原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "FrontierSWE v2",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "31.5",
+            "baseline_delta": "",
+            "setup_note": "称领先；分母、评测框架与权重精度原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "DeepSWE",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "74.2",
+            "baseline_delta": "",
+            "setup_note": "排名第二，落后于 Kimi K3.1 Pro（具体分差未单列）；分母与评测口径原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Ergo-1.0：1.1T 总参数、55B 激活参数的混合专家（MoE）模型，1M 上下文",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "超大开源代码基座待核验",
+        "verdict_reason": "1.1T/55B 激活、1M 上下文且无门控开源并配套多精度权重，若 4/5 基准领先属实将极具分量；但目前仅为快讯转述，缺少技术报告、评测框架细节与独立复测，且 626GB 起步的部署门槛极高。",
+        "critique_points": [
+          "当前公布成绩集中在软件工程与代码智能体基准（AI SWE、DeepSWE、FrontierSWE v2 等），缺少跨领域泛化证据，且 626GB 的 MXFP4 与 1.17TB 的 MXFP8 量化权重在 1M 长上下文与 Ultra Long Horizon 任务中是否显著掉点未知，需补测不同精度档位与非代码任务的表现。",
+          "材料仅转述官方自报其胜过所测开源模型及 GPT-5.5、Opus 4.8（DeepSWE 以 74.2 落后 Kimi K3.1 Pro），但未公开各基线是否共用同一代码评测框架（harness）、最大交互步数、pass@k 口径与多种子方差，这些设定差异足以改变代码智能体排名，需由第三方在统一框架下复核。",
+          "Ergo-1.0 具备 1.1T 总参、55B 激活与 1M 上下文的巨大规模，且材料未披露任何训练配方或架构消融，现有信息无法区分其优势源于规模扩张（scaling）还是独特算法机制，需待技术报告发布后核查同规模受控消融实验。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.1
+    },
+    {
+      "slug": "gui-rl-2611-37223",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl"
+      ],
+      "lab_tags": [
+        "lab-nus"
+      ],
+      "institution_tags": [
+        "NUS Show Lab",
+        "Show Lab"
+      ],
+      "title_zh": "PRFT：面向多模态推理蒸馏的前缀拒绝微调",
+      "title_en": "PRFT: Prefix Rejection Fine-Tuning for Multimodal Reasoning Distillation",
+      "one_line_pain": "针对复杂图表蒸馏中教师尾部死循环导致RFT丢弃有效轨迹痛点，改用单步前缀探测筛选并截除冗余尾部做监督",
+      "metric_badges": [
+        {
+          "text": "4B +6.7% / 9B +4.7% 准确率",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "思考Token压缩 1.97x-2.25x",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Binjie Zhang",
+        "Jiahao Tang",
+        "Alex Jinpeng Wang",
+        "Mike Zheng"
+      ],
+      "published_date": "2026-11-27",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2611.37223",
+      "url_pdf": "https://arxiv.org/pdf/2611.37223",
+      "url_arxiv_html": "https://arxiv.org/html/2611.37223",
+      "url_github": "https://github.com/showlab/prft",
+      "url_hf": "https://huggingface.co/papers/2611.37223",
+      "arxiv_id": "2611.37223",
+      "doi": "",
+      "github_stars": 0,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "In multimodal reasoning distillation, post-training methods such as supervised fine-tuning (SFT) enable a student vision-language model (VLM) to learn stronger reasoning capabilities from a teacher model. However, on complex figures, teacher trajectories decouple visual deduction from text termination: the teacher resolves key visual cues early in the reasoning prefix, whereas fine-grained visual ambiguities trigger repetitive self-checking in the tail until hitting the token limit. Because standard SFT selects and supervises trajectories at the endpoint, filtering by final answers (as in rejection fine-tuning, RFT) discards valid teacher prefixes whenever rollouts fail to finish, while full-trace supervision forces the student to imitate repetitive tail loops. To address both limitations, we propose Prefix Rejection Fine-Tuning (PRFT), a simple and general prefix-supervised SFT framework built on two core designs. First, Prefix Reward probes cached teacher prefix states in a single step to rescue unfinished trajectories whose early deduction already points to the correct answer. Second, Prefix Credit Assignment supervises only the informative reasoning prefix, removes the repetitive tail, and appends a clean stop-and-answer transition. Across student scales, in-domain and out-of-domain scientific VQA splits, and zero-shot external chart and math benchmarks, PRFT improves student natural accuracy over standard RFT by +6.7% on Qwen3.5-4B (68.0% -> 74.7%) and +4.7% on Qwen3.5-9B (70.8% -> 75.5%) while cutting thinking tokens by roughly half (1.97x-2.25x), outperforming existing SFT variants and online reinforcement learning baselines.",
+      "four_elements": {
+        "pain_point": "在复杂科学图表（密集坐标轴、重叠曲线、细微符号）的多模态推理蒸馏中，教师模型往往在前段推理前缀就已完成关键视觉识别，但后段会陷入反复自我核验的死循环，直到撞上最大长度限制而无法给出最终答案。按终点答案过滤的传统拒绝微调（RFT）因此丢弃近一半训练题，而保留下来的轨迹又带着冗长尾部，逼着学生模型学会啰嗦且容易死循环的推理方式。",
+        "mechanism": "方法把轨迹筛选和损失监督都从终点前移到推理前缀：第一步（前缀奖励，Prefix Reward）对教师模型缓存的前缀状态做单步分支探测，直接检验早期前缀是否已经足以导出正确答案，从而救回传统 RFT 丢弃的未完成轨迹；第二步（前缀信用分配，Prefix Credit Assignment）仅在含有效推导信息的前缀上计算监督微调损失，屏蔽并剔除后段重复自检尾部，再拼接干净的停止并作答过渡段，使学生学会简洁推理与干脆收尾。需注意，所给正文在 3.2 节截断，前缀切分点如何定位以兼顾完整中间步骤的具体规则未在片段中给出。",
+        "experiments_summary": "摘要与引言报告了 Qwen3.5-4B 与 Qwen3.5-9B 学生模型在 VeriSciQA 域内/域外划分及零样本外部基准（MathVista、ChartQA、MathVision）上的综合结果：相比标准 RFT，PRFT 在 4B 上将自然准确率绝对提升 6.7 个百分点（68.0% -> 74.7%），在 9B 上绝对提升 4.7 个百分点（70.8% -> 75.5%），同时将思考 token 数压缩 1.97x-2.25x，并称优于无过滤 SFT、其他 SFT 变体及在线强化学习基线（GRPO、DAPO）。但所给片段未单列该汇总指标的分母与聚合方式（宏平均还是样本平均、是否单次采样）、各子基准分项成绩、学生训练对应的具体教师模型、训练卡数与随机种子数。",
+        "repro_and_reference": "已公布 GitHub 仓库（showlab/prft）与 Hugging Face 论文页，学生模型为 4B/9B 级开源视觉语言模型，整体属于离线 SFT 蒸馏路线，学术界具备复现条件。但片段缺少 3.2 节前缀探测步长、缓存开销及训练卡数时长，复现前需核对仓库是否完整提供前缀探测脚本与数据构建流程。",
+        "experiment_rows": [
+          {
+            "benchmark": "综合评测（VeriSciQA及外部Chart/Math零样本）",
+            "metric": "自然准确率（Natural Accuracy）",
+            "value": "74.7%（Qwen3.5-4B）",
+            "baseline_delta": "+6.7个百分点（vs 标准RFT 68.0%）",
+            "setup_note": "汇总跨VeriSciQA域内/域外与MathVista/ChartQA/MathVision；思考token压缩1.97x-2.25x；分母口径、分项分数、卡数与种子数原文片段未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "综合评测（VeriSciQA及外部Chart/Math零样本）",
+            "metric": "自然准确率（Natural Accuracy）",
+            "value": "75.5%（Qwen3.5-9B）",
+            "baseline_delta": "+4.7个百分点（vs 标准RFT 70.8%）",
+            "setup_note": "同上；分母口径、具体教师来源、卡数与种子数原文片段未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "教师分析涵盖 Qwen3.5-9B / 27B / 35B-A3B 与 InternVL2-26B；学生蒸馏评测采用 Qwen3.5-4B 与 Qwen3.5-9B（学生训练具体所用教师在所给片段未单列）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "痛点精准值得精读复现",
+        "verdict_reason": "将多模态蒸馏失败归因于早期视觉推导与尾部文本终止解耦切中真实痛点，在 4B/9B 上同时取得 +6.7/+4.7 个百分点提升与约 2 倍思考长度压缩；但当前片段缺少 3.2 节切分细则、分项基准与算力/种子口径，精读全文时需重点核查。",
+        "critique_points": [
+          "PRFT 依赖“视觉推导在前缀即已完成、尾部主要是无效复读”的假设，但面对需要反复回看图像或多步自我纠错的难题，单步前缀探测可能过早截断有效回溯；需在多步纠错难题子集以及 MathVista、ChartQA、MathVision 等外部基准的分项结果上检验泛化与上限变化。",
+          "前缀探测救回了大量标准 RFT 丢弃的难题，使 PRFT 实际使用的训练题覆盖面与教师探测算力高于标准 RFT，且片段未交代与 GRPO、DAPO 对比时是否对齐总采样/训练算力预算，也缺少多种子方差与自然准确率的判分口径；需补充等数据量、等算力与多种子对照。",
+          "框架同时引入“前缀奖励救回未完成难题”和“前缀信用分配删尾加收尾过渡”两项改动，所给片段未呈现拆解消融，无法区分收益主要源于难题样本扩容还是去冗余监督；需在固定基座与题集下分别消融这两步并与放宽教师长度上限的 RFT 对照。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 5.8
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-2611-41862",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Sampler Replay：解决RLVR训推不一致问题",
+      "title_en": "Sampler Replay: Train The Sampler Not The Trainer in Reinforcement Learning with Verifiable Rewards",
+      "one_line_takeaway": "直击RLVR训练与推理采样器失配痛点，提出反常规的采样器回放策略。",
+      "url": "https://arxiv.org/abs/2611.41862",
+      "published_date": "2026-11-30",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.41862"
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-open-sources-production-grade-in",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek开源昇腾生产推理代码报道",
+      "title_en": "DeepSeek Open-Sources Production-Grade Inference Code for Huawei Ascend: China’s Domestic AI Com",
+      "one_line_takeaway": "与DeepInfer同源的社区热帖搬运，聚焦国产算力推理生态进展。",
+      "url": "https://www.reddit.com/r/DeepSeek/comments/1ya2du5/deepseek_opensources_productiongrade_inference/",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2611-39694",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "共享潜变量突破循环Transformer KV缓存瓶颈",
+      "title_en": "Breaking the KV Cache Bottleneck in Looped Transformers with Shared Token Latents",
+      "one_line_takeaway": "利用共享Token潜变量消除循环Transformer随递归深度线性增长的KV缓存。",
+      "url": "https://arxiv.org/abs/2611.39694",
+      "published_date": "2026-11-29",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.39694"
+    },
+    {
+      "slug": "fold-vlm-infra-2611-41446",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "ReSQue：流式视频MLLM的KV缓存压缩方法",
+      "title_en": "ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression",
+      "one_line_takeaway": "提出代表性代理查询机制，解决流式视频理解中未知未来提问下的KV压缩。",
+      "url": "https://arxiv.org/abs/2611.41446",
+      "published_date": "2026-11-30",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.41446"
+    },
+    {
+      "slug": "fold-vlm-infra-meet-dr-tulu-2-an-open-4b-deep-research-a",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "开源4B深度研究智能体DR Tulu 2发布",
+      "title_en": "Meet DR Tulu 2, an open 4B deep research agent trained with our new DR-Anything framework in…",
+      "one_line_takeaway": "基于DR-Anything模拟搜索环境训练，10项基准均分大幅领先同类模型。",
+      "url": "https://bsky.app/profile/ai2.bsky.social/post/3n3moaguc2t25",
+      "published_date": "2026-12-01",
+      "venue_or_source": "Bluesky AI Researchers",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2611-39519",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "简洁高效的全模态大模型Token压缩方法",
+      "title_en": "Omni-modal Compression can be Surprisingly Simple",
+      "one_line_takeaway": "针对全模态大模型音视频Token过长问题，提出极简有效的推理压缩方案。",
+      "url": "https://arxiv.org/abs/2611.39519",
+      "published_date": "2026-11-29",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.39519"
+    },
+    {
+      "slug": "fold-vlm-infra-kernels-and-decoding",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vLLM v0.34.0发布GPU原生后缀解码",
+      "title_en": "Kernels and decoding",
+      "one_line_takeaway": "vLLM新版引入GPU原生后缀解码，高并发吞吐较Arctic提升至1.33倍。",
+      "url": "https://x.com/vllm_project/status/2127556982983049541",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2611-37149",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "RELAY：多模态多智能体推理早停与视觉接力",
+      "title_en": "RELAY: Readout-Driven Early Stopping and Visual Relay for Multimodal Multi-Agent Reasoning",
+      "one_line_takeaway": "通过读出驱动早停与视觉接力，解决多模态多智能体固定链路冗余开销。",
+      "url": "https://arxiv.org/abs/2611.37149",
+      "published_date": "2026-11-27",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.37149"
+    },
+    {
+      "slug": "fold-vlm-infra-2611-38385",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "紧凑MoE模型揭示代码智能体框架交互差异",
+      "title_en": "What Compact MoE Models Reveal About Coding Harnesses",
+      "one_line_takeaway": "实证分析同一紧凑MoE在不同代码框架下的成败差异，揭示框架适配关键。",
+      "url": "https://arxiv.org/abs/2611.38385",
+      "published_date": "2026-11-28",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.38385"
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-deepinfer-on-ascend",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek开源昇腾推理引擎DeepInfer",
+      "title_en": "DeepSeek DeepInfer on Ascend",
+      "one_line_takeaway": "开源华为昇腾950DT生产级推理代码，支持超长上下文与高吞吐部署。",
+      "url": "https://x.com/ZhihuFrontier/status/2127781107265617959",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-r-pocketrl-training-a-7b-language-model-w",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "PocketRL：单张5090跑通7B模型强化学习",
+      "title_en": "[R] PocketRL: Training a 7B Language Model with Reinforcement Learning on One RTX 5090 (Activity",
+      "one_line_takeaway": "提出基于激活低秩基的ActGRA方法，实现单卡消费级显卡RLVR训练。",
+      "url": "https://www.reddit.com/r/MachineLearning/comments/1y9h20n/r_pocketrl_training_a_7b_language_model_with/",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2611-37247",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "精简MoT机器人策略网络中的冗余专家连接",
+      "title_en": "Less Fusion, Same Action: Revisiting Redundant Connectivity in Mixture-of-Transformer based Robot Policy Models",
+      "one_line_takeaway": "实证探讨混合Transformer机器人策略模型的跨层专家连接冗余问题。",
+      "url": "https://arxiv.org/abs/2611.37247",
+      "published_date": "2026-11-27",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.37247"
+    },
+    {
+      "slug": "fold-gui-rl-2611-38796",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "TeleMedBench：交互式在线问诊智能体基准",
+      "title_en": "TeleMedBench: Evaluating Clinical Agents in Interactive Online Consultations",
+      "one_line_takeaway": "构建多轮工具调用医疗问诊评测基准，属垂直领域常规评测集工作。",
+      "url": "https://arxiv.org/abs/2611.38796",
+      "published_date": "2026-11-28",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.38796"
+    },
+    {
+      "slug": "fold-vlm-infra-how-gemini-4-put-google-deepmind-back-at",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepMind访谈：Gemini 4工程能力演进",
+      "title_en": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+      "one_line_takeaway": "播客访谈节目，介绍Gemini 4解决真实工程任务的理念与演示概览。",
+      "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+      "published_date": "2026-12-01",
+      "venue_or_source": "Latent Space",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2611-41771",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "基于世界模型的感知型足式机器人运动训练",
+      "title_en": "Terrain-Grounded Imagination: A Recipe for Training Perceptive Legged Locomotion through a World Model",
+      "one_line_takeaway": "足式机器人地形感知与世界模型强化学习方案，与当前关注方向较远。",
+      "url": "https://arxiv.org/abs/2611.41771",
+      "published_date": "2026-11-30",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.41771"
+    },
+    {
+      "slug": "fold-vlm-infra-openai-and-aws-expand-partnership-at-re-i",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI与AWS宣布扩大合作",
+      "title_en": "OpenAI and AWS expand partnership at re:Invent",
+      "one_line_takeaway": "商业合作公告，聚焦企业网络防御与AI落地，缺乏具体技术细节。",
+      "url": "https://openai.com/index/openai-aws-reinvent-2026",
+      "published_date": "2026-12-01",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-takeaways-from-practicing-incident-investiga",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "METR分享模型事故调查演练经验",
+      "title_en": "Takeaways from practicing incident investigation",
+      "one_line_takeaway": "安全治理与事故排查演练总结，与GUI智能体强化学习关联较弱。",
+      "url": "https://metr.org/notes/2026-12-01-takeaways-from-practicing-incident-investigation/",
+      "published_date": "2026-12-01",
+      "venue_or_source": "METR",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-how-canva-competes-in-the-ai-era-models-eval",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Canva的AI竞争策略：模型、评测与MCP",
+      "title_en": "How Canva Competes in the AI Era: Models, Evals & MCP",
+      "one_line_takeaway": "剖析Canva通过自研图像模型、持续用户评测与MCP接入构建产品壁垒。",
+      "url": "https://latent.space/p/canva/",
+      "published_date": "2026-11-30",
+      "venue_or_source": "Latent Space",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2611-41292",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Eureka：面向公众的Lean形式化证明服务",
+      "title_en": "Eureka: Lean Proofs as a Public Research Service",
+      "one_line_takeaway": "基于超算与开源模型搭建Lean自动定理证明公共服务，属垂直工具应用。",
+      "url": "https://arxiv.org/abs/2611.41292",
+      "published_date": "2026-11-30",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.41292"
+    },
+    {
+      "slug": "fold-vlm-infra-benchmark-reliability",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "基于困惑度残差评估后训练质量的讨论",
+      "title_en": "Benchmark reliability",
+      "one_line_takeaway": "社区探讨用困惑度残差近似衡量后训练质量，方法尚存争议且较早期。",
+      "url": "https://x.com/nrehiew_/status/2127502221768372717",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

@@ -1,0 +1,931 @@
+{
+  "date": "2026-12-05",
+  "weekday_zh": "周六",
+  "generated_at_cst": "2026-12-05 09:19:28 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 6 条高信噪比动态（GUI-RL 论文 4 篇、OSSL/OOD 论文 1 篇、开源与业界前沿 1 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] SGLang 1.0：接口收紧与 Rust 服务栈；[GUI-RL] 让电脑操作智能体真正看屏幕的接地策略学习。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] sgl-project：SGLang 1.0：接口收紧与 Rust 服务栈（单 GPU 吞吐 +59%）",
+    "• [GUI-RL] 让电脑操作智能体真正看屏幕的接地策略学习（OSWorld-Verified成功率）",
+    "• [GUI-RL] 中央凹式宽深视觉测试时缩放用于GUI定位（ScreenSpot-Pro +18.47）"
+  ],
+  "special_conference_banner": {
+    "slug": "aaai-2027",
+    "name": "AAAI 2027",
+    "ccf_grade": "A",
+    "headline": "🎯 AAAI 2027 放榜特刊窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/aaai-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "deepseek-backup",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "deepseek-backup",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-sgl-project-sglang-v1-0-0",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "sgl-project"
+      ],
+      "title_zh": "SGLang 1.0：接口收紧与 Rust 服务栈",
+      "title_en": "sgl-project/sglang v1.0.0",
+      "one_line_pain": "0.5 里被静默忽略或改写的非法配置与请求，在 1.0 改为启动即报错、入口即 4xx，并换掉旧网关",
+      "metric_badges": [
+        {
+          "text": "单 GPU 吞吐 +59%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "首 token 快 36–49%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_and_weights",
+      "openness_label": "代码+权重已开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：2x H200",
+      "authors": [
+        "sgl-project"
+      ],
+      "published_date": "2026-12-04",
+      "venue_or_source": "GitHub Release (v1.0.0)",
+      "url_primary": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/sgl-project/sglang",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "Apache-2.0 / MIT",
+      "corroborating_sources": [],
+      "abstract_en": "# SGLang v1.0.0\r\nSGLang 1.0 consolidates the capabilities developed through the 0.5 series and begins the 1.x line with clearer rules for compatibility and upgrades.\r\n**What changes when you upgrade**\r\n* **Unsupported settings are rejected.** Settings that SGLang adjusted or ignored with a warning in 0.5 now fail at startup or with a 4xx, for the cases fixed in this release.\r\n* **A cleaner interface.** The options deprecated in 0.5 are removed, and admin routes need their own key.\r\n* **Invalid requests get a 4xx.** In the cases fixed in this release, they are rejected at the entry point instead of failing later or crashing.\r\n**What's new**\r\n* **One router, and a Rust serving stack.** sgl-router 0.1.0 replaces sgl-model-gateway; the experimental Rust frontend server covers nearly all of the HTTP API.\r\n* **Faster serving.** Up to 59% more throughput per GPU for DeepSeek-V4.1-Flash PD on GB300, and up to 49% faster first tokens with long shared prefixes.\r\n* **More models and platforms.** 12 new models including Kimi-K3.1-Pro and ERNIE-5.5-Flash, Cambricon MLU support, broader T-Head SAIL PPU support, and DeepSeek-V4-Flash on one 16 GB consumer GPU (with 62 GB of RAM) through Paged Experts.\r\nUpgrading from 0.5 may require changes to launch commands; see Upgrading from 0.5 below.\r\n# What's in 1.0\r\n1835 PRs from 418 contributors.\r\n## What changes when you upgrade\r\n* **Unsupported settings are rejected.** In the cases fixed in this release, a setting SGLang cannot honor now stops the server, or fails the request, with an error that names the setting, where 0.5 adjusted or ignored it (#50546, #50299, #49756).\r\n* **A cleaner interface.** Flags, choice values and environment variables deprecated during 0.5 are removed, and using one stops startup with an error that names its replacement, or says that the option had no effect and can be dropped (#51074).\r\n* **Locked-down admin routes.** Administrative routes require `--admin-api-key`, and `--api-key` alone no longer unlocks them. Credentials stay out of logs and server info (#49896, #48518, #49761).\r\n* **Invalid requests get a 4xx.** In the cases fixed in this release, they are rejected at the entry point instead of failing later or crashing (#50709, #49758, #49759, #49475, #50753).\r\n## New in the serving stack\r\n* **One router.** sgl-router 0.1.0 is the first versioned release of the Rust router that distributes requests across SGLang workers, including PD-disaggregated deployments. It is on PyPI as `sgl-router` and on Docker Hub as `lmsysorg/sgl-router:v0.1.0`, and the SGLang Docker images ship it. It replaces the legacy sgl-model-gateway, which is removed from the repository (#50076, #49727, #50643, #50671, #50732).\r\n* **Leaner kernel packages.** FA3 and FlashMLA now ship as their own wheels (`sgl-fa3`, `sgl-flash-mla`), `sglang-kernel` no longer bundles `triton_kernels`, and `flash-attn-4` is no longer installed by default (#50260, #49662, #48789, #48829).\r\n* **Extension points for out-of-tree code.** Platforms and plugins can add kernels, attention and linear-attention backends, MoE expert executors, KV cache dtypes, weight transports and HiCache storage backends without patching SGLang (#38749, #47234, #41635, #49717, #48433, #50370).\r\n* **Rust serving stack (experimental).** The Rust frontend server (`sglang-server`) now covers nearly all of the Python server's HTTP API: OpenAI chat and completions, `/v1/responses`, the Anthropic Messages API, Ollama, score, embeddings and rerank, sessions, admin and weight-update routes, and HTTP/2. It is experimental and off by default; set `SGLANG_RUST_SERVER=1` to try it (#49735, #49744, #49748, #50401). For supported models, chat rendering and multimodal preprocessing run in Rust through `sglang-processor` (#46291, #47119, #49392), and the Python and Rust servers read every route's auth level from one shared table (#50559).\r\n* **Unified memory pool (experimental).** For hybrid Mamba/GDN and SWA models, `--enable-unified-memory` replaces the fixed split between the KV and state pools with one buffer shared between them, so capacity follows the workload (#48012, #49966, #49913).\r\n## Reliability\r\n* **Fixes from release testing.** Speculative decoding near the context length no longer writes into another request's entry (#52926, #53185, #53339), and repeated or retried memory release and resume requests no longer stop the scheduler (#51398).\r\n* **Streaming tool calls.** Every tool-call parser is now tested at streaming chunk boundaries, and the fixes that came out of it stop tool calls from being dropped or merged mid-stream in several parsers; a few parsers still have known gaps (#50609, #50615, #36691, #41039, #43544).\r\n## Performance\r\n* DeepSeek-V4.1-Flash PD serving on GB300 delivers up to 59% more throughput per GPU on agentic multi-turn traffic (#46812).\r\n* DeepSeek-V4.1-Flash reaches the first token 36% to 49% sooner on 4x B300 with long shared prefixes (#48928).\r\n* Qwen3-235B FP8 with TP 4 on MI325X more than doubles output throughput at low concurrency, now that the AITER CK blockscale GEMM is the default on MI300-series GPUs (#43815).\r\n* Gemma-4 on H200 can keep its KV cache in FP8 (opt-in), holding twice as many tokens for up to 25% more output throughput (#46965).\r\n* Multi-LoRA serving with pipeline parallelism gets 5.6x the output throughput on Llama-3.1-70B across 2x H200 (#45951).\r\n* Paged Experts can now page experts from disk, so DeepSeek-V4-Flash (a 167 GB checkpoint) serves at about 14 tok/s on one 16 GB RTX 5070 Ti with 62 GB of RAM (#49195, #48642).\r\n## New models and hardware\r\n| Model | Type | Cookbook |\r\n|---|---|---|\r\n| Kimi-K3.1-Pro | LLM / VLM | [link](https://docs.sglang.io/cookbook/autoregressive/Moonshotai/Kimi-K3.1-Pro) |\r\n| ERNIE-5.5-Flash | LLM / VLM | [link](https://docs.sglang.io/cookbook/autoregressive/Baidu/ERNIE-5.5-Flash) |\r\n| LFM3 (text, VL, Audio, Omni) | LLM / VLM | [link](https://docs.sglang.io/cookbook/autoregressive/LiquidAI/LFM3) |\r\n| Unlimited-OCR-2 | LLM / VLM | [link](https://docs.sglang.io/cookbook/autoregressive/Baidu/Unlimited-OCR-2) |\r\n| Flint | LLM / VLM | [link](https://docs.sglang.io/cookbook/autoregressive/Recursive/Flint) |\r\n| DaisyRose-27B | LLM / VLM | [link](https://docs.sglang.io/cookbook/autoregressive/RadixArk/DaisyRose-27B) |\r\n| MiniMax-H3-Image | Diffusion | [link](https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3-Image) |\r\n| HiDream-O1-Image | Diffusion | [link](https://docs.sglang.io/cookbook/diffusion/HiDream/HiDream-O1-Image) |\r\n| Pika-H3-Flex | Diffusion | [link](https://docs.sglang.io/cookbook/diffusion/MiniMax/MiniMax-H3#pika-h3-flex-six-step-adapters) |\r\n| Praxis-1 | VLA | [link](https://docs.sglang.io/cookbook/vla/Runway/Praxis-1) |\r\n| Nemotron-3-Embed | Embedding | |\r\n| Xing4.0 | LLM / VLM | |\r\n* SGLang now runs on Cambricon MLUs, with initial platform support (#45149).\r\n* T-Head SAIL PPU support now covers MLA models, with FA3 and FlashMLA attention backends, MTP/EAGLE speculative decoding and CUDA graphs (#45946).\r\n## What to expect from 1.x\r\n* **A silent override is a bug.** When SGLang cannot honor a setting the user specified explicitly, it should reject the setting rather than replace or ignore it without notice. A case where this still happens is a bug.\r\n* **Deprecation before removal.** In 1.x, a documented flag, environment variable, HTTP route or `Engine` API is not removed or renamed unless an earlier 1.x release has deprecated it with a warning. Experimental features are not covered.\r\n* **Experimental features are labeled.** A new feature can be released as experimental. Before it leaves that state, it needs test coverage, and the change is announced in the release notes. The Rust frontend server is one example: it is off by default and experimental in 1.0.\r\nA written compatibility policy, still to come, will build on these rules and specify which interfaces are stable, which are experimental, and how long a deprecated interface remains supported.\r\n# Upgrading from 0.5\r\n## Install\r\n| Platform | Command |\r\n|---|---|\r\n| NVIDIA (CUDA 13) | [`docker pull lmsysorg/sglang:v1.0.0`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v1.0.0) |\r\n| AMD MI35x | [`docker pull lmsysorg/sglang:v1.0.0-rocm10-mi35x`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v1.0.0-rocm10-mi35x) |\r\n| AMD MI30x | [`docker pull lmsysorg/sglang:v1.0.0-rocm10-mi30x`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v1.0.0-rocm10-mi30x) |\r\n| Intel GPU | [`docker pull lmsysorg/sglang:v1.0.0-xpu`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v1.0.0-xpu) |\r\n| Intel CPU | [`docker pull lmsysorg/sglang:v1.0.0-xeon`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v1.0.0-xeon) |\r\n| Arm CPU | [`docker pull lmsysorg/sglang:v1.0.0-arm64-cpu`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v1.0.0-arm64-cpu) |\r\n| Google TPU7x (TorchTPU) | [`docker pull lmsysorg/sglang:v0.1.0-tpu`](https://hub.docker.com/r/lmsysorg/sglang/tags?name=v0.1.0-tpu) |\r\n| PyPI | `uv pip install -U \"sglang==1.0.0.*\"` |\r\nFixes to 1.0.0 may be released as post releases, such as `1.0.0.post1`; the PyPI command above installs or upgrades to the latest one. On NVIDIA GPUs, the PyPI package needs a CUDA 13 driver and a CUDA toolkit 13.0 or newer on the system. The Docker images need only the driver.\r\n## Breaking changes\r\n### Check these first\r\n* **Flags, choice values and environment variables deprecated in 0.5.x are removed.** A launch command or YAML `--config` that still uses a removed flag stops at startup and names the replacement, or says the option had no effect and can be dropped. In the Python API, `Engine(...)` rejects only removed fields and option values; `disable_cuda_graph`, for example, is still a field. The old names of renamed environment variables and the legacy `SGL_` prefix also stop startup: #51074, #48994, #47804\r\n| Removed | Use instead |\r\n|---|---|\r\n| `--disable-cuda-graph` | `--disable-decode-cuda-graph --disable-prefill-cuda-graph` |\r\n| `--dp-size --enable-dp-attention` | `--attn-dp-size ` |\r\n| `--monokernel-backend amd` / `--monokernel-backend msa` | `--enable-amd-monokernel` / `--enable-nvidia-megakernel` |\r\n| `--enable-flashinfer-allreduce-fusion` | `--flashinfer-allreduce-fusion-backend auto` |\r\n| `--disable-fast-image-processor` | `--image-processor-backend pil` |\r\n| `--disable-outlines-disk-cache`, `--show-time-cost`, `--triton-attention-reduce-in-fp32` | Drop the flag |\r\n| Attention backend values `nsa` / `compressed` / `tokenspeed_mla` | `dsa` / `dsv4` / `cutedsl_mla` |\r\n| `--moe-a2a-backend flashinfer` | `--moe-a2a-backend flashinfer_nvlink_one_sided` |\r\n| `--tool-call-parser qwen25` / `glm45` | `qwen` / `glm` |\r\n| `SGLANG_Q35MF_*` environment variables | `SGLANG_OPT_*` |\r\n* **Admin endpoints require an admin key.** Weight updates, LoRA load / unload, profiling, `/set_internal_state`, `/configure_logging`, `/pause_generation`, `/pd_role_switch`, the HiCache storage-backend controls and similar endpoints return 403 unless the server is started with `--admin-api-key` (or `SGLANG_ADMIN_API_KEY`), and they accept only that key; `--api-key` alone no longer unlocks them. `/flush_cache` and `/abort_request` are unchanged: #49896\r\n* **Invalid environment variable values stop startup** instead of falling back to the default with a warning; an empty value on a boolean, integer, float or JSON variable reads as unset. About 40 environment variables that only restated the GPU architecture are deleted, and the code now checks the architecture: #50546, #48399, #49189\r\n* **SGLang Model Gateway is removed.** `sgl-model-gateway/` is removed from the repository; earlier releases of the `sglang-router` package remain on PyPI. Use sgl-router instead (PyPI `sgl-router`, Docker Hub `lmsysorg/sgl-router`), which the SGLang Docker images now ship. The sgl-router in the SGLang v1.0.0 images rejects gateway-only flags with their replacement; the sgl-router 0.1.0 package on PyPI does not include that check. Some sgl-model-gateway features are not yet available in sgl-router. The deprecated `data_parallel_rank` request field is removed; use `routed_dp_rank`: #50671, #50732, #50643, #50076, #50176, #50584, #50604\r\n### Other changes\r\n* **`--moe-runner-backend triton_kernel` is removed.** With `auto`, gpt-oss BF16 now uses `triton`, gpt-oss MXFP4 on SM90 uses `flashinfer_mxfp4`, and MXFP4 below SM90 dequantizes experts to BF16 under `triton`: #49660\r\n* **PD multiplexing is removed**, along with `--enable-pdmux`, `--pdmux-config-path` and `--sm-group-num`: #43898\r\n* **Hybrid Mamba models checkpoint state only at fork points and request ends by default** (`--hybrid-cache-checkpoints-level 2`). Pass `--hybrid-cache-checkpoints-level 3` for the old every-chunk behavior; `--mamba-max-states-per-path` still applies when set: #49886\r\n* **Kernel packaging:** FA3 now comes from the `sgl-fa3` wheel (Linux x86_64 only), sglang-kernel no longer ships `triton_kernels` or the `sgl_kernel.flash_mla` wrappers (use `sgl-flash-mla`), and `flash-attn-4` is no longer installed by default: #50260, #49662, #48789, #48829\r\n* **Python imports:** re-export shims are removed, so import names from the module that defines them; `get_jit_cuda_arch` is replaced by `sglang.kernels.arch.current_arch()`; and the aggregate config imports move from `sglang.srt.configs` to `sglang.srt.configs.all_configs`: #47990, #47782, #47731\r\n* **API responses:** `usage.completion_tokens_details` is always returned, with `reasoning_tokens: 0` when the model did not think (it was `null`); `stop_regex` patterns with look-around, backreferences, conditional groups, or a backtracking cost above the new limit are rejected; and the session `replace` parameter is rejected (append with the turn's `rid` to branch, or abort first): #50576, #49915, #49204\r\n* **More invalid requests get a 4xx at the entry point** instead of failing later or crashing, for example a list `rid` on a single request, `logprob_start_len` below -1, an invalid `token_indices_to_pool`, an assistant tool call without a function name, and an unknown `tool_call_parser` on `/parse_function_call`: #50709, #49758, #49759, #49475, #51074\r\n* **A per-request `sampling_seed` now takes effect without `--enable-deterministic-inference`:** #49246\r\n* **New startup checks:** DFLASH or DSpark with `--speculative-num-steps` other than 1 (it was replaced with 1 and a warning), `--pp-size` above 1 with `--scheduler-recv-interval` above 1, `--enable-hisparse` with a speculative algorithm other than EAGLE, EAGLE3 or UNO, and `--enable-eplb` with the `per_pass` or `per_token` recorder modes are rejected: #50299, #49756, #48846, #48404\r\n* **Other unsupported configurations are now rejected:** `flashinfer_mxfp4` SiTU experts for Kimi-K3 on SM90/SM120, int8 checkpoints with unified memory, a sharded-padded CP KV layout with unified memory, the KV checksum with DeepSeek-V4 or on a HiSparse decode, WNA16 MoE TP shards that split a scale group, a runtime `write_back` policy under `buffer_only` host memory, and mismatched weight manifests before a distributed broadcast; startup also fails when Mooncake rejects KV buffer registration: #46392, #46972, #48002, #48292, #49338, #50181, #50234, #49156\r\n* **AMD defaults:** the AITER CK blockscale GEMM is the default FP8 GEMM on gfx942 (set `SGLANG_AITER_GFX942_BLOCKSCALE_USE_CK=0` for Triton), the DSA KV cache defaults to `fp8_e4m3` on gfx950 under `--kv-cache-dtype auto`, and the ROCm image no longer sets `ROCM_QUICK_REDUCE_QUANTIZATION=INT8` (set it explicitly to opt in): #43815, #48996, #47163\r\n* **Model defaults:** GLM-5.3-Flash defaults to `--mamba-full-memory-ratio 0.25` and `--mamba-radix-cache-strategy extra_buffer_lazy` where supported (explicit values still win), and the decode CUDA graph ceiling defaults to 128 on 35 to 60 GiB GPUs when `tp_size` is below 4: #50018, #46132\r\n# Full changelog\r\n## Core runtime\r\n 152 changes: Scheduler & Runtime, HiCache & Radix Cache, Sampling, Breakable CUDA Graph, Speculative Decoding \r\n### Scheduler & Runtime\r\n* [Fix] scheduler: Fix context-boundary max_new_tokens clipping: #33814\r\n* [Perf] srt: Native tensor output and prefill scoring optimizations: #42248\r\n* [Feat] scheduler: Add forward observer and deferred responses for plugins: #43450\r\n* [Refactor] scheduler: Remove PD multiplexing: #43898\r\n* [Fix] scheduler: Abort held decode requests, and read live requests from the lists: #43905\r\n* [Fix] scheduler: Park a chunked prefill continuation when its chunk or KV budget is spent: #44823\r\n* [Fix] constrained: Do not cache grammar poll timeouts as invalid grammars: #45466\r\n* [Fix] InstantTensor: Return load-time GPU memory to the KV cache (KV cache 812k to 836k tokens on GLM-5.3 NVFP4, TP4 B200): #45886\r\n* [Perf] cuda-graph: Raise the decode graph ceiling default to 128 for 35 to 60 GiB GPUs (median TPOT 10.9 to 4.8 ms for Qwen3-0.6B at C=48 on L40S): #46132\r\n* [Fix] srt: Promptly abort running requests on client disconnect (see #46517): #46586\r\n* [Perf] scheduler: Refresh PD prefill bootstrap-queue prefixes in the waiting-prefix LRU pass (total throughput 347,197 to 551,223 tok/s/GPU on DeepSeek-V4.1-Flash, GB300 agentic trace): #46812\r\n* [Feat] scheduler: Add typed per-token and per-request customized_info values: #47072\r\n* [Perf] detokenizer: Send per-request decode inputs once and keep them in the detokenizer: #47260\r\n* [Fix] scheduler: Abort retracted requests whose KV the recompute cannot rebuild: #47521\r\n* [Perf] imports: Keep light modules off HF patches, model configs, and the scheduler: #47731\r\n* [Fix] mem_cache: Chunk MambaPool temporal state copy to avoid OOM spike: #47984\r\n* [Refactor] imports: Import names from where they are defined; remove re-export shims: #47990\r\n* [Refactor] mem_cache: Plan, admit and reclaim unified memory through one layout search: #48012\r\n* [Refactor] mem_cache: Give each window sub-pool its own host pool, PD entry and metrics: #48013\r\n* [Fix] offload: Keep DSA indexer parameters resident on GPU under CPU offload: #48316\r\n* [Fix] mamba: Give a lazy boundary snapshot its own slot instead of overwriting the keep slot: #48328\r\n* [Feat] scheduler: Add fixed-batch bounded LPM policy (+4.27% throughput and -12.13% mean TTFT at 32768 KV capacity): #48409\r\n* [Fix] io_struct: Give each request its own sampling_params dict during normalization: #48446\r\n* [Fix] scheduler: Abort beam groups on a retract pause and close three request-drop gaps: #48757\r\n* [Perf] mem_cache: Defer reuse of freed unified pages instead of waiting on every free: #48852\r\n* [Fix] cuda_graph: Retain capture inputs for full graph replay: #48860\r\n* [Fix] scheduler: Honor pause_generation under PP and release aborted PD rooms and rejected sessions: #48992\r\n* [Refactor] session: Remove the replace session parameter and the turn tree it pruned: #49204\r\n* [Fix] session: Defer a session close while an unfinished turn still reads its media: #49207\r\n* [Fix] scheduler: Retract every KV holder on pause and order a few releases behind in-flight steps: #49253\r\n* [Fix] cuda-graph: Pause automatic GC during CUDA graph capture: #49263\r\n* [Fix] mem_cache: Reset a reused request row's state in the next forward: #49299\r\n* [Feat] mem_cache: Ask every unified memory capacity question of every pipeline stage: #49301\r\n* [Fix] mamba: Commit verified states into the slots the verify forward resolved: #49309\r\n* [Fix] scheduler: Apply the write-after-read barrier in the PP loops and on every unified-memory device: #49310\r\n* [Feat] scheduler: Add opt-in aging to the shortest-prefill-first policy: #49658\r\n* [Feat] kv-cache: Let platform plugins register KV cache dtypes: #49717\r\n* [Fix] scheduler: Answer health probes that are waiting behind other requests: #49721\r\n* [Feat] kimi_k3: Serve Kimi-K3.1 on the unified memory pool: #49913\r\n* [Perf] scheduler: Copy decode top logprobs to the host once per step: #50124\r\n* [Feat] gc: Log GC passes and long-GC warnings in every server process: #50882\r\n* [Feat] gc: Add idle freeze and checks for heap growth and frozen garbage: #50883\r\n* [Fix] scheduler: Handle repeated and retried memory release and resume requests: #51398\r\n* [Fix] scheduler: Release finished prefill requests before observers defer responses: #52494\r\n### HiCache & Radix Cache\r\n* [Feat] mem_cache: Add hugepage preflight and allocation modes for host pools: #27267\r\n* [Fix] hicache: Include logical KV dtype in storage keys: #38362\r\n* [Feat] HiCache: Page unified e2e integration: #39728\r\n* [Fix] mem-cache: Budget the non-DSA EAGLE draft KV pool at its DCP-widened size: #39799\r\n* [Feat] hicache: Add the fast_file local storage backend: #39880\r\n* [Fix] hicache: Resolve derived sidecars over every source transfer: #43110\r\n* [Fix] hisparse: Release HiSparse rows on the KV checksum mismatch and chunked abort exits: #43911\r\n* [Fix] mem_cache: Move FP4 MLA block scales with their KV in `move_kv_cache`: #44437\r\n* [Perf] mooncake: Group and parallelize direct linker layer-wise loads (L3-hit TTFT at 32K 257 to 177 ms and at 64K 431 to 283 ms, GLM-5.2-FP8 on 8xH200): #45106\r\n* [Feat] linker: Add prefetch mode for the Mooncake external linker: #45600\r\n* [Feat] hisparse: Support shared KV sources in HiSparse MLA swap kernels: #45727\r\n* [Perf] mooncake: Cut the host time of direct linker layer-wise loads: #46168\r\n* [Perf] hicache: Let the PP-sync channel run the pipeline's depth ahead, not one round (see #45351): #46363\r\n* [Feat] disagg: Write PD decode KV to the linker and skip pages the prefill already stored: #46395\r\n* [Fix] cache: Roll back host slots when allocation raises: #46606\r\n* [Perf] radix-tree: Keep the GIL for tree-core flag, size and digest reads unless the core is busy: #46674\r\n* [Fix] mem_cache: Clamp SWA tombstone recovery to the request's protected prefix: #46700\r\n* [Feat] unified-memory: Evict Full and SWA KV from one shared LRU order (joint_lru): #46827\r\n* [Perf] hicache: Publish prefill read-done when offload copies are fenced on the forward stream: #46884\r\n* [Perf] hicache: Wait once per write_back eviction walk, not once per victim (gpt-oss-20b req/s 113.0 to 120.5 and TTFT p50 366 to 308 ms, eviction-bound): #46930\r\n* [Fix] hicache: Restore sub-window SWA L3 hits under a mid-tree anchor: #46934\r\n* [Feat] hicache: Store MXFP8 KV pages in L3 as payload + scales objects: #46936\r\n* [Perf] hicache: Reuse the host eviction heap across one write_back eviction walk (MiniMax-M3.1-Flash on 4x GB300, throughput 34.1 to 50.8 req/s with many short sessions): #47126\r\n* [Fix] mem_cache: Skip Mamba checkpoint donation when slots are exhausted: #47680\r\n* [Feat] unified_cache: Support MiniMax-M3.1 in the direct external linker: #48125\r\n* [Fix] HiCache: Reject partial L3 prefetch allocation for hybrid models: #48421\r\n* [Fix] scheduler: Match arrival prefixes on every PP stage: #48654\r\n* [Feat] HiCache: Add tma copy kernel for unified layout: #48786\r\n* [Feat] kimi-k3.1: HiCache under decode context parallelism: #48877\r\n* [Fix] radix-cache: Use Rust TreeCore with PyTorch 2.15 in the cu134 image instead of slow python backend (DeepSeek-V4.1-Flash PD disagg, 1500 sessions: 47.09 to 52.92 req/s, mean TTFT 12.7 to 9.3 s): #48988\r\n* [Fix] linker: Renew Mooncake read leases that lapse during a load: #49043\r\n* [Feat] linker: Support Kimi-K3.1 DSA, MLA draft and DCP pools in the direct linker: #49355\r\n* [Feat] linker: Describe the direct linker's Mooncake objects in the L3 layout (continuation TTFT 599 to 141 ms with pins): #49434\r\n* [Feat] hisparse: Add the HiCache backend data plane: #49473\r\n* [Feat] kv-shard: Let out-of-tree backends and pools join logical-page KV sharding: #49636\r\n* [Fix] radix-tree: Clamp SWA tombstone recovery to the protected prefix in the Rust tree core: #49641\r\n* [Feat] mem_cache: Checkpoint hybrid Mamba state only at fork points and request ends: #49886\r\n* [Fix] mem_cache: Keep freeing SWA slots for an unpublished prefill with a pending SWA branch: #49906\r\n* [Fix] hicache: Lock the window a staged buffer-mode load-back keeps: #49917\r\n* [Feat] mem_cache: Joint Full/SWA eviction walk on the Rust tree core: #49992\r\n* [Fix] mamba: Clear a stale COW source when an unadmitted request is matched again: #50009\r\n* [Fix] hicache: Resolve prefetch trailing-window keys before the storage read: #50056\r\n* [Fix] mem_cache: Insert the prompt end in the same checkpoint as an SWA branch point: #50059\r\n* [Feat] mem_cache: Add an opt-in state-only, cost-based eviction order for Mamba states (--radix-eviction-policy state_cost): #50122\r\n* [Feat] kv-shard: Let an out-of-tree HiCache storage backend join logical-page KV sharding: #50370\r\n* [Fix] mem_cache: Size req_to_token rows from the per-decode allocation reach: #52926\r\n### Sampling\r\n* [Fix] sampling: Deterministic top-p / top-k renorm when tp_size > 1 (TP rank divergence in DFLASH/DSpark): #38565\r\n* [Fix] sampling: Make top-k/top-p filtering consistent across sampling paths: #41916\r\n* [Perf] [NVIDIA] sampling: Enable Cake softmax on SM100: #44168\r\n* [Feat] beam-search: Add trie head and shared-context attention: #44349\r\n* [Perf] sampling: JIT softmax and argmax for the sampler and speculative verify: #47512\r\n* [Feat] sampling: Honor per-request sampling_seed without deterministic inference: #49246\r\n* [Perf] tokenizer: Return output sampling masks as flat arrays on request (server CPU per 1k tokens 0.0122 to 0.0033 s with flat selected masks): #50126\r\n* [Perf] sampling: Re-derive the top-k flags when a running batch drops rows: #50400\r\n### Breakable CUDA Graph\r\n* [Feat] dcp: Support breakable prefill CUDA graphs under decode context parallelism (median prefill TTFT 454 to 155 ms at 301 tokens): #38943\r\n* [Fix] gemma4: Fix Bolt E4B and Gemma4 prefill CUDA graphs: #46663\r\n* [Fix] cuda-graph: Keep attention metadata and SP workspaces alive across graph variants of a batch size: #46720\r\n* [Feat] dsa: Extend interleave-CP breakable prefill graphs to GlmMoeDsaForCausalLM: #46890\r\n* [Feat] cuda-graph: Kimi-K3.1 breakable prefill graphs with PP x prefill CP: #48712\r\n* [Perf] dcp: Replay prefix hits under breakable prefill graphs (prefix-hit latency 0.60 to 0.17 s at 726 new tokens on 102,912 cached tokens): #49943\r\n### Speculative Decoding\r\n* [Fix] dspark: Keep verify bookkeeping in range for rows without candidates: #37472\r\n* [Fix] spec: Support a reduced draft vocabulary in rejection sampling: #40893\r\n* [Fix] dsv41: Run DSpark compact verify by mapping packed verify tokens to their requests: #42718\r\n* [Feat] mamba: Allow skipping per-draft intermediate SSM state: #42790\r\n* [Perf] [NVIDIA] dspark: Opt-in fused int8 Markov walk kernel for bs \r\n## Kernels and performance\r\n 111 changes: Attention Backends, MoE & Expert Parallelism, Quantization, Kernel Library \r\n### Attention Backends\r\n* [Perf] dsv4: Add native H16 CuTe sparse prefill backend (DeepSeek-V4-Pro prefill throughput up to +17% on 8x H20-3e, TP8): #36059\r\n* [Perf] [NVIDIA] dsv41: Use the fused low-ratio compressor on Hopper (median ITL 12.40 to 12.19 ms at c1 on 8x H200): #41294\r\n* [Perf] DeepSeek-V4.1: Support indexer TP shard (1M-token prefill 27.7 to 20.9 s on 4x B200): #42968\r\n* [Feat] gemma4: Per-layer attention backend: #44399\r\n* [Perf] QSA: Remove the D2D copy in prefill generated kv gather: #45753\r\n* [Feat] glm5: Expose per-layer MLA key buffer and use_fused_topk in binding: #45765\r\n* [Perf] [NVIDIA] deepseek-v4.1: Fuse BF16 prefill indexer score epilogue: #45807\r\n* [Perf] dsa: Run the packed prefill top-k on CUDA: #45891\r\n* [Feat] sail: Support sail fa3 and flashmla: #45946\r\n* [Perf] dsv-v4.1: Score only candidate positions in indexer consumers: #46003\r\n* [Perf] trtllm_mha: Split full-attention decode KV across CTAs at large batch (opt-in; per-GPU throughput 46,373 to 64,231 tok/s at concurrency 48, Muse Spark Open NVFP4 on 4x GB300): #46082\r\n* [Fix] swa: Start the SWA KV pool at its first layer under pipeline parallelism: #46200\r\n* [Fix] flashinfer: Apply the sliding window in ragged prefill for hybrid-SWA models: #46214\r\n* [Fix] attention: Zero padded KDA/GDN recurrent outputs: #46225\r\n* [Perf] kda: Write convolution output directly into contiguous QKV planes: #46738\r\n* [Feat] [NVIDIA] flash-attn: FA4 SM90 FP8 e4m3 KV cache for head_dim 256 and 512 (output throughput up to +25% at 1k in / 256 out, KV pool 405,504 to 811,072 tokens on Gemma-4-31B-it FP8-block, 1xH200): #46965\r\n* [Fix] kvcache: Skip the reserved padding slot in the zero-RoPE MLA KV writer: #47013\r\n* [Fix] attention: Compute extend attention KV offsets in int64: #47029\r\n* [Feat] attention: Add OOT linear-attention backend registration: #47234\r\n* [Perf] [NVIDIA] deep_select: Add a 3-CTA tier for the paged indexer top-k: #47328\r\n* [Perf] [NVIDIA] dsv41: Balance the SM90 paged decode indexer's tiles across the GPU so one long context no longer sets the step time (DeepSeek-V4.1-Flash decode on 8x H200 with one 900K request in the batch, 6.8K to 10.2K tok/s): #47387\r\n* [Perf] [NVIDIA] attention: Add opt-in LiteTopK prefill indexer top-k for DSA (FP8) and DeepSeek-V4.1 (FP4) on SM100 (GLM-5.3 FP8 on 8x B300, TTFT for a single 128K request 6690 to 5837 ms): #47469\r\n* [Perf] attention: Round the DeepSeek-V4.1 dense indexer logits tiles to whole SM waves: #47684\r\n* [Fix] attention: Triton decode reads wrong KV head for GQA groups > 16 not divisible by 16 (GLM-4-32B breaks): #47802\r\n* [Feat] attention: Serve several window sub-pools per runner in the Triton backend: #48014\r\n* [Perf] gdn: Reduce MIS output and QK preparation overhead: #48585\r\n* [Perf] dsa: Add an opt-in FlashInfer Prims-TS sparse MLA backend: #48602\r\n* [Feat] kimi-k3.1: Opt-in trtllm DSA backend: #48714\r\n* [Perf] [NVIDIA] attention: Optimize sparse MLA prefill for small heads on SM100: #48891\r\n* [Perf] dsa: BF16 MQA logits for the prefill indexer: #49102\r\n* [Perf] kda: Shorten the MTP verify phase-1 critical path (-11% at N=32, -12% at N=64 on VR): #49135\r\n* [Perf] attention: Optimize FA3/FA4 tree attention (median output TPS +16.96% on FA4 and +6.25% on FA3, Qwen3-8B EAGLE3 on H800): #49477\r\n* [Fix] dsa: Give each FlashMLA decode graph its own schedule for native-head kernels: #49616\r\n* [Fix] attention: Widen GDN chunk-state offsets to int64 before multiplying: #49803\r\n* [Perf] gdn: Fuse MIS mapped gates into QKV preparation (median serving throughput +1.1-5.5% on H200, Qwen3.5-0.8B BF16): #49905\r\n* [Feat] dsa: Honor the page stride of index-K buffers: #49912\r\n* [Perf] gdn: Remove host stalls from GDN prefill (Qwen3.5-4B on 1x H200 at c256, first-run output 5,391 to 5,860 tok/s): #50306\r\n* [Perf] gdn: Run GDN prefill in place on a unified-memory state pool: #50307\r\n* [Perf] [NVIDIA] dsv4: Score the V4.1 prefill indexer with DeepGEMM fp8 MQA logits on Hopper: #50719\r\n* [Perf] attention: Launch the qk-norm, KV-prepare and gate kernels with PDL: #51080\r\n* [Fix] attention: Size per-request tables from the req_to_token row width: #53185\r\n* [Fix] minimax: Cap MSA-v1 decode plan pages at the indexer limit: #53491\r\n### MoE & Expert Parallelism\r\n* [Fix] moe: Preserve FP32 router precision across model gates: #38719\r\n* [Feat] gemma4: Add out-of-tree MoE expert executor selection: #41635\r\n* [Feat] moe: Allow SiTU on the CuTe DSL NVFP4 MoE (Kimi-K3 W4A16): #44148\r\n* [Fix] moe: Avoid stale prefix reads in ep_scatter: #44974\r\n* [Perf] [NVIDIA] fused_moe: Add H20 configs for GLM-5.3-Flash TP8/TP4: #45089\r\n* [Fix] eplb: Load all local replicas of each expert: #45363\r\n* [Fix] moe: Broadcast scalar block scales correctly with swap_ab on Triton 3.9: #45889\r\n* [Perf] moe: Fold the routed scaling factor into the mega MoE pre-dispatch: #46090\r\n* [Perf] flashinfer-megamoe: Add an optional decode workspace (decode 1.78x faster at concurrency 1 with autotune off, 4x GB300): #46213\r\n* [Perf] [NVIDIA] muse-spark-open: Fuse MoE finalize with the 2shot_push all-reduce: #46724\r\n* [Perf] [NVIDIA] moe: One-warp-per-token CUDA MoE router for sigmoid, sqrtsoftplus and softmax routing: #47641\r\n* [Fix] kimi-k3: Honor initial expert placement in fused routing: #47742\r\n* [Perf] [NVIDIA] moe: Localize DeepGEMM Mega MoE weights across locality domains: #47976\r\n* [Perf] [NVIDIA] moe: Release localized Mega MoE originals so KV capacity matches non-localized (KV capacity vs non-localized -1.47% to -0.10% on DeepSeek-V4.1-Flash): #48099\r\n* [Perf] dsv4: Four chunks per thread in mega MoE pre-dispatch for prefill-sized batches: #48245\r\n* [Perf] flashinfer_cutedsl: Use swap-AB MoE on Blackwell: #48350\r\n* [Fix] moe: Fix illegal memory access in the W4A16/W8A16 Triton MoE kernel (unmasked K tail): #48556\r\n* [Perf] kimi-k3: Fuse the decode MoE routing for 1-256 rows into one kernel: #48586\r\n* [Perf] [NVIDIA] moe: Add an opt-in persistent MXFP4 decode MoE kernel for Kimi-K3.1: #48638\r\n* [Perf] eplb: Vectorize the static per-rank dispatch map (rebalance dispatch map 255 ms to 39 ms, 40 layers x 384 logical experts at EP32): #48784\r\n* [Refactor] moe: Rename --moe-a2a-backend flashinfer to flashinfer_nvlink_one_sided: #48994\r\n* [Perf] [NVIDIA] moe: Generalize the MXFP4 decode MoE kernel to covered shapes and DeepSeek-V4: #49091\r\n* [Fix] moe: Validate the scale grid and use logical K for even_Ks in the GPTQ/AWQ Triton MoE kernel: #49337\r\n* [Perf] flashinfer-autotune: Tune MoE with varied warm-up tokens: #49497\r\n* [Refactor] moe: Remove the triton_kernel MoE runner backend: #49660\r\n* [Fix] moe: Pad NVFP4 trtllm hidden size to a multiple of 256: #50008\r\n* [Fix] moe: Apply the model's swiglu_limit in the CuTe DSL MoE runner: #50019\r\n* [Fix] kimi-k3: Pass the EP-wide token count to MegaMoE under attention DP: #50838\r\n* [Fix] moe: Pre-allocate the trtllm-gen MXFP4 MoE workspace at weight load: #51995\r\n### Quantization\r\n* [Fix] quantization: Determine Qwen3.5 GDN dense vs. GPTQ init from checkpoint precision and dynamic exclusions (see #38854): #39741\r\n* [Fix] compressed-tensors: Serve split-expert MXFP4 MoE via FP4 Marlin: #41289\r\n* [Fix] quantization: Load block-FP8 MoE TP shards that split checkpoint blocks: #42566\r\n* [Perf] moe: Enable deferred finalize for NVFP4 on the routed TRT-LLM runner: #42654\r\n* [Perf] DeepSeek-V4: Fuse inverse RoPE into wo_a FP8 quantization: #43786\r\n* [Perf] quantization: Add the bias in the cuBLASLt epilogue for per-tensor FP8 linears (bge-reranker-v2-m3 FP8 rerank GPU time 100.2 to 77.9 ms for 128x320 tokens on RTX PRO 6000): #44486\r\n* [Perf] qwen3: Fuse SiLU*mul with the NVFP4 quantization of down_proj in Qwen2MLP (Qwen3-Reranker-4B NVFP4, 320-token prefill 455.6 to 419.0 ms): #44491\r\n* [Fix] deepseek_v4: Route unquantized BF16/F16/F32 checkpoints off the MXFP4 expert path: #44813\r\n* [Perf] [NVIDIA] fp8: Use FlashInfer b12x for block-fp8-as-MXFP8 linears on SM12x (DeepSeek-V4.1-Flash on 8x RTX PRO 5000, 32K-in/1K-out saturation 0.766 to 0.801 req/s): #45262\r\n* [Perf] [NVIDIA] fp8: Add Triton block-fp8 GEMM configs for RTX PRO 5000 (+16% throughput at 32K/1K saturation on 8x RTX PRO 5000): #45263\r\n* [Fix] GLM: Preserve NextN PTPC quantization for excluded experts: #45800\r\n* [Perf] fp8: Hopper small-M GEMV, fused KDA output quant, CUDA grouped top-k, partial-block tails (Ling-3.1-flash FP8 batch-size-1 decode 218.6 to 234.6 tok/s on H200): #45828\r\n* [Feat] halops: Add HALOps as an opt-in MXFP8 GEMM backend for Blackwell and support mxfp8 megamoe: #47853\r\n* [Fix] quantization: Load Muse-Glimmer-NVFP4's MXFP8 lm_head, and run its MXFP8 dense layers as block-FP8 off Blackwell: #48128\r\n* [Perf] quantization: Speed up Hopper group32 FP8 quantization with FP32 scales (kernel 100.257 to 31.761 us on H200): #48165\r\n* [Perf] [NVIDIA] nvfp4: Fuse SiLU-and-mul with the next linear layer's NVFP4 activation quant (+3.5% prefill input tok/s on Llama-3.1-8B, RTX 5090): #48263\r\n* [Feat] modelopt: Quantize block-FP8 MTP draft experts to NVFP4 for MIXED_PRECISION checkpoints: #48295\r\n* [Perf] [NVIDIA] fp8: Let the Hopper block GEMV take K=6144 for MiniMax M3.1: #48531\r\n* [Fix] quantization: Pad the Marlin N tile for compressed-tensors WNA16: #48794\r\n* [Fix] modelopt_fp4: Skip swizzled NVFP4 MoE blockscales on Marlin paths: #48871\r\n* [Fix] compressed-tensors: Size the FP8 MoE w13 by the layer's gating (saves 13.7 GiB of weights on one H200): #49357\r\n* [Fix] GLM-4.7-Flash: Load compressed-tensors W4A16 checkpoints: #49531\r\n* [Feat] kimi_k3: Support ModelOpt MXFP8 KDA for Kimi-K3.1-Pro: #49851\r\n* [Feat] unified_cache: Support MXFP8 KV caches in the direct external linker: #50324\r\n* [Feat] quantization: Support dense SiLU+mul fusion for masked per_token_group_quant: #50364\r\n### Kernel Library\r\n* [Feat] kernels: Add out-of-tree dispatch for gated RMSNorm: #38749\r\n* [Feat] kernels: Add out-of-tree dispatch for causal Conv1D: #38751\r\n* [Feat] [NVIDIA] megakernels: Qwen3.5 binding and EAGLE entry wiring for NVIDIA megakernel plugins: #45266\r\n* [Perf] dsv41: Fuse decode mHC post, combine and RMSNorm into one kernel: #46088\r\n* [Feat] [NVIDIA] runtime: Add a master switch for megakernel runtime optimizations: #47105\r\n* [Perf] allreduce: Enable FlashInfer AllReduce Fusion auto-enable for Kimi-K3 (+9.1% mean per-user interactivity on Kimi-K3 NVFP4, TP8, 2x GB300 NVL): #47306\r\n* [Refactor] kernels: Centralize GPU architecture queries in sglang.kernels.arch: #47782\r\n* [Feat] [NVIDIA] megakernel: Support prefill and extend steps: #47930\r\n* [Chore] sgl-kernel: Remove the vendored FlashMLA build and wrappers: #48789\r\n* [Perf] [NVIDIA] unquant: Re-land low-M BF16 autotune via FlashInfer CuTe DSL mm_bf16: #49139\r\n* [Feat] fa4: Add the relative-bias decode kernel for Inkling 2: #50523\r\n* [Feat] inkling2: Add dense-path kernels: #50524\r\n* [Feat] inkling2: Add MoE routing, quantization and grouped GEMM kernels: #50525\r\n* [Feat] inkling2: Add all-reduce and exchange kernels: #50526\r\n* [Feat] inkling2: Add the FlashInfer CuTe DSL and DeepGEMM MegaMoE kernel ops: #51048\r\n## Distributed serving\r\n 42 changes: Parallelism & Disaggregation \r\n### Parallelism & Disaggregation\r\n* [Feat] cp: Support FlashInfer prefill context parallelism: #33226\r\n* [Feat] CP: Prefill context parallelism for Kimi K3 (Kimi-K3 32K prefill 121.7 to 101.5 ms vs TP8 on an 8-layer proxy, 8x B200, with `SGLANG_K3_CP_SP_RESIDUAL=1`): #38344\r\n* [Fix] disaggregation: Preserve sampler customized_info across PD: #40107\r\n* [Feat] [NVIDIA] deepseek-v4.1: Support prefill CP with BCG in PD serving: #40333\r\n* [Perf] [NVIDIA] deepseek-v4.1: Reuse dequantized compressed KV in PD CP prefill: #40421\r\n* [Fix] dp-controller: Keep one input_embeds request from killing a DP server under total_tokens: #41771\r\n* [Feat] KVShard: Enable KV cache sharding for Qwen3.8 Flash Next: #44447\r\n* [Perf] NIXL: KV packing for TP-heterogeneous transfer (Muse Spark Open NVFP4 on 12 GB300, 8K-in/1K-out, output 4,182 to 4,559 tok/s at c=64): #44615\r\n* [Perf] pd: Publish decode KV destinations without host syncs under overlap (PD decode output throughput 2,946 to 3,005 tok/s, decode step p99 62.3 to 37.3 ms): #45328\r\n* [Perf] attention: Avoid concatenating MLA queries for zigzag CP (MLA zigzag CP, E2E -1.11% at 64K input): #45497\r\n* [Fix] [NVIDIA] DeepSeek-v4.1: Scatter the replay tail before the prefill CP gather with DSpark: #45534\r\n* [Fix] disaggregation: Avoid extra GPU contexts with PD (saves about 0.6 to 1 GiB on another rank's GPU): #45678\r\n* [Fix] disaggregation: Send decode transfer destinations to prefill only after the in-flight forward: #46373\r\n* [Fix] PD/PP: Fix consensus checker failure while using PP prefill: #46548\r\n* [Perf] disaggregation: Restore host-received decode KV without blocking the scheduler: #46689\r\n* [Perf] GLM-5.3: Restore TP decode fusion and graph sizing with CP prefill: #46857\r\n* [Perf] pd: Poll finished KV transfers while the prefill loop waits for a forward result: #47015\r\n* [Feat] disaggregation: Add opt-in Mooncake TENT transfer engine backend for PD: #47025\r\n* [Fix] disaggregation: Agree on each prefill KV transfer's outcome across PP stages: #47045\r\n* [Fix] disaggregation: Agree on each decode KV transfer's outcome across PP stages: #47063\r\n* [Fix] disaggregation: Keep output ids during a PD rebootstrap instead of popping and replaying the last one: #47366\r\n* [Perf] kimi-k3: Allow residual bank shards with NCCL (Kimi-K3 input throughput 35,183 to 36,657 tok/s, P50 TTFT 1.861 to 1.785 s): #47452\r\n* [Feat] PD: Publish spec_kv_layout so DSpark/DFLASH prefill and decode must match: #48375\r\n* [Fix] dp-attention: Carry a rank's ShutdownReq to its DP peers through the MLP-sync gather: #48447\r\n* [Fix] disaggregation: Publish a yielded optimistic prefill's KV under a write-through cache: #48452\r\n* [Fix] disaggregation: Keep non-final KV sends inside the protected prefix: #48458\r\n* [Feat] kimi-k3.1: Prefill context parallelism (CP-TP group sharing): #48709\r\n* [Feat] kimi-k3.1: MegaMoE, breakable prefill graphs and DFLASH under prefill CP: #48710\r\n* [Perf] kimi-k3.1: Fuse MegaMoE padding masks, DSA indexer Q prep and CP row copies (Kimi-K3.1 on 8x B300, BS1 ISL8192, median TTFT 273.9 to 265.4 ms): #48711\r\n* [Feat] kimi-k3.1: Let shared-expert TP span interleave prefill CP: #48713\r\n* [Feat] kimi-k3.1: DSA decode context parallelism runtime: #48721\r\n* [Perf] kimi-k3.1: Faster DCP decode reduce (push-combine, V pre-projection, direct exchange): #48740\r\n* [Feat] kimi-k3.1: PD disaggregation under decode context parallelism: #48741\r\n* [Perf] layernorm_sp: Add --layernorm-sp-min-tokens to run small extend passes replicated (TTFT 35.8 to 30.7 ms at 128 prompt tokens): #48947\r\n* [Feat] glm5.3flash: Allow PD prefill CP with native MTP or without speculative decoding (single-request TTFT 1.51x lower than TP8 on H20): #49089\r\n* [Feat] kimi-k3.1: HiCache with DFLASH under decode context parallelism: #49105\r\n* [Feat] kimi-k3.1: trtllm DSA backend under decode context parallelism: #49106\r\n* [Perf] distributed: Keep the multimem logits all-gather on a multi-node NVLink clique (6-row logits gather kernel 23.6-24.6 to 7.4-8.9 us): #49524\r\n* [Fix] dp-attention: Deliver an abort behind its request on every DP rank: #50147\r\n* [Feat] kimi-k3: DWDP for KDA and shared-expert weights on PD prefill: #50842\r\n* [Fix] dcp: Plan DCP attention metadata for GLM-4.7-Flash prefix hits: #50849\r\n* [Perf] disaggregation: Stream a PD decode request's first token with its first decode output (DeepSeek-V4.1 DEP32 decode, p50 time to the second token ~104 to 92-95 ms): #50895\r\n## Models and modalities\r\n 110 changes: Model Support & Optimizations, Multimodal, LoRA, SGLang-Diffusion, Local & Desktop AI \r\n### Model Support & Optimizations\r\n* [Feat] xing4_0: Add model support: #39793\r\n* [Feat] qwen4-exp: Support GR and PLE sequence parallelism: #43048\r\n* [Fix] Kimi-K3: Fix derived weight buffers across CUDA graph reloads: #43675\r\n* [Feat] model: Add Flint (RecursiveSI/flint) support: #45624\r\n* [Feat] nemotron3-embed: Support Nemotron-3-Embed embedding models: #45885\r\n* [Feat] lfm3: Add text, vision, audio and Omni support: #46858\r\n* [Feat] dsv41: Choose where Engram tables live with `--engram-config`: #46893\r\n* [Perf] [NVIDIA] qwen3: Reuse fused QK-norm/RoPE kernel for decode (decode latency ~1.76% lower at concurrency 1 and ~0.81% at concurrency 32 on Qwen3-8B, B200): #46908\r\n* [Perf] dsv41: Pick the Engram DP lookup collective automatically: #46917\r\n* [Perf] dsv41: Reorder the Engram all-to-all output with a Triton kernel (Engram reorder kernel 441 to 128 us at 32K tokens per rank on GB300): #46925\r\n* [Perf] dsv41: Use the Engram all-to-all lookup for decode and CUDA graphs: #46955\r\n* [Perf] dsv41: Read Engram rows in place by default for GPU tables over NVLink: #47033\r\n* [Perf] dsv41: Run MegaGate routing in prefill: #47148\r\n* [Feat] unlimited-ocr-v2: Add Unlimited-OCR-2 model support: #47196\r\n* [Perf] [NVIDIA] glm5: Route small-M BF16 GEMMs to FlashInfer warp split-K with PDL on SM107 (TPOT -2.51% on GLM-5.3-NVFP4 TP4 c1, Vera Rubin NVL72): #47354\r\n* [Perf] Kimi-K3: Enable the fused KDA decode at 6 and 3 heads per rank: #47526\r\n* [Perf] [NVIDIA] glm5_next: Run the fused KDA decode kernel at 8 and 16 heads per rank: #47893\r\n* [Fix] qwen3.5: Keep CPU-offloaded GDN input projections separate: #47899\r\n* [Perf] dsv41: Keep MXFP4 Engram tables packed and decode E2M1 in the gather: #47935\r\n* [Perf] dsv4: Expand the low-ratio indexer page table in one Triton kernel (indexer metadata 67 to 14 us per decode step at bs 256): #48229\r\n* [Perf] dsv4: Dequantize several KV tokens per program in the V4.1 paged dequant (kernel time -80% at 262,144 tokens): #48243\r\n* [Perf] gemma3: Fuse q_norm and k_norm into gemma_rmsnorm for rank above 2 (TPOT 12.70 to 11.85 ms at concurrency 1, gemma-3-4b-it): #48370\r\n* [Feat] kimi_k3: Merge the rest of the Kimi-K3.1 Day-0 branch: #48414\r\n* [Feat] model: Add basic Kimi-K3.1 support (NV, AMD): #48415\r\n* [Feat] model: Support ERNIE 5.5 Flash: #48547\r\n* [Perf] [NVIDIA] gemma4: Fuse the TP all-reduce with the layer epilogue and FP8 quant on NVLink multicast (Gemma-4 at TP4, TTFT -13 to -22%): #48563\r\n* [Perf] kimi-k3.1: TP-shard the decode MoE front and latent-up tail (Kimi-K3.1 decode step -0.97 ms at N=8): #48584\r\n* [Perf] [NVIDIA] dsv41: Gather 16 local Engram rows per program on SM103 and SM107 (kernel 6.6x faster at 32K tokens per rank on VR200): #48731\r\n* [Perf] DeepSeek-V4.1-Flash: Use segmented fastokens for prompt encoding (mean TTFT 250.88 to 132.11 ms at C4, DeepSeek-V4.1-Flash on 4x B300): #48928\r\n* [Fix] deepseek-v4.1: Run attention on the real rows of an MLP-sync-padded extend: #48980\r\n* [Perf] dsv41-flash: Add FP8 DeepGEMM prefill scoring on Hopper (opt-in with `SGLANG_OPT_DSV41_SM90_DEEPGEMM_PREFILL=1`): #49066\r\n* [Perf] dsv41-flash: Increase the prefill Indexer score tile budget (DeepSeek-V4.1-Flash output throughput 2,380 to 2,426 tok/s, mean TPOT 6.06 to 5.88 ms): #49067\r\n* [Perf] glm: Bound Triton variants on decode replay (+17.59% first-pass streaming throughput with fresh compile caches, GLM-5.3-Flash on 4x B200): #49121\r\n* [Fix] deepseek-v4.1: Keep active DP decode ranks out of idle tail replay: #49170\r\n* [Perf] [NVIDIA] dsv41: Write the MegaMoE input from the fused decode mHC post (DeepSeek-V4.1 mean interactivity 329.3 to 338.7 tok/s/user, TPOT p90 3.09 to 2.99 ms): #49262\r\n* [Perf] [NVIDIA] dsv41: Fork the decode attention mHC mix at the MegaAttention core (DeepSeek-V4.1 mean interactivity 329.3 to 337.7 tok/s/user, TPOT p90 3.09 to 3.00 ms): #49321\r\n* [Perf] kimi-k3.1: Per-M decode GEMM tactics and side-stream attention GEMMs: #49478\r\n* [Perf] [NVIDIA] gemma4: Write o_proj/down_proj partials straight into the AR-fusion symmetric buffer: #50002\r\n* [Perf] model_overrides: Default GLM-5.3-Flash to an agentic Mamba pool split (GLM-5.3-Flash agentic workload, output throughput 3.4x over main): #50018\r\n* [Perf] dsv41: Share Engram tables across servers with replication group_shards (DeepSeek-V4.1, 14 prefill + DEP16 decode, throughput +19% and TTFT p50 -64%): #50471\r\n* [Perf] qwen3-next: Use fused_sigmoid_mul for the attention output gate (kernel 2.0x to 3.9x faster on A100): #50696\r\n* [Fix] kimi-k3: Handle idle attention-DP ranks and match the KDA checkpoint dtype: #50839\r\n### Multimodal\r\n* [Fix] processor: Restore BOS/EOS flags for processor-owned tokenizers: #41204\r\n* [Fix] multimodal: Keep every image, video and audio of a request when n > 1: #41768\r\n* [Fix] tokenizer_manager: Prevent scheduler crash and has_audio_understanding misreport for audio-declaring models without an audio tower: #43865\r\n* [Fix] multimodal: Return 400 for images Pillow refuses as decompression bombs: #43866\r\n* [Fix] disaggregation: Release multimodal features when PD prefill finishes a request: #44576\r\n* [Refactor] multimodal: Serve token-space processors behind --enable-token-space-processor: #46412\r\n* [Fix] multimodal: Keep placeholder token ids at multimodal positions of input_ids: #48385\r\n* [Fix] multimodal: Cap receive-time CUDA VMM feature copies per GPU and stage the rest in pinned host memory: #48507\r\n* [Fix] multimodal: Fail bad client media with a client error: #48778\r\n* [Fix] scheduler: Relay multimodal requests to later PP stages without raw features: #49032\r\n* [Feat] kimi-k3: Add video support via frame sampling: #49458\r\n* [Feat] gemma4: Support --language-model-only (weight memory 32.21 to 31.08 GB on H200): #49511\r\n* [Feat] multimodal: Decode HEIF images and read relative BMP, TIFF and HEIF paths: #49673\r\n* [Fix] kimi_k25: Run the vision projection under the caller's grad mode: #49964\r\n* [Fix] qwen-vl: Bound GPU memory of image preprocessing (fixes #49796): #50007\r\n* [Fix] muse-glimmer: Fix vision embedding order: #50855\r\n* [Perf] qwen-vl: Stop checking the CUDA cache after every image preprocess: #51867\r\n### LoRA\r\n* [Perf] LoRA: Improve throughput and GPU memory usage for multi-LoRA serving under PP (output throughput 44.3 to 250.2 tok/s on 2xH200): #45951\r\n* [Feat] LoRA: Revamp LoRADrainer for better performance: #46500\r\n* [Perf] LoRA: Bound csgmv CUDA-graph segment grids by token count (output throughput 2,122 to 2,767 tok/s with six adapters at concurrency 32): #46743\r\n* [Feat] beam: Support LoRA for BF16 and FP8: #48264\r\n### SGLang-Diffusion\r\n* [Feat] diffusion: Enable rank-local TP checkpoint loading for MiniMax-H3 (cold checkpoint load 25.98 to 15.88 s on 2xH200): #38766\r\n* [Feat] diffusion/model: Support HiDream-O1-Image: #39682\r\n* [Feat] diffusion/sana-video2: Support breakable CUDA graphs: #41501\r\n* [Feat] comfyui: Run LTX-2.5 / LTX-2.3 in SGLD integrated mode: #43583\r\n* [Feat] comfyui: Add SGLDWorkerStatus diagnostics node: #43697\r\n* [Feat] diffusion: Support multiple dynamic LoRA adapters: #44955\r\n* [Perf] diffusion: Wan-Animate-2 decode clamp, LTX-2 Bongmath closed form, rollout log-prob/CPU-copy, validators NaN gate, in-place decode normalize (LTX-2 Bongmath 43.5 to 0.55 ms in a microbenchmark on A10): #46277\r\n* [Perf] diffusion: HunyuanImage-3 prefix K/V cache, opt-in FA3 attention and think-prompt support (HunyuanImage-3 22.6 s vs 26.8 s on 2xH200 TP2): #46454\r\n* [Perf] Hunyuan3D: Speed up shape export with GPU-side grid generation (end-to-end 8,854.62 to 8,387.93 ms for Hunyuan3D-2 shape-only at 384 octree resolution): #46905\r\n* [Feat] diffusion: Support Hy-Nomas INT8 DiT and FP8 VAE checkpoints: #46964\r\n* [Feat] diffusion/openai: Cancel video jobs on DELETE: #47055\r\n* [Perf] diffusion: Wan-Animate-2 1.7x faster denoising via exact FA3 in-context attention, opt-in FP8 reference K/V (end to end 441.4 to 265.5 s for one short clip on 1x H100, 40 steps): #47121\r\n* [Feat] diffusion: Support Pika-Labs/Pika-H3-Flex (MiniMax-H3 + 6-step LoRA): #47378\r\n* [Feat] diffusion: Native Gemma-4-Unified text encoder for LTX-2.5: #47411\r\n* [Perf] diffusion: Hold a Qwen-Image-2.1 Q/K norm + RoPE row with a half-warp (kernel 89.4 to 52.1 us per launch on B300): #47465\r\n* [Perf] diffusion: Replay Qwen-Image-2.1's text-only encoder from CUDA graphs (Qwen-Image-2.1 T2I 1024 single request 2.145 to 2.093 s on B300): #47467\r\n* [Perf] diffusion: Keep GQA and MOSS-Image attention on cuDNN SDPA on Blackwell (Cosmos3-Nano T2V 720p 13% faster on B200): #47586\r\n* [Feat] diffusion: LRU eviction for LoRA merge cache: #47605\r\n* [Perf] diffusion: Fuse MiniMax-H3 encoder SiLU and padding (Pika H3 Ref2VA 61.728 to 58.761 s on one B200): #47852\r\n* [Perf] diffusion: Avoid upscaling native H3 references by default (median latency -37.7% on a MiniMax-H3 Ref2VA workload): #47907\r\n* [Perf] Hunyuan3D: Reduce redundant QEM quadric accumulation (Paint Preprocess 9,197.01 to 8,694.76 ms on one H200): #48075\r\n* [Perf] diffusion: Enable image-prefix sequence parallelism for ERNIE-Image (E2E latency -43.4% with Ulysses2): #48218\r\n* [Feat] comfyui: Add an offline workflow converter and reject weight patches on SGLD models: #48998\r\n* [Fix] diffusion: Use K/V gather when auto SP cannot split the DiT's heads (Z-Image on 4 GPUs): #49225\r\n* [Perf] diffusion: Hy-Nomas fuse groupwise INT8 weight dequantization (mean 14.335 to 11.221 s on RTX 4090 D): #49270\r\n* [Feat] diffusion/sana-video2: Support sequence parallelism: #49405\r\n* [Perf] diffusion: Apply the Qwen3 text encoder's RoPE with one FlashInfer kernel (request latency -10.1% on GB200, FLUX.2-klein-4B): #49448\r\n* [Feat] diffusion/model: Support MiniMaxAI/MiniMax-H3-Image: #49552\r\n* [Perf] minimax-h3: Calibrate quality=high with a per-step cache schedule: #49762\r\n* [Perf] diffusion: Replay the Qwen3 text encoder from breakable CUDA graphs (median FLUX.2-klein latency 0.2995 to 0.2829 s, -5.5%): #49808\r\n* [Feat] diffusion: Support Runway Praxis-1: #49872\r\n* [Fix] diffusion: Stop the multi-rank IPC all-to-all leak with one IPC handle per peer: #50321\r\n* [Perf] [NVIDIA] diffusion: Read both TP ranks' partial sums in the epilogue kernel (Z-Image-Turbo 1024x1024 -5.9% and Qwen-Image-2.1 TP2 -4.0% latency on 2xH200): #50389\r\n* [Perf] diffusion: Run head_dim-64 rounded NeoX QK-norm+RoPE four rows per warp (kernel 488.5 to 205.9 us): #50392\r\n* [Feat] diffusion: Add end-to-end serving profiling: #50658\r\n### Local & Desktop AI\r\n* [Feat] [Apple] mlx: Add an architecture-independent ATen-to-MLX lowering layer: #37354\r\n* [Perf] paged-experts: Exact size pinning (pinned host memory 13.9 GiB, 25% lower, int4 Qwen3-30B-A3B on RTX 5070 Ti): #46456\r\n* [Perf] paged-experts: Fuse slot lookup into decide (decode 234.1 tok/s, +10.3%, int4 Qwen3-30B-A3B on RTX 5070 Ti): #46457\r\n* [Perf] qwen-image21: Pack BF16 gate/up projections on SM120 (E2E latency 3.16% lower for 512x512 T2I on RTX PRO 6000 Blackwell): #47090\r\n* [Feat] paged-experts: Size the resident experts automatically: #47476\r\n* [Feat] [AMD] quark: Quark int4 W4A16 on ROCm, and gfx1151 kernels for Strix Halo decode and prefill: #47695\r\n* [Fix] diffusion: Enable Cosmos 3 Edge and Nano fused QK-norm/RoPE on SM 121 (GB10; image requests 3.8-14.5% faster on DGX Spark): #47842\r\n* [Perf] [NVIDIA] fused-a-gemm: Relax the CuTe DSL kernel's K alignment from 1024 to 256 (kernel up to 1.94x vs F.linear on RTX 5090): #47898\r\n* [Feat] [Apple] mps: Serve Unlimited-OCR-2 BF16 on the Torch MPS runtime: #47921\r\n* [Perf] paged-experts: Load experts without a staging copy (Qwen3-Next TTFT p50 220-231 to 192 ms): #48082\r\n* [Feat] paged-experts: Keep experts on disk so later starts skip loading them (load_model 34 to 21.7 s for Qwen3-30B-A3B-GPTQ-Int4 on RTX 5070 Ti): #48642\r\n* [Feat] paged-experts: A disk tier for experts that do not fit host memory: #49195\r\n## Serving and APIs\r\n 95 changes: OpenAI-Compatible API, Rust Server, Security, Observability, RL & Weight Updates, Configuration System, Simulator \r\n### OpenAI-Compatible API\r\n* [Fix] function_call: Make MiniMax-M2 streaming match detect_and_parse: #36691\r\n* [Fix] function_call: Release held-back Qwen 2.5 text at end of stream: #41039\r\n* [Fix] function_call: Match the first buffered call in DeepSeek V3/V3.1 streaming: #43544\r\n* [Fix] openai: Validate sampling bounds and preserve chat output limits: #44047\r\n* [Fix] qwen3_coder: Preserve structured values in qwen3_coder mixed unions: #44124\r\n* [Feat] score/embedding: Add raw embeddings, score rids, encode input_ids, and schedule-decision logging: #44152\r\n* [Fix] Anthropic: Accept thinking.display=\"updates\": #45129\r\n* [Fix] parser: Fix reasoning/tool-call grammar handoff and GLM-4.5 argument parsing: #45803\r\n* [Fix] kimi_k3: Use uuid tool_call_id instead of history-count id: #45972\r\n* [Fix] function_call: Normalize GLM non-streaming tool names: #46053\r\n* [Perf] http: Serialize /v1/embeddings responses with model_json_response (159.3 to 189.2 embeddings/s at concurrency 1 on RTX A6000): #46166\r\n* [Fix] anthropic: Preserve cache_salt for Messages requests: #46937\r\n* [Fix] anthropic: Accept thinking enabled without budget_tokens: #47093\r\n* [Fix] responses: Merge replayed tool calls into the preceding commentary message: #47096\r\n* [Fix] usage: Clamp reasoning tokens after stop truncation: #47116\r\n* [Feat] http_server: Dispatch SageMaker /invocations to completions and embeddings by request body: #47538\r\n* [Fix] reasoning: Reject reasoning_effort outside the enum for M3: #47662\r\n* [Fix] openai: Tool schema ids, explicit include_usage=false, and Kimi-K3 prompt fidelity: #48343\r\n* [Fix] kimi-k3: Resolve strict tool $refs into the root parameters schema: #48357\r\n* [Fix] kimi-k3: Make tool_choice required and none grammars end the turn: #48480\r\n* [Fix] kimi-k3: Validate message-level tools and let a forced call override JSON response_format: #48481\r\n* [Feat] kimi-k3: Stream tool-call arguments incrementally: #48775\r\n* [Feat] kimi-k3: Read the `thinking` object and map reasoning effort onto K3 tiers: #48776\r\n* [Feat] kimi-k3: Shape chat responses to the K3 wire format: #48777\r\n* [Fix] logprobs: Bound top_logprobs to [0,vocab_size]: #49414\r\n* [Fix] openai: Reject assistant tool calls without a function name (HTTP 500 -> 400): #49475\r\n* [Fix] openai: Render DSV4.1 message tools with recipe: #49514\r\n* [Feat] function_call: Add granite_toolcall_parser for Granite 4.2: #49600\r\n* [Fix] tokenizer_manager: Reject logprob_start_len below -1 with a 400: #49758\r\n* [Fix] usage: Report reasoning_tokens as 0 when the model does not think: #50576\r\n* [Fix] function_call: Process every complete tool call in a streamed chunk: #50615\r\n### Rust Server\r\n* [Feat] rust/grpc: Honor --grpc-response-timeout-secs in the Rust server: #45883\r\n* [Perf] sgl-router: Encode tiktoken models with fastokens under --tokenizer-backend fast (Kimi-K3 128k-char prompt encode 15.4 to ~0.9 ms on one core): #46251\r\n* [Feat] rust-server: Multimodal (image) preprocessing through sglang-processor: #46291\r\n* [Feat] rust: Parse DeepSeek-V4/V4.1 output with deepseek-recipe: #46780\r\n* [Feat] rust-server: Serve /start_profile and /stop_profile: #46968\r\n* [Feat] sgl-router: Render MiniMax-M3 and M3.1 through sglang-processor: #47119\r\n* [Feat] rust-server: Reach every attention-DP rank with aborts and publish the listener map: #47532\r\n* [Feat] sgl-router: Add an opt-in fips feature backed by aws-lc-rs: #48066\r\n* [Fix] kimi-k3: Cap cached_tokens at prompt_tokens in the Rust processor: #48393\r\n* [Feat] rust-server: Refuse ignored flags, enforce API keys, exit on a failed warmup, declare the SSE charset: #48512\r\n* [Feat] rust-server: Refuse more ignored settings, add a launch-time GenerateValidator, and catalogue the Python frontend's config reads: #48753\r\n* [Feat] rust-server: Report cached prompt tokens under --enable-cache-report on the OpenAI routes: #49030\r\n* [Feat] sgl-router: Render StepFun (Step-3.5-Flash, Step-3.7-Flash, Step-5-Preview) through sglang-processor: #49392\r\n* [Feat] sgl-router: Add production API compatibility: #49727\r\n* [Feat] rust-server: Pause and continue generation, freeze_gc, ping and ready, and the frontend state: #49735\r\n* [Feat] rust-server: set_internal_state, profiling, expert distribution, slow_down and memory occupation controls: #49736\r\n* [Feat] rust-server: pd_role_switch and update_weight_version over the model-facts cache: #49737\r\n* [Feat] rust-server: Weight reads, update groups, weight updates and LoRA refusals: #49738\r\n* [Feat] rust-server: /parse_function_call and /separate_reasoning: #49739\r\n* [Feat] rust-server: External corpus routes for NGRAM speculative decoding: #49740\r\n* [Feat] rust-server: /open_session, /close_session and session_params on generate: #49741\r\n* [Feat] rust-server: The Ollama routes over HTTP and gRPC: #49743\r\n* [Feat] rust-server: The Anthropic Messages API over HTTP and gRPC: #49744\r\n* [Feat] api: The OpenAI completions and chat completions schema and gRPC surface: #49745\r\n* [Feat] rust-server: /v1/score, and the embeddings, classify, rerank and tokenize schema: #49746\r\n* [Feat] rust-server: The stateless /v1/responses API over the chat route: #49748\r\n* [Feat] rust-server: Serve HTTP/2 (h2c) beside HTTP/1.1 with --enable-http2: #50401\r\n* [Feat] sgl-router: Reject gateway-only flags with their replacement: #50643\r\n* [Refactor] gateway: Keep sgl-model-gateway as source only and move every user to sgl-router: #50671\r\n* [Refactor] gateway: Delete sgl-model-gateway and its leftovers: #50732\r\n* [Feat] sgl-router: Add --dp-rank-policy least_tokens for engine-reported KV balance: #51147\r\n* [Feat] rust-server: Serve Qwen3-VL video on /generate and chat: #51156\r\n* [Feat] rust-server: Fall back to the Python MM processor: #51622\r\n### Security\r\n* [Fix] server-args: Redact the access keys from /server_info, logs, launch_command and crash dumps: #48518\r\n* [Fix] diffusion/security: Use safe_pickle_loads for DiffusionServer inbound requests: #49290\r\n* [Fix] security: Redact the HiCache storage credentials from server info, dumps, logs and gRPC: #49761\r\n* [Fix] entrypoints: Apply API keys in tokenizer workers and on WebSocket routes: #49894\r\n* [Fix] entrypoints: Resolve auth levels of included routers and pin a level for every route: #49895\r\n* [Feat] entrypoints: Require --admin-api-key for sensitive admin endpoints: #49896\r\n* [Refactor] auth: Declare every HTTP route's auth level in one table that the Python and Rust servers both read: #50559\r\n### Observability\r\n* [Feat] trace: Propagate per-request context to mooncake store RPC for end-to-end request tracing: #37976\r\n* [Feat] kv-events: Report caller multimodal routing labels as block spans: #45737\r\n* [Feat] observability: Add scheduler_iterations_total metric: #46485\r\n* [Feat] kv-canary: Pass through canary info when the KV-canary is enabled: #47086\r\n* [Feat] platforms: Let platforms default unset profile request fields: #47099\r\n* [Feat] observability: Report a TTFT phase breakdown in response meta_info: #47159\r\n* [Feat] fpm: Retain captured intervals and support multiple FpmTiming listeners: #47353\r\n* [Feat] request_logger: Summarize media inputs per modality in request logs: #48800\r\n### RL & Weight Updates\r\n* [Feat] RL: Report prompt KV weight versions in generation metadata: #47085\r\n* [Feat] RL: Hash raw received weights by name in check_weights: #47087\r\n* [Fix] RL: Fix crash when returning routed experts under DCP or KV sharding: #47529\r\n* [Perf] R3: Keep the routed-expert host cache only on the output rank (routed-expert host cache 55.0 GB to 6.9 GB at --tp 8 on 8x H200, Qwen3-30B-A3B): #47552\r\n* [Perf] R3: Skip routed-expert capture on ranks that send no rows: #47553\r\n* [Feat] pp: Relay routed experts through pipeline-parallel stages: #48412\r\n* [Feat] weight_update: Let platforms serve weight transports through /plugin_weight_update: #48433\r\n* [Fix] scheduler: Wait for the launched forward before writing weights: #50717\r\n### Configuration System\r\n* [Feat] muse-spark: Infer hardware launch defaults and simplify cookbook recipes: #45683\r\n* [Refactor] environ: Rename the SGLANG_Q35MF_* runtime switches to SGLANG_OPT_* names: #47804\r\n* [Refactor] env: Dispatch on the GPU architecture instead of env vars that restate it: #48399\r\n* [Feat] cli: Add the CLI Guide: #49081\r\n* [Refactor] cleanup: Prune dead code and env vars, fix silent failures found by the code-cleanup skill: #49189\r\n* [Feat] cli: Edit the whole Guide command in your editor: #50733\r\n* [Refactor] server_args: Remove deprecated flags, choice values and environment variables: #51074\r\n### Simulator\r\n* [Feat] simulator: Migrate the estimator SDK to AISimulate: #44253\r\n## Hardware platforms\r\n 100 changes: AMD / ROCm, NPU / Ascend, CPU / Intel / XPU, MUSA / Moore Threads, Cambricon MLU, T-Head SAIL (PPU) \r\n### AMD / ROCm\r\n* [Fix] [AMD] dsa: Fix Triton cache flooding in aiter backend (about 5% higher average total token throughput across a DSA benchmark sweep on MI355X): #33506\r\n* [Feat] [AMD] diffusion: Add quantized attention backends for GFX942/GFX950: #35151\r\n* [Feat] [AMD] Quark: Run Quark MXFP4 MoE as W4A16 via triton_kernels on RDNA (gfx1151): #41389\r\n* [Feat] [AMD] moe: Add native GLM MXFP4 Triton Gluon backend: #41639\r\n* [Perf] [AMD] qwen3_5: Use strided GDN prefill projection views on HIP (Qwen3.8-Flash-Next MXFP4 on MI355X TP1, mean TTFT 8662 to 8440 ms): #41683\r\n* [Fix] [AMD] dsa: Limit AITER decode metadata to the active batch: #41696\r\n* [Perf] [AMD] kimi-k3: Run the fused KDA decode with a BF16 state and Quark weights: #41794\r\n* [Feat] [AMD] quantization: Enable GPTQ and AutoRound INT4 checkpoints: #42119\r\n* [Feat] [AMD] mori: Allow MoRI for DeepSeek-V4.1 DSpark PD: #42457\r\n* [Perf] [AMD] fp8: Use the AITER CK blockscale GEMM by default on gfx942 (Qwen3-235B-A22B FP8 TP4 output 133 to 289 tok/s at concurrency 4 on MI325X): #43815\r\n* [Perf] [AMD] qwen3_5: Quantize the BF16 GDN projections to MXFP4 online: #43839\r\n* [Perf] [AMD] batch-invariant: Tune the bf16 matmul for gfx950 (about 6% more deterministic throughput at 1k-token inputs on MI350X/MI355X): #44045\r\n* [Fix] [AMD] mamba: Import the causal conv1d kernels for Mamba2 layers on ROCm: #44197\r\n* [Feat] [AMD] dsa: Enable DCP on the triton sparse-MLA backend: #44322\r\n* [Perf] [AMD] mla: Use aiter bf16 batched GEMM for the absorb BMMs on gfx1250 decode (Kimi-K2-Thinking output 137.42 to 170.83 tok/s at concurrency 4 on MI455X, TP8): #44456\r\n* [Perf] [AMD] Qwen3-Next: Consume the fused AR+norm+quant output (Qwen3-Next-80B-A3B-FP8 on 4x MI355X, output tok/s +2.0% to +4.1% at C1-C16): #44566\r\n* [Feat] [AMD] mamba: Store hicache checkpoints without a GPU slot: #44718\r\n* [Feat] [AMD] hicache: Enable HiCache for DSA DCP with a packed MTP draft: #45205\r\n* [Perf] [AMD] vattn-asm: Split small-batch MTP verify attention over all CUs on gfx950 (AMD gfx950 MTP, TPOT p50 2.85 to 2.61 ms): #45555\r\n* [Perf] [AMD] batch-invariant: Segmented split-K bf16 matmul for gfx950 (deterministic Qwen3-8B throughput +12% at 1k/1k on MI350X): #45599\r\n* [Feat] [AMD] minimax: gfx950 sparse attention, NVFP4 KV and DSpark verify kernels: #46690\r\n* [Feat] [AMD] minimax: gfx950 MoE, router GEMV, block-fp8 GEMM and fp8 producer kernels: #46691\r\n* [Feat] [AMD] distributed: JIT quick all-reduce for TP4 on gfx950: #46692\r\n* [Feat] [AMD] minimax: Support MiniMax-M3.1-Flash on MI350X / MI355X (gfx950): #46693\r\n* [Perf] [AMD] minimax: Decode indexer CP for DSpark verify on the NVFP4 index cache (AgentX c64 86,995 to 90,140 tok/s/GPU on MI350X): #46694\r\n* [Perf] [AMD] qwen3: Use the fused QK-norm + RoPE + KV write in decode with an fp8 KV cache (AMD decode step 6.39 to 5.94 ms): #46832\r\n* [Fix] [AMD] aiter: Fix garbage decode output with unified attention at page size 1 under CUDA graph: #46928\r\n* [Perf] [AMD] aiter: Bucket decode paged-attention partitions by sequence length (Llama-3.1-8B 1024/1024 c64 output throughput 7076 to 7657 tok/s on MI355X): #47042\r\n* [Perf] [AMD] attention: Use the AITER FAv3 varlen kernel on gfx942 as well (MiniMax-H3 on gfx942, E2E latency 62.6 to 55.5 s): #47062\r\n* [Fix] [AMD] docker: Remove implicit INT8 QuickReduce default as it causes accuracy issues in 800k+ long context evals: #47163\r\n* [Perf] [AMD] dsa: Replicate the DCP query projection on the owned route (GLM-5.2 MXFP4 extend 2K TTFT 331 to 287 ms on MI355X, TP4/EP4 + DCP4): #47180\r\n* [Perf] [AMD] moe/topk: Use the Triton softmax top-k router for Qwen3-Next (hidden 2048): #47236\r\n* [Feat] [AMD] muse-spark: Add the ROCm day0 implementation: #47371\r\n* [Feat] [AMD] gpt-oss: Mixed W4A8 MoE on gfx1250, Gluon below a token count and FlyDSL above: #47398\r\n* [Feat] [AMD] tokenizer: Install fastokens in the ROCm image: #47923\r\n* [Feat] [AMD] custom-all-reduce: Run the JIT custom all-reduce v2 on ROCm: #47964\r\n* [Perf] [AMD] qwen3: Fuse the 1x128 FP8 input quant into RMSNorm and SiLU-and-mul for block-FP8 linears on gfx950: #48043\r\n* [Perf] [AMD] qwen3-next: Fuse the full-attention Q/K GemmaRMSNorm and partial RoPE into one Triton kernel on gfx950 (Qwen3-Next output throughput 6108 to 6226 tok/s on MI355X): #48044\r\n* [Perf] [AMD] dsv4: aiter sparse prefill, fp8 wo_a and mxfp8_128 GEMM (DeepSeek-V4-Pro TP4 prefill EXTEND step 741.5 to 191.9 ms on MI355X): #48064\r\n* [Feat] [AMD] moe: Run AITER MegaMoEGfx1250 with the mori dispatch: #48097\r\n* [Perf] [AMD] gdn: Add an aiter backend for linear-chain target verify (kernel time per call 16.6 to 6.6 us at batch 1, Qwen3-Next TP2 shapes on MI355X): #48118\r\n* [Perf] [AMD] kvcache: Fuse fp8 quantization into the vectorized_5d KV-cache write (+7.5% output throughput at concurrency 1, Llama-3.1-8B on one MI355X): #48405\r\n* [Perf] [AMD] qwen3: Let the fused QK-norm + RoPE + KV write serve the vectorized_5d layout (+20.1% output throughput at concurrency 16, Qwen3-8B FP8 KV on one MI355X): #48406\r\n* [Perf] [AMD] dsa: Default the DSA KV cache to fp8_e4m3 on gfx950: #48996\r\n* [Perf] [AMD] muse-spark: Prefill and decode optimization: #49704\r\n* [Feat] [AMD] diffusion: Run MiniMax-H3-Image on ROCm and add MI300X/MI325X/MI350X/MI355X cookbook recipes: #49707\r\n* [Fix] [AMD] mla: Bound absorb-BMM wave budget (follow-up to #46918): #49732\r\n* [Perf] [AMD] mhc: Enable AITER mHC kernels on gfx942 (output throughput 205 to 383 tok/s, GLM-5.3-Flash FP8 on 4x MI300X): #50196\r\n* [Perf] [AMD] qwen3.5: Route the 512-expert softmax router through aiter topk_gating on gfx942 (Qwen3.5-397B-A17B on MI325X at c4, TPOT p50 3.33 to 3.16 ms): #50503\r\n* [Feat] [AMD] muse-spark: Add gfx1250 support: #50707\r\n* [Feat] [AMD] dsa: gfx950 sparse MLA, DCP top-k and FP4 index-K kernels for Kimi-K3.1: #50997\r\n* [Feat] [AMD] kimi-k3: gfx950 KDA verify, A8W4 MoE, latent-tail and LL collective kernels: #50998\r\n* [Feat] [AMD] speculative: MLA draft verify, DFLASH MLA context and target-only sampling kernels: #50999\r\n* [Feat] [AMD] kimi-k3: Serve Kimi-K3.1 on MI350X / MI355X (gfx950): #51000\r\n* [Fix] [AMD] unquant: Keep CPU inputs off the AITER GEMM path: #51079\r\n* [Fix] [AMD] fp8-moe: Mark the AITER-shuffled per-tensor FP8 MoE weights is_shuffled: #51463\r\n* [Fix] [AMD] nixl: Bind AITER's HIP runtime before UCX hooks dlopen: #51525\r\n* [Fix] [AMD] kimi-k3: Drop the bundled TreeCore and its build-mode default: #51666\r\n### NPU / Ascend\r\n* [Feat] [NPU] Qwen3.8-Flash-Next: Support graph replay, MTP, and Triton kernels: #37570\r\n* [Feat] [NPU] DSpark: DeepSeek-V4 support DSpark compact mode (mean TPOT 26.27 to 20.87 ms for DeepSeek-V4 DSpark on Ascend): #38440\r\n* [Feat] [NPU] DSpark: Support dsv4 dspark on ascend 950: #39947\r\n* [Feat] [NPU] kimi-k3: Support DCP with shared compact communication: #40825\r\n* [Feat] [NPU] weight-cache: Add NPU weight cache support: #41495\r\n* [Feat] [NPU] dsa: Shard indexer prefill queries across attention TP (1/2): #42977\r\n* [Feat] [NPU] dsa: Token shard, every head for this rank's slice of the tokens (2/2): #42978\r\n* [Feat] [NPU] glm5: Support GLM-5.3-Flash on Ascend A3/A5: #43305\r\n* [Feat] [NPU] quantization: Support online W4A8 MoE: #43739\r\n* [Feat] [NPU] GLM-4.1V: Add ModelSlim W8A8S support with multimodal serving optimizations: #44442\r\n* [Feat] [NPU] diffusion: Integrate MindIE-SD quantized attention into Ascend FA: #46029\r\n* [Feat] [NPU] Quant: Support Qwen3.6-35B-A3B-FP8, a block-FP8 MoE: #46212\r\n* [Feat] [NPU] dspark: Integrate native sampling and verification kernels: #46278\r\n* [Feat] [NPU] moe: Add Ascend Ops backend for MoE prefill and decode: #46282\r\n* [Perf] [NPU] dsv4: Drop host-syncing ops from the decode scheduler chain (aclnnNonzeroV2 + D2H): #46805\r\n* [Feat] [NPU] attention: Support modelslim MLA FP8 KVCache: #46921\r\n* [Feat] [NPU] eplb: Enable dynamic expert load balancing on Ascend: #47574\r\n* [Feat] [NPU] longcat: Support Longcat2.0 for arch22 NPU: #47917\r\n* [Feat] [NPU] hicache: Support AIV transfers for MLA and DeepSeek V4: #48031\r\n* [Feat] [NPU] attention: Support Modelslim GQA mxfp8 kvcache for 950 NPU: #48126\r\n* [Feat] [NPU] HiCache: Support Mooncake L3 for DeepSeek-V4 and GLM-5.2: #49054\r\n* [Feat] [NPU] DSpark: Support multi-stream execution in draft layers (mean TPOT 17.86 to 16.07 ms with DSpark on Ascend): #49294\r\n* [Perf] [NPU] MiniMax-H3: Optimize RMSNorm and SwiGLU (10.7% lower latency on 2 NPUs in CI): #49353\r\n* [Feat] [NPU] prefill: Breakable prefill graph for DSV4 and ascend_ops MoE: #49481\r\n* [Feat] [NPU] hicache: Support modelslim MLA fp8 kv and GQA mxfp8 kv for L2 Hicache: #50023\r\n* [Feat] [NPU] attention: Support FP8 KV for DSA prefill context parallelism: #50096\r\n* [Feat] [NPU] attention: Support FP8 KV for DSA decode context parallelism: #50097\r\n### CPU / Intel / XPU\r\n* [Feat] [XPU] graph: Add full prefill graph: #30980\r\n* [Feat] [CPU] glm_ocr: Add model support: #37597\r\n* [Feat] [CPU] quantization: Add CPU FP8/INT8 quant ops and compressed-tensors support: #41329\r\n* [Feat] [XPU] quant: Add MXFP8 W8A8 compressed-tensors: #41532\r\n* [Feat] [XPU] GDN: Support speculative decoding: #44017\r\n* [Feat] [CPU] cpu-graph: Add prefill torch compile graph and dynamic graph support: #44394\r\n* [Feat] [Intel] lora: Add intel_xpu LoRA backend: #44769\r\n* [Feat] [Intel] CPU-core-binding: Support Compute Building Block for next Gen Xeon: #45717\r\n* [Feat] [Intel] mem_cache: Enable the HiCache Mamba host pool on XPU: #46610\r\n* [Feat] [XPU] xpu: Consolidate simple XPU enablements: #46623, #47956\r\n* [Feat] [CPU] model: Support Intern-S2-Mobius models on CPU: #48364\r\n* [Feat] [Intel] xpu_kernel: Update sglang-kernel-xpu to 0.6.0: #48583\r\n### MUSA / Moore Threads\r\n* [Feat] [MUSA] breakable: Support portable capture status: #47034\r\n### Cambricon MLU\r\n* [Feat] [MLU] platform: Add initial support for Cambricon MLUs: #45149\r\n### T-Head SAIL (PPU)\r\n* [Feat] sail: Support SAIL FA3 and FlashMLA attention backends: #45946\r\n## Docs and dependencies\r\n 25 changes: Cookbook Updates, Dependencies \r\n### Cookbook Updates\r\n* Kimi-K3.1-Pro: a new page with GB300 AgentX launches, MI35x single-node and PD recipes (host network with RDMA, Ionic provider), and prefill cells without PP chunk sizing flags: #48413, #48551, #48429, #49022, #49453, #49716\r\n* New pages for the models in this release: ERNIE-5.5-Flash (#48546), LFM3 (#46859), Unlimited-OCR-2 with NVIDIA recipes (#47861), and MiniMax-H3-Image with measured deployment performance: #49593\r\n* DaisyRose-27B: a new page (runs on the Qwen3.8-27B architecture): #51290\r\n* New pages for models that run on preview images in this release: Inkling-2-Small (#50185) and Hy4-flash: #51160\r\n* DeepSeek-V4 and DeepSeek-V4.1: refreshed AMD recipes (including the MI355X C1 monokernel recipe) and MI355X DP-attention agentic recipes at concurrency 128 and 256: #46966, #47006, #50398, #50677\r\n* GLM-5.1, GLM-5.2 and GLM-5.3: Ascend A3 scenarios for GLM-5.1, MI355X AgentX recipes for GLM-5.2 and GLM-5.3 (with DCP4, MTP, the AMD monokernel and write-back HiCache), and B300 TP4 tuning for GLM-5.3-Flash: #45655, #47331, #47615, #50456, #46825, #46662, #50678, #49071, #50041\r\n* MiniMax-M3 and MiniMax-M3.1-Flash: GB300 PD, monokernel and DEP16 AgentX points, B300 TP2 points, a verified MI355X high-throughput recipe, and trtllm_mha decode on GB300: #47187, #47303, #47623, #47699, #47791, #47844, #48070\r\n* Muse Spark and Muse Spark Open: a TPU v7 recipe, unified memory control, and refreshed MI355X AgentX recipes: #48277, #45360, #47394, #47422, #47539, #49087\r\n* Qwen3.5, Qwen3-VL and Qwen3.8-Flash-Next: MI300X and MI355X FP8 agentic recipes for Qwen3.5, a TRT-LLM MHA recipe for Qwen3-VL-4B on B300, and B300 NVFP4 and MI355X AgentX, monokernel and HiCache commands for Qwen3.8-Flash-Next: #46757, #50402, #51152, #48051, #47560, #47520, #47951, #48432, #48879\r\n* SemiAnalysis InferenceX AgentX: launches and agentic long-context points refreshed to InferenceX main across model families: #46807, #46948, #47027, #47214, #47464, #47929, #48392, #48634, #48857, #49260, #49787, #50081, #50289, #50766\r\n* SGLang-Diffusion: measured defaults for MiniMax-H3, FastH3 Omni, MOSS-Image and Qwen-Image-2.1, corrected Wan2.1 / Wan2.2 requests, and fixed commands, model IDs and catalog entries: #47587, #47176, #48503, #49671, #46052\r\n* Nemotron 3 Nano Omni uses the `nemotron_3` reasoning parser (#50815), and the cookbook navigation groups models by publisher: #47900\r\n### Dependencies\r\n* FlashInfer 0.7.2 to 0.7.3 (#48468) and then 0.7.4: #49771\r\n* sglang-kernel 0.4.10 to 0.4.11, the first release without FA3 or the bundled `triton_kernels`: #50397, #50260, #49662\r\n* sgl-deep-gemm 0.2.3.post2 to 0.2.9 (#47894, #48424, #48984, #50016, #51048) and sgl-flash-mla 1.0.0 to 1.0.5: #48525, #49362, #50016\r\n* humming-kernels 0.1.12 to 0.1.18 (#46018) and tml-renderers 0.1.0 to 0.4.1: #50522\r\n* New dependencies: sgl-fa3 0.1.0 on Linux x86_64 (#50260, #50397), blake3 for multimodal cache identities (#47120), and grpcio / protobuf in place of smg-grpc-servicer: #50671\r\n* flash-attn-4 is no longer a default dependency (#48829), and pillow is capped below 13: #46291\r\n* Mooncake 0.3.14: #48192\r\n* Docker: the CUDA 13.4 image moves to torch 2.15 (#45858, #48279) and its nightly is published for x86_64 too (#47999); new Arm CPU images (#48410); EFA installer 1.51.0 (#46892); and tested NVIDIA megakernel pins, with releases pinned and nightlies following Mega main: #47145, #48719, #49410\r\n* ROCm: sgl-amd-mono pin moves to `a04ceab` (#46902, #46951, #47483, #50813), AITER `581579ab5` for gfx942 / gfx950 (#50759), rccl `d2e0de35` (#47940), and fastokens in the ROCm image: #47923\r\n* XPU: sglang-kernel-xpu 0.6.0, pinned by version: #48583, #46519\r\n* NPU: SGLANG_KERNEL_NPU_TAG 2026.9.0.post12: #47217\r\n* Cambricon MLU: a new MLU dependency set (torch-mlu 1.34.1, torch-mlu-ops 1.13.0, triton 3.4.0+mlu2.1.3) in `pyproject_other.toml`: #45149\r\n* T-Head SAIL PPU: add flash-attention-for-sail, flashinfer-for-sail, and flashmla-for-sail to the `srt_sail` extra in `pyproject_other.toml`: #45946\r\n**Full Changelog**: [https://github.com/sgl-project/sglang/compare/v0.5.23...v1.0.0](https://github.com/sgl-project/sglang/compare/v0.5.23...v1.0.0)",
+      "four_elements": {
+        "pain_point": "旧版 0.5 对无法兑现的启动参数只给警告然后悄悄替换或忽略，非法请求拖到执行中才崩，管理员路由仅靠 --api-key 就能打开；升级时用户既不知道哪些配置真的生效，也难定位线上崩溃是配置错还是请求错。",
+        "mechanism": "① 启动期校验：无法兑现的 flag/枚举/环境变量直接终止启动并指出替代项，非法环境变量值不再回退默认；② 入口校验：一批非法请求在入口返回 4xx 而非后续崩溃；③ 管理面收紧：敏感路由必须 --admin-api-key，Python 与 Rust 服务共读一张路由鉴权表；④ 服务栈替换：sgl-router 0.1.0 取代 sgl-model-gateway，实验性 Rust 前端覆盖近全部 HTTP API（默认关闭，SGLANG_RUST_SERVER=1）；⑤ 性能侧为调度器、HiCache、注意力/MoE 内核与 PD 路径的逐 PR 优化。",
+        "experiments_summary": "性能数字均为逐 PR 的微基准或特定部署点，原文未给出统一评测协议：DeepSeek-V4.1-Flash PD 在 GB300 上单 GPU 吞吐最高 +59%（agentic 多轮流量，347,197→551,223 tok/s/GPU）；4×B300 长共享前缀首 token 快 36–49%（mean TTFT 250.88→132.11 ms）；Qwen3-235B FP8 TP4 在 MI325X 低并发输出 133→289 tok/s；Gemma-4 在 H200 FP8 KV 池 405,504→811,072 tokens、吞吐最高 +25%；多 LoRA PP 在 2×H200 上 44.3→250.2 tok/s。均未单列种子数、重复次数与置信区间。",
+        "repro_and_reference": "代码与 Docker 镜像（CUDA 13、ROCm MI35x/MI30x、XPU、CPU）公开，PyPI 可装；但复现性能声明需对应高端卡（GB300/B300/H200/MI355X）与特定模型权重（Kimi-K3.1-Pro、DeepSeek-V4.1-Flash 等），单卡消费级仅 Paged Experts 的 14 tok/s 场景可及。复现成本主要在硬件而非代码。",
+        "experiment_rows": [
+          {
+            "benchmark": "DeepSeek-V4.1-Flash PD agentic 多轮",
+            "metric": "单 GPU 吞吐 (tok/s/GPU)",
+            "value": "551,223",
+            "baseline_delta": "347,197 → 551,223（约 +59%）",
+            "setup_note": "GB300，agentic trace；分母为单 GPU 吞吐，未给重复次数",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "DeepSeek-V4.1-Flash 长共享前缀",
+            "metric": "mean TTFT (ms)",
+            "value": "132.11",
+            "baseline_delta": "250.88 → 132.11（约 -47%）",
+            "setup_note": "4×B300，C4；原文称首 token 快 36–49%",
+            "verified": false,
+            "unverified_numbers": [
+              "47%"
+            ]
+          },
+          {
+            "benchmark": "Qwen3-235B-A22B FP8 TP4",
+            "metric": "输出吞吐 (tok/s)",
+            "value": "289",
+            "baseline_delta": "133 → 289（并发 4）",
+            "setup_note": "MI325X，AITER CK blockscale GEMM 设为默认；低并发点",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Gemma-4-31B-it FP8-block",
+            "metric": "KV 池 tokens / 输出吞吐",
+            "value": "811,072 tokens；吞吐最高 +25%",
+            "baseline_delta": "405,504 → 811,072 tokens",
+            "setup_note": "1×H200，1k in/256 out，FP8 KV 为 opt-in",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Llama-3.1-70B 多 LoRA + PP",
+            "metric": "输出吞吐 (tok/s)",
+            "value": "250.2",
+            "baseline_delta": "44.3 → 250.2（约 5.6×）",
+            "setup_note": "2×H200；分母为输出 token 吞吐",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "DeepSeek-V4-Flash（167 GB 权重）",
+            "metric": "解码速度 (tok/s)",
+            "value": "约 14",
+            "baseline_delta": "",
+            "setup_note": "单张 16 GB RTX 5070 Ti + 62 GB 内存，Paged Experts 从磁盘换页；无对照基线",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "原文未单列（作为推理框架，涉及 DeepSeek-V4.1-Flash、Qwen3-235B、Llama-3.1-70B、Gemma-4、Kimi-K3.1-Pro 等外部模型）",
+        "gpu_and_duration": "训练不涉及；推理侧提及 GB300、4×B300、8×H200、MI325X、MI355X、RTX 5070 Ti 等，耗时原文未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "这是版本发布说明而非可检验的方法主张：性能数字来自逐 PR 的特定部署点，缺少统一协议、种子与对照，机制贡献无法与硬件/模型规模收益分离。",
+        "critique_points": [
+          "核心主张“1.0 更快”依赖特定硬件与流量形态（GB300 agentic trace、4×B300 长前缀、MI325X 低并发），在短前缀、高并发或不同 batch 分布下 +59%/+49% 是否保持无证据；Paged Experts 的 14 tok/s 也无对照基线，泛化性未验证。",
+          "基线不公平风险：多数对比是同一 PR 前后而非与 v0.5.23 整体对照，且部分收益来自把 AITER CK GEMM 设为默认、FP8 KV 改为 opt-in 等默认值变更，属于配置切换而非纯机制；原文未给种子数、重复次数与方差，无法判断差异是否超出噪声。",
+          "消融不可独立识别新意：1835 个 PR 混合了接口收紧、Rust 服务栈、内核优化与默认值调整，未控制基座、数据与算力做单变量消融，无法区分规模/硬件收益与机制贡献；建议用同一模型同一卡对 v0.5.23 与 v1.0.0 做固定 trace 的 A/B 并报告多种子分布。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 17.9
+    },
+    {
+      "slug": "gui-rl-2612-04357",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "让电脑操作智能体真正看屏幕的接地策略学习",
+      "title_en": "Grounded Policy Learning for Computer Use Agents",
+      "one_line_pain": "智能体照着任务剧本盲猜下一步、不读当前屏幕，点开关没反应也当成功；GPL把“动作是否与当前屏幕一致”变成奖励而非模仿目标",
+      "metric_badges": [
+        {
+          "text": "OSWorld-Verified成功率",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "屏幕敏感度指数SSI",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Hyunseo Yang",
+        "Byungwoo Jeon",
+        "Jinheon Baek",
+        "Jinwoo Shin"
+      ],
+      "published_date": "2026-12-02",
+      "venue_or_source": "arXiv cs.AI",
+      "url_primary": "https://arxiv.org/abs/2612.04357",
+      "url_pdf": "https://arxiv.org/pdf/2612.04357",
+      "url_arxiv_html": "https://arxiv.org/html/2612.04357",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.04357",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen. We attribute this behavior to imitation learning on human demonstrations, in which nearly every action has its intended effect. The agent can therefore predict the next action from the instruction and its previous actions without reading the current screen. To address this, we introduce Grounded Policy Learning (GPL), a simple, yet effective reinforcement learning framework that rewards a CUA for actions that match the current screen rather than for actions that are merely plausible for the given task. Specifically, to prevent the agent from earning this reward without reading the screen, GPL first constructs counterfactual state pairs and then trains the agent using the pairs. Each pair keeps the instruction and previous actions the same and contrasts a screenshot and the screen description that the agent writes before acting with a realistic variant. The variant replaces either one sentence of the description with a sentence that describes the previous or next screen, or one interface element in the screenshot with a similar element from another screenshot. We also introduce a new benchmark called CUASense, whose screen sensitivity index measures how much the actions of a CUA change when only the current screenshot is edited. With only 1K AgentNet demonstrations, GPL improves the OSWorld-Verified success rate from 37.6% to 48.0% on Qwen3.5-9B and from 63.6% to 68.3% on UI-Venus-2-9B, while increasing screen sensitivity index from 54.7 to 63.0 on Qwen3.5-9B.\n[Comment: 23 pages, 9 figures]",
+      "four_elements": {
+        "pain_point": "长程桌面任务里，智能体常做出“对任务合理、对屏幕不合理”的动作：比如点了开关但界面没变，它仍按开关已打开继续操作并报告完成。作者把根因归到模仿学习——人类演示里几乎每个动作都生效，于是策略可以只靠指令和历史动作预测下一步，完全不读当前截图，而模仿损失不会惩罚这种捷径。",
+        "mechanism": "①策略在每步动作前先写一段当前屏幕描述（若干语句），动作基于该描述生成；②用已收集的SFT轨迹构造反事实状态对：保持指令与历史动作不变，只把描述中一句换成描述上一屏或下一屏的句子，或把截图里一个界面元素换成另一张真实截图中的相似元素；③每对中正例与反例共享同一动作、仅屏幕线索不同，用偏好优化目标训练策略偏好与当前屏幕一致的正例，从而惩罚“屏幕变了动作不变”的步骤；④全程不需要环境交互和额外人工标注，仅用1K条AgentNet轨迹。",
+        "experiments_summary": "在OSWorld-Verified上，Qwen3.5-9B成功率37.6%→48.0%（+10.4个百分点），UI-Venus-2-9B 63.6%→68.3%（+4.7个百分点）；在自建CUASense上，屏幕敏感度指数Qwen3.5-9B 54.7→63.0，UI-Venus-2-9B 72.1→75.5。训练数据为1K条AgentNet演示。所给材料未单列卡数、训练时长、随机种子数与多次运行的方差，也未给出与等算力SFT/结果奖励RL基线的对照数字。（⚠️ 原文待核数字：10.4、4.7、5）",
+        "repro_and_reference": "方法本身不依赖在线环境，数据构造（文本替换+元素替换）与偏好训练流程描述较完整，复现门槛主要在基座模型与OSWorld评测环境：需能跑9B级多模态模型的训练与桌面虚拟机评测。代码与GPL-Data是否公开、CUASense的构建细节与评测脚本在摘要与片段中未说明，所给材料未单列算力预算，完整复现成本需以原文附录为准。",
+        "experiment_rows": [
+          {
+            "benchmark": "OSWorld-Verified",
+            "metric": "任务成功率",
+            "value": "48.0%（Qwen3.5-9B）；68.3%（UI-Venus-2-9B）",
+            "baseline_delta": "+10.4个百分点（37.6→48.0）；+4.7个百分点（63.6→68.3）",
+            "setup_note": "分母为OSWorld-Verified任务数；训练数据1K条AgentNet轨迹；卡数、种子数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "10.4",
+              "4.7"
+            ]
+          },
+          {
+            "benchmark": "CUASense",
+            "metric": "屏幕敏感度指数SSI",
+            "value": "63.0（Qwen3.5-9B）；75.5（UI-Venus-2-9B）",
+            "baseline_delta": "+8.3（54.7→63.0）；+3.4（72.1→75.5）",
+            "setup_note": "SSI定义为仅编辑当前截图后动作变化程度，已扣除同屏重复采样的自然波动；具体任务数与采样次数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "8.3",
+              "3.4"
+            ]
+          }
+        ],
+        "backbone_and_params": "Qwen3.5-9B与UI-Venus-2-9B，均为9B级多模态模型；所给材料未单列可训练参数量与是否全参微调。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用卡型、卡数与耗时。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动。",
+        "verdict_label": "机制清晰待复现验证",
+        "verdict_reason": "把“接地”从模仿行为改成可验证的偏好奖励，并在两个9B模型上同时提升成功率与屏幕敏感度，方向有说服力；但缺少等算力基线与种子方差，增益中机制贡献与训练量贡献尚未分离。",
+        "critique_points": [
+          "核心假设是“屏幕描述+单元素替换足以区分接地与否”，但当反事实替换的句子或元素与真实屏幕语义接近（如相邻界面高度相似、动态加载区域）时，偏好信号可能退化为噪声；摘要只报告两个模型上的SSI提升，未给出跨应用类型或分布外界面的泛化证据。",
+          "基线公平性存疑：对比的是SFT后的原始策略，未说明是否与等数据量、等算力的额外SFT或结果奖励RL对照；OSWorld-Verified成功率的分母任务数、评测重复次数与随机种子方差未在材料中给出，单次运行的百分点差异可能被采样波动吞掉。",
+          "消融需独立识别新意：文本反事实与图像反事实、偏好目标与普通SFT在控制数据与基座后应分别拆开；材料称“rollout与描述均由策略自身产生仍有效”，但未给出各组件单独贡献的数字，无法判断增益来自接地奖励还是额外训练轮次与描述格式本身。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.2
+    },
+    {
+      "slug": "gui-rl-2612-05094",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "中央凹式宽深视觉测试时缩放用于GUI定位",
+      "title_en": "FoveaFocus: Foveated Width-and-Depth Visual Test-Time Scaling for GUI Grounding",
+      "one_line_pain": "高分辨率专业界面单次预测常漏掉目标区域或点击偏出控件框，而朴素裁剪放大又会切掉远处标签与表头等消歧线索",
+      "metric_badges": [
+        {
+          "text": "ScreenSpot-Pro +18.47",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "OSWorld-G +7.06",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：training-free",
+      "authors": [
+        "Zihang Li",
+        "Kean Shi",
+        "Baobao Chang"
+      ],
+      "published_date": "2026-12-03",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.05094",
+      "url_pdf": "https://arxiv.org/pdf/2612.05094",
+      "url_arxiv_html": "https://arxiv.org/html/2612.05094",
+      "url_github": "https://github.com/idd-d/foveafocus",
+      "url_hf": "",
+      "arxiv_id": "2612.05094",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "GUI grounding translates natural-language instructions into precise screen coordinates for visual GUI agents. On high-resolution professional interfaces, however, single-pass predictions suffer from region-level ambiguity and fine-grained click imprecision, whereas naive local crop-and-zoom often cuts off distant labels or headers needed to disambiguate candidates. We propose FoveaFocus, a training-free visual test-time scaling framework that unifies parallel width exploration and adaptive depth refinement via coordinate-driven foveated resampling. Using only predicted coordinates from a frozen model, FoveaFocus explores search width by clustering sampled full-screen clicks into candidate regions, bridges global and local views via a per-cluster density warp that magnifies nearby rows and columns while preserving full-screen context, and regulates refinement depth via local verification and a consistency gate. Across four frozen open-weight (7B-32B) and proprietary API backbones, FoveaFocus consistently improves grounding without fine-tuning, boosting accuracy by up to 18.47 points on ScreenSpot-Pro (reaching 76.79% on Qwen3-VL-32B-Instruct and 72.55% on non-reasoning GPT-6 Luna) and up to 7.06 points on OSWorld-G (reaching 84.51% and 87.65%). Code is available at https://github.com/idd-d/FoveaFocus\n[Comment: 14 pages, 9 figures]",
+      "four_elements": {
+        "pain_point": "在密集多面板的专业桌面截图上，图标只有几个像素、控件外观高度重复。冻结模型单次全屏预测有两种翻车：一是根本没落在目标区域（区域级歧义），二是找对了控件但点击落在框外一点（细粒度偏移）。作者报告在Qwen3-VL-8B-Instruct上每任务采样24次，Pass@k从57.07%升到62.96%和64.64%，且28.4%的有效首点失误落在目标20个归一化单位内——说明宽度采样和局部微调分别对应这两类失败。但直接裁剪局部会切断用于消歧的远处表头/行标签（如视频轨道缩放条需对齐V1、A1表头），形成上下文-精度的取舍。",
+        "mechanism": "训练无关的测试时缩放，只读冻结模型的输出坐标，不碰注意力图或token概率。三步：①宽度搜索：在全屏上以温度独立采样k次，把像素坐标归一化后用完全连接层次聚类按欧氏距离阈值分组，按簇大小排序得到候选区域均值点。②中央凹形变：对每个候选簇构造可分离的非均匀重采样，沿每个轴用高斯增强的采样密度并取归一化累积映射，把原坐标映射到形变视图；因密度处处为正，映射严格单调，全屏视野与全局空间顺序保留，焦点附近行列被放大、外围被平滑压缩而非丢弃；再在形变视图上贪心查询，把点击映回原像素。③自适应细化：对每个形变预测做保持长宽比的局部无畸变验证裁剪，用仅基于坐标的一致性门控决定提前返回高置信点击，还是触发更深缩放与选择。",
+        "experiments_summary": "在ScreenSpot-Pro与OSWorld-G上，对四个冻结骨干（开源7B–32B与专有API）报告单次通过准确率提升最多18.47点（ScreenSpot-Pro达76.79%于Qwen3-VL-32B-Instruct、72.55%于非推理GPT-6 Luna），OSWorld-G最多7.06点（达84.51%与87.65%）。摘要称优于RegionFocus与MVP（在适用模型上），并以更少token和更低延迟优于两图视图。所给材料未单列各基线的具体数值、种子数、卡数与耗时；指标分母为任务级单次通过准确率（Pass@1口径），宽度搜索的Pass@k仅用于动机分析。",
+        "repro_and_reference": "代码已公开（github.com/idd-d/foveafocus），方法训练无关，复现门槛主要在推理算力：每任务需k次全屏采样加每簇形变查询与局部验证，成本随k和簇数线性增长；32B骨干的显存与吞吐是主要瓶颈。所给材料未给出k、簇数上限、温度等超参的具体取值与消融表，完整复现需读正文算法1与附录A。",
+        "experiment_rows": [
+          {
+            "benchmark": "ScreenSpot-Pro",
+            "metric": "单次通过准确率",
+            "value": "76.79%（Qwen3-VL-32B-Instruct）；72.55%（GPT-6 Luna）",
+            "baseline_delta": "最多+18.47点",
+            "setup_note": "冻结骨干、训练无关；分母为任务级单次通过；种子与卡数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld-G",
+            "metric": "单次通过准确率",
+            "value": "84.51%；87.65%",
+            "baseline_delta": "最多+7.06点",
+            "setup_note": "同上；对应骨干原文未在摘要中逐一对齐",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "ScreenSpot-Pro（动机分析）",
+            "metric": "Pass@k",
+            "value": "57.07%→62.96%→64.64%",
+            "baseline_delta": "",
+            "setup_note": "Qwen3-VL-8B-Instruct，每任务24次独立采样，温度开启；非最终方法指标",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "四个冻结骨干：开源7B–32B（含Qwen3-VL-8B-Instruct、Qwen3-VL-32B-Instruct）与专有API（含非推理GPT-6 Luna）；其余骨干名称所给材料未单列。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用卡型及耗时；方法本身无训练，仅推理。",
+        "seeds_note": "所给材料未单列随机种子数及波动；仅提及每任务24次独立采样用于Pass@k动机分析，温度采样本身引入方差但未报告多种子重复。",
+        "verdict_label": "机制清晰待精读复现",
+        "verdict_reason": "坐标驱动的中央凹形变在保留全局上下文的同时放大候选，思路自洽且训练无关、代码公开；但增益是否来自机制而非采样宽度与算力预算，需看控制k与簇数的消融及多种子方差。",
+        "critique_points": [
+          "核心假设是“模型自身采样坐标能覆盖正确候选区域且形变后仍可读”。若目标控件与远处表头的对应关系依赖超出焦点带宽的细长对齐（如跨多行的表格行列），或界面缩放/分辨率分布偏移使归一化阈值失配，宽度聚类可能把正确簇排到后面、形变压缩掉关键外围像素；材料未给出跨分辨率、跨应用类型的泛化证据。",
+          "基线公平性存疑：对比RegionFocus与MVP时，FoveaFocus每任务多花k次全屏采样加每簇形变与验证查询，token与延迟预算明显更高；摘要称“更少token更低延迟”但未给对照口径。评测器对点击容差的定义、温度采样带来的种子方差、以及32B骨干的算力预算是否与基线一致，均未在材料中说明，可能改变比较结果。",
+          "消融需在固定骨干与数据下独立拆解宽度搜索、中央凹形变、一致性门控三者贡献，并控制总查询次数与k；否则18.47点的提升可能主要来自并行采样宽度（scaling）而非形变机制。材料未展示去掉形变仅用裁剪、或固定k只改门控的对照，无法判定新意归属。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.5
+    },
+    {
+      "slug": "ossl-ood-2612-06022",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "subtopics": [
+        "open-world-vocab"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "免筛选协方差校正均值差投影的测试时OOD检测",
+      "title_en": "CAMP: Selection-Free Test-Time Out-of-Distribution Detection with Vision-Language Models",
+      "one_line_pain": "现有测试时OOD检测只挑高置信样本更新记忆，边界模糊样本被丢弃，导致ID均值估计偏移、近OOD检测翻车；CAMP改为全。",
+      "metric_badges": [
+        {
+          "text": "FPR@95",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "AUROC",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：test-time",
+      "authors": [
+        "Hyunwoo Park",
+        "Saerin Lim",
+        "Seoung Bum Kim"
+      ],
+      "published_date": "2026-12-03",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.06022",
+      "url_pdf": "https://arxiv.org/pdf/2612.06022",
+      "url_arxiv_html": "https://arxiv.org/html/2612.06022",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.06022",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Out-of-distribution (OOD) detection, which identifies test samples outside the in-distribution (ID) classes, is essential for reliable open-world deployment. Pretrained vision-language models enable zero-shot OOD detection using ID class names, and test-time methods further adapt the detector using an unlabeled test stream. However, existing test-time methods typically update their memories or proxies using only high-confidence samples. This selection bias overrepresents easy samples and excludes ambiguous ones, potentially limiting detection performance. To address this issue, we propose covariance-adjusted mean-difference projection (CAMP). Our key observation is that OOD samples shift the stream mean away from the ID mean toward the OOD feature region. CAMP computes the stream mean with equal weights and estimates the ID mean with confidence weights, both from all recent samples. It then adjusts their difference with the ID covariance to suppress variation within the known classes. Finally, each sample is scored by its projection onto this adjusted direction. CAMP requires no additional training or sample selection. Under the ideal condition, its score can be interpreted as a least-squares linear approximation of the density ratio between the stream and ID distributions. Across benchmarks built on ImageNet-1K, CIFAR-10, and CIFAR-100, CAMP achieved the best average performance in six of seven settings against zero-shot and test-time methods. On the ImageNet-1K benchmark, its false positive rate at a 95% true positive rate was 5.30%, compared with 9.98% for the strongest competing method. Further analyses showed that using all samples, rather than only confidently classified ones, improves CAMP's detection performance.",
+      "four_elements": {
+        "pain_point": "开放世界部署时，测试流里混着ID和OOD样本。已有测试时方法（如AdaNeg、TANL）用检测器自己的置信度做硬筛选，只把高置信样本当作伪ID或伪OOD去更新文本代理或视觉记忆。结果是简单样本被反复强化，ID-OOD边界附近的模糊样本被系统性排除，估计出的ID均值偏离真实ID均值（原文图1(a)），近OOD场景下检测性能被拖累。",
+        "mechanism": "CAMP不训练、不筛选，按批处理冻结CLIP特征。第一步，在最近样本窗口内对所有样本等权求流均值，OOD样本会把流均值从ID均值推向OOD特征区域，二者之差即均值差。第二步，用置信度加权估计ID均值与ID协方差，权重来自检测器置信度而非硬筛选，因此模糊样本仍参与估计。第三步，用ID协方差对均值差做校正，压制ID类内变化。第四步，每个样本的OOD分数等于其特征在协方差校正后均值差方向上的投影。理想条件下（置信权重能复现ID分布的均值与协方差），该投影可解释为流分布与ID分布密度比的least-squares线性近似。",
+        "experiments_summary": "在ImageNet-1K、CIFAR-10、CIFAR-100构建的基准上，用CLIP做零样本与测试时对比，七个设置中六个取得最佳平均性能。ImageNet-1K基准上FPR@95为5.30%，最强对比方法为9.98%；OpenOOD ImageNet-1K近OOD组FPR@95从TANL的59.64%降到46.05%，AUROC从84.60%升到90.05%。原文未单列所用GPU型号与数量、训练/推理耗时、随机种子数及多次运行波动；CAMP本身免训练，但测试流窗口长度、批大小、置信权重形式等超参的敏感性在给定片段中未展开。",
+        "repro_and_reference": "方法免训练，复现门槛主要在CLIP推理与测试流模拟，算力门槛相对低；但需注意原文未给出代码仓库链接（GitHub字段为空），完整复现依赖作者后续开源或按方法描述自行实现窗口统计、置信加权与协方差校正。基准构建（ImageNet-1K与OpenOOD的ID/OOD划分、近OOD/远OOD分组）需与原文口径对齐，否则FPR@95不可直接比较。",
+        "experiment_rows": [
+          {
+            "benchmark": "ImageNet-1K OOD",
+            "metric": "FPR@95",
+            "value": "5.30%",
+            "baseline_delta": "对比最强竞争方法9.98%，低4.68个百分点",
+            "setup_note": "零样本与测试时方法对比；分母为ID/OOD测试样本，具体规模与预算原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "4.68"
+            ]
+          },
+          {
+            "benchmark": "OpenOOD ImageNet-1K 近OOD",
+            "metric": "FPR@95",
+            "value": "46.05%",
+            "baseline_delta": "对比TANL 59.64%，低13.59个百分点",
+            "setup_note": "近OOD分组；分母为近OOD测试样本，卡数与种子原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "13.59"
+            ]
+          },
+          {
+            "benchmark": "OpenOOD ImageNet-1K 近OOD",
+            "metric": "AUROC",
+            "value": "90.05%",
+            "baseline_delta": "对比TANL 84.60%，高5.45个百分点",
+            "setup_note": "近OOD分组；分母为近OOD测试样本，卡数与种子原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "5.45"
+            ]
+          }
+        ],
+        "backbone_and_params": "冻结的CLIP视觉-语言模型；具体CLIP变体与参数量在所给材料中未单列。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用卡型、卡数与耗时；方法本身免训练，推理开销主要来自流窗口统计与协方差估计。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "免筛选全样本估计ID均值并用协方差校正投影，直接针对硬筛选偏差，且在OpenOOD近OOD上FPR@95从59.64%降到46.05%，增益幅度大且方向一致；但种子方差、超参敏感性与代码完整度在给定材料中缺失，复现前需补齐。",
+        "critique_points": [
+          "核心假设是OOD样本把流均值推离ID均值、且沿均值差方向OOD更远；当OOD分布与ID在特征空间高度重叠、或测试流中OOD比例极低/极高时，流均值偏移可能被噪声淹没，近OOD增益能否保持需看原文未展开的OOD比例与窗口长度扰动实验。",
+          "基线公平性存疑：对比的TANL、AdaNeg等测试时方法是否在同一CLIP基座、同一测试流顺序与批大小、同一置信阈值调参预算下运行，给定片段未说明；FPR@95对阈值尾部敏感，种子方差与流顺序方差可能改变百分点差距，原文未单列种子数。",
+          "消融需独立识别新意：等权流均值、置信加权ID均值、ID协方差校正三者应分别去掉做对照，并控制窗口长度与批大小；原文仅报告“用全样本优于只用高置信样本”，尚不足以区分协方差校正与均值差方向本身的贡献。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.9
+    },
+    {
+      "slug": "gui-rl-2612-00173",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "终端智能体：视觉化评测基准",
+      "title_en": "TerminalWorld Multimodal: Agentic Terminal Use Is Visual",
+      "one_line_pain": "旧终端基准把交互当纯文本序列，忽略TUI二维渲染与实时控制，本文建视觉沙箱基准测多模态智能体",
+      "metric_badges": [
+        {
+          "text": "365任务/60个TUI应用",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "GPT-6 Astra 45.5%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Zhaoyang Chu",
+        "Tianyi Zhao",
+        "Shuaiting Li",
+        "Peter O'Hearn",
+        "Mark Harman",
+        "Earl T. Barr",
+        "Federica Sarro",
+        "He Ye"
+      ],
+      "published_date": "2026-11-30",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.00173",
+      "url_pdf": "https://arxiv.org/pdf/2612.00173",
+      "url_arxiv_html": "https://arxiv.org/html/2612.00173",
+      "url_github": "https://github.com/terminalworld/terminalworld-multimodal.",
+      "url_hf": "https://huggingface.co/datasets/terminalworld",
+      "arxiv_id": "2612.00173",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Terminals play a central role in computer use, yet they have been largely overlooked by existing multimodal research. One might assume that terminal interaction is simply a textual sequence-to-sequence problem, naturally suited to a language model issuing shell commands and reading character streams. Yet we argue that the terminal is inherently a visually rich environment: modern Terminal User Interface (TUI) applications render complex two-dimensional displays and animations, supporting tasks across 3D modeling (e.g., CAD design, mesh segmentation), scientific research (e.g., protein structure analysis, gene sequence alignment), and real-time control (e.g., strategy gaming, cluster monitoring). In this work, we introduce TerminalWorld Multimodal, a benchmark of 365 tasks across 60 TUI applications in 12 categories, in which an agent must accomplish a terminal goal by observing the rendered screen and acting through keystrokes and mouse input. Comprehensive experiments across 12 frontier multimodal models on the hard subset of 200 tasks show that current agents still struggle: the strongest proprietary model, GPT-6 Astra, solves only 45.5% overall, and open-weight models reach at most 12.0%. Although most models already handle routine software and system tasks well (up to 70.0%), even the best model solves fewer than half of the scientific tasks (47.8%), and its success rate drops further when tasks span multiple applications (31.8%) or require real-time control (23.3%). Project page: https://terminalworld.ai/multimodal. Code and benchmark data are available at https://github.com/terminalworld/TerminalWorld-Multimodal.\n[Comment: Project page: https://terminalworld.ai/multimodal. Code: https://github.com/terminalworld/TerminalWorld-Multimodal. Dataset: https://huggingface.co/datasets/terminalworld/TerminalWorld-Multimodal]",
+      "four_elements": {
+        "pain_point": "现有终端基准（如摘要提到的[40,9]）把终端交互当作命令行文本的序列到序列问题，只喂字符流。但真实终端里，系统仪表盘、3D CAD编辑器、分子查看器这类TUI应用靠光标定位、颜色、空间布局甚至内联位图来维持交互状态，纯文本管道会丢掉这些二维信息，导致智能体在需要看屏幕才能判断状态的任务上翻车。",
+        "mechanism": "①把每个任务放进沙箱化视觉环境，屏蔽后端shell和文件访问，智能体只能通过截图或视频观察实时渲染屏幕；②动作空间改为键盘按键和鼠标输入，而非文本命令管道；③任务完成后由隐藏的、基于结果的程序化验证器打分，不用MLLM裁判也不做刚性按键匹配；④在178个不含Sixel图形的任务上额外做像素观测与信息同构的2D字符网格观测的对照，用来分离视觉通道本身的贡献。",
+        "experiments_summary": "在200个困难子集任务上评测12个前沿MLLM（7闭源5开源），各配官方agent harness、统一工具接口、推理强度设为high、每任务最多600轮、2小时时限。GPT-6 Astra解45.5%，GPT-6.1 Sol 40.0%，Gemini 4 Argon 29.5%，Claude Opus 5 28.5%，其余低于20%；开源最好Kimi K3仅12.0%，其余四个≤6.0%；74个任务（37.0%）无任何模型解出，仅1个被全部12个模型解出。分类上常规软件/系统任务最高70.0%，科学任务最好47.8%，跨应用31.8%，实时控制23.3%。测试时扩展：GPT-6 Astra比GPT-6.1 Sol高5.5点，但平均API成本6.3倍（$14.90 vs $2.38）。原文未单列种子数与方差。",
+        "repro_and_reference": "代码与数据已公开（GitHub与HuggingFace），基准本身可复现；但复现12个前沿模型的完整评测需要闭源API访问与高额API预算（单任务成本量级$2–15），开源模型侧需自备推理算力。沙箱环境与隐藏验证器的完整度需看仓库实现，所给材料未单列卡数与耗时。",
+        "experiment_rows": [
+          {
+            "benchmark": "TerminalWorld Multimodal hard子集（200任务）",
+            "metric": "任务成功率",
+            "value": "45.5%",
+            "baseline_delta": "",
+            "setup_note": "GPT-6 Astra，官方harness，像素观测，600轮/2小时上限；分母为200个任务",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "TerminalWorld Multimodal hard子集",
+            "metric": "任务成功率",
+            "value": "12.0%",
+            "baseline_delta": "",
+            "setup_note": "Kimi K3，开源最好；分母为200个任务",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "TerminalWorld Multimodal hard子集",
+            "metric": "无模型解出任务占比",
+            "value": "37.0%（74个）",
+            "baseline_delta": "",
+            "setup_note": "12个模型并集；分母为200个任务",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "分类子集：科学任务",
+            "metric": "任务成功率",
+            "value": "47.8%",
+            "baseline_delta": "",
+            "setup_note": "最好模型；分母为该类任务数，原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "分类子集：跨应用",
+            "metric": "任务成功率",
+            "value": "31.8%",
+            "baseline_delta": "",
+            "setup_note": "最好模型；分母为该类任务数，原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "分类子集：实时控制",
+            "metric": "任务成功率",
+            "value": "23.3%",
+            "baseline_delta": "",
+            "setup_note": "最好模型；分母为该类任务数，原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "测试时扩展对照",
+            "metric": "成功率差值/API成本",
+            "value": "+5.5点，成本6.3倍（$14.90 vs $2.38）",
+            "baseline_delta": "GPT-6 Astra 相对 GPT-6.1 Sol",
+            "setup_note": "均值API成本口径，原文未给种子与方差",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "评测对象为12个前沿MLLM（含GPT-6 Astra、Claude Opus 5、Gemini 4 Argon、Kimi K3等），各模型参数量原文未单列。",
+        "gpu_and_duration": "所给材料未单列训练/推理卡型与耗时；仅给出每任务最多600轮、2小时时限，以及API成本$2.38–$14.90/任务量级。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "基准有价值机制待证",
+        "verdict_reason": "365任务、60个TUI应用、隐藏结果验证器与像素vs字符网格对照，使“终端是视觉问题”这一主张可检验；但45.5%等数字是基准测量而非方法贡献，视觉通道相对文本网格的增益幅度原文只作定性描述。",
+        "critique_points": [
+          "核心主张“终端本质是视觉问题”依赖像素vs 2D字符网格的对照，但该对照只在178个不含Sixel的任务上做，且原文只定性说视觉利于全局3D几何与内联图形、在密集符号与精确坐标上仍受限；若任务分布偏向纯文本可解的子集，视觉优势可能被高估，跨应用与实时控制场景的泛化证据也仅以成功率分项呈现。",
+          "基线公平性存疑：各模型配各自官方harness，虽统一工具接口与推理强度high，但harness的提示、重试与工具封装差异可能主导结果；600轮/2小时上限与API成本差异（$2.38 vs $14.90）说明预算不等价，且原文未单列种子数与方差，单次运行的百分点差（如26.1点、33.4点）是否超出噪声无法判断。",
+          "消融无法独立识别机制贡献：像素vs字符网格是观测模态对照，但未控制模型规模、harness与推理预算；测试时扩展的+5.5点与6.3倍成本混在一起，无法区分是视觉机制还是算力/模型档位带来的收益，需在固定模型与预算下做模态×预算的交叉对照。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.5
+    },
+    {
+      "slug": "gui-rl-2611-41659",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "人类参照下的GUI定位效率评测",
+      "title_en": "Time to Ground: Can GUI Grounding Match Human Efficiency?",
+      "one_line_pain": "旧基准只看准确率、忽略延迟，导致慢而准的智能体被误判为更优，无法回答它是否比人快，给出GUI-RL实测参照。",
+      "metric_badges": [
+        {
+          "text": "H-GATE",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "9,160任务",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：7 GPU",
+      "authors": [
+        "Chenhao Dang",
+        "Jiahe Song",
+        "Tonghan Wang",
+        "Xiaoce Wang",
+        "Li Meng",
+        "Chuang Wang",
+        "Hengrui Kang",
+        "Zhutao Lv",
+        "Junyan Ye",
+        "Conghui He",
+        "Weijia Li"
+      ],
+      "published_date": "2026-12-03",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2611.41659",
+      "url_pdf": "https://arxiv.org/pdf/2611.41659",
+      "url_arxiv_html": "https://arxiv.org/html/2611.41659",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2611.41659",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "GUI tasks require repeated visual grounding, whose efficiency is key to completion time. Efficiency relative to humans matters for agents' practical value and adoption. High-performing agents often pursue accuracy through extended reasoning, zooming, and cropping at substantial latency costs, yet this trade-off lacks systematic human-referenced evaluation. We introduce ScreenSpot-Efficiency (SS-E), the most comprehensive GUI grounding efficiency benchmark to date. Its 9,160 tasks from real screen recordings span 36 scenario types across diverse devices, covering the vast majority of everyday work and life scenarios. These tasks cover routine grounding for fast localization in common operations and time-sensitive grounding for timely responses to interface changes and other participants' actions. We annotate every task in SS-E and 4 influential grounding benchmarks with human expert completion times. We propose Human-referenced Grounding Accuracy-Time Efficiency (H-GATE), a metric jointly evaluating accuracy and latency against per-task references. Our evaluation spans 5 benchmarks, 7 GPU types, 14 model families, 38 models, and 87 inference configurations. State-of-the-art agents approach human expert efficiency on simple tasks, yet all evaluated agents lag substantially behind on tasks involving small targets, complex interfaces, and stringent response-time requirements, as in SS-E. Extended reasoning and zooming generally reduce efficiency. Moderate reductions in visual-token budgets improve efficiency for some models. Some reduced budgets increase latency relative to the default setting, while aggressive reductions sharply lower grounding accuracy. The most efficient model varies across hardware, and mixture-of-experts models show strong efficiency potential. SS-E and H-GATE support human-referenced efficiency evaluation and guide the development of accurate, responsive GUI agents.\n[Comment: 67 pages, 16 figures, 55 tables. Project page: https://dang-ai.github.io/ScreenSpot-Efficiency]",
+      "four_elements": {
+        "pain_point": "GUI智能体每步都要把动作意图映射到屏幕坐标，延迟会逐步累积，出错还会触发重试。现有评测大多只报准确率，或只报平均延迟，把“对得准但慢”和“快但常错”混在一起比较；而人类完成同一任务的时间本身随任务变化，同样的模型延迟在不同任务上可能意味着领先或落后于人。缺少以人为参照、覆盖多任务多硬件的系统评测。",
+        "mechanism": "①构建ScreenSpot-Efficiency基准：从真实屏幕录制中采集9,160个任务，覆盖36类场景，分为常规定位与时间敏感定位（目标会在推理期间出现、移动或失效）。②对SS-E及4个已有基准的每个任务，标注11名人类专家的平均完成时间作为逐任务参照。③提出H-GATE指标：对每个任务同时按正确性和相对人类参照的延迟打分，并在全任务集上取平均，失败尝试的延迟也计入。④用vLLM在7种GPU、14个模型家族、38个模型、87种推理配置上评测，配置涵盖思考/非思考模式、视觉token预算削减和放大裁剪。",
+        "experiments_summary": "原文称在5个基准、7种GPU（H200、A100、910C、RTX 3090/4090/5090、C550）、38个模型、87种配置上评测，每种模式重复5次、单并发请求。结论为：简单任务上先进智能体接近人类专家效率，但在小目标、复杂界面、严格响应时间任务上全部明显落后；扩展推理与放大裁剪总体降低效率；适度削减视觉token对部分模型提升效率，但部分削减反而增加延迟，激进削减则准确率骤降；最高效模型随硬件变化，MoE模型效率潜力较强。具体数值、各模型卡数与耗时原文未在给定片段中单列。",
+        "repro_and_reference": "基准与H-GATE评测框架有项目页，但给定材料未说明代码与标注是否完整开源。复现门槛主要在硬件：需覆盖7类GPU（含国产910C、C550）与87种配置，单请求串行测量延迟，成本高；若只复现单一硬件子集，结论可能因“最高效模型随硬件变化”而不可迁移。",
+        "experiment_rows": [],
+        "backbone_and_params": "评测覆盖14个模型家族的38个开源权重模型，具体基座与参数量在所给材料中未逐项单列。",
+        "gpu_and_duration": "评测使用H200、A100、910C、RTX 3090、RTX 4090、RTX 5090、C550共7类GPU，每配置5次、单并发；训练未涉及，推理总耗时与各模型分项在所给材料中未单列。",
+        "seeds_note": "每种模式评测5次，但未说明这5次是否对应不同随机种子，也未报告方差或置信区间，所给材料未单列。",
+        "verdict_label": "评测框架有价值待验证",
+        "verdict_reason": "贡献核心是逐任务人类时间参照与H-GATE指标，能揭示平均准确率掩盖的“慢而准”问题；但给定片段未给出任何具体数值，且延迟结论强依赖硬件与单请求测量口径，需看到分项表格才能判断证据强度。",
+        "critique_points": [
+          "核心假设是“逐任务人类平均时间”可作为效率参照，但11名专家的均值会抹平个体差异与任务内波动；在时间敏感任务（目标移动或失效）上，人类参照本身可能不稳定，模型排名对该参照的扰动是否稳健，给定材料未给出敏感性分析。",
+          "基线公平性存疑：87种配置横跨7类GPU，而“最高效模型随硬件变化”，若不同模型未在同一硬件、同一并发与同一token预算下对齐比较，规模或硬件差异可能被误读为机制贡献；5次重复未说明是否为不同种子，方差未知。",
+          "消融能否独立识别新意不清晰：H-GATE同时改变正确性口径（含失败尝试延迟）与时间参照，需控制数据与基座后分别拆解“逐任务人类参照”“失败延迟计入”“token预算削减”各自的贡献，否则无法判断效率差异来自指标设计还是模型本身。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 5.8
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-2612-04814",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput…",
+      "title_en": "DStreamer: Acceptance-Aligned Diffusion Streaming for High-Throughput Serving and Online RLVR",
+      "one_line_takeaway": "属「推理引擎与系统优化 / 多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.04814",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.04814"
+    },
+    {
+      "slug": "fold-gui-rl-2612-02758",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "超越二元基准：端侧计算机使用智能体的遥测评估",
+      "title_en": "Beyond Binary Benchmarks: Telemetry-Grounded Evaluation of On-Device Computer-Using Agents",
+      "one_line_takeaway": "用遥测替代通过率评估端侧小模型CUA，视角务实但偏评测。",
+      "url": "https://arxiv.org/abs/2612.02758",
+      "published_date": "2026-12-01",
+      "venue_or_source": "NeurIPS 2026, Paris, France. Workshop: SLMs for Agentic Systems (arXiv cs.AI)",
+      "arxiv_id": "2612.02758"
+    },
+    {
+      "slug": "fold-vlm-infra-cellgemma-predicting-cell-responses-to-he",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "title_en": "CellGemma: Predicting cell responses to help accelerate cancer research",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Google DeepMind）",
+      "url": "https://deepmind.google/blog/cellgemma-predicting-cell-responses-to-help-accelerate-cancer-research/",
+      "published_date": "2026-12-01",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-accurate-scientific-data-curation-and-cit",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Accurate scientific data curation and citation verification with Google…",
+      "title_en": "Accurate scientific data curation and citation verification with Google Antigravity",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Google DeepMind）",
+      "url": "https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/",
+      "published_date": "2026-12-01",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-45",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "SDK TypeScript Release v0.1.45",
+      "title_en": "SDK TypeScript Release v0.1.45",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：阿里通义 Qwen）",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.45",
+      "published_date": "2026-12-04",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-44",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "SDK TypeScript Release v0.1.44",
+      "title_en": "SDK TypeScript Release v0.1.44",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：阿里通义 Qwen）",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.44",
+      "published_date": "2026-12-03",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-43",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "SDK TypeScript Release v0.1.43",
+      "title_en": "SDK TypeScript Release v0.1.43",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：阿里通义 Qwen）",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.43",
+      "published_date": "2026-12-02",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-05986",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "title_en": "ABot-World-0.5: Reliable Physical Intelligence via Scaling",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 37.5%）",
+      "url": "https://arxiv.org/abs/2612.05986",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.05986"
+    },
+    {
+      "slug": "fold-gui-rl-2612-06078",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "HealthOpsBench：门诊神经科行政工作智能体基准",
+      "title_en": "HealthOpsBench: Administrative Work in Outpatient Neurology",
+      "one_line_takeaway": "聚焦医疗行政任务补空白，但仅40任务且单科室，规模有限。",
+      "url": "https://arxiv.org/abs/2612.06078",
+      "published_date": "2026-12-03",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.06078"
+    },
+    {
+      "slug": "fold-gui-rl-2611-41874",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "I got a 177B model running on my iPhone at 10 tok/s with 1M context…",
+      "title_en": "I got a 177B model running on my iPhone at 10 tok/s with 1M context (Activity: 702): The author ",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1ybd0lu/i_got_a_177b_model_running_on_my_iphone_at_10/",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": "2611.41874"
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-27b-is-coming",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-27B is coming",
+      "title_en": "Qwen4-27B is coming",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/Qwen_AI/comments/1yc1dkq/qwen427b_is_coming_what_we_know_so_far_and_what/",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-vllm-project-vllm-a-high-throughput-and-m",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vllm-project/vllm: A high-throughput and memory-efficient inference and…",
+      "title_en": "vllm-project/vllm: A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/vllm-project/vllm",
+      "published_date": "2026-12-05",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-04759",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Nostos: Towards Place Permanence in Interactive World Generation",
+      "title_en": "Nostos: Towards Place Permanence in Interactive World Generation",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 0.115%）",
+      "url": "https://arxiv.org/abs/2612.04759",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.04759"
+    },
+    {
+      "slug": "fold-gui-rl-2611-41383",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PhoneBench：手机智能体刷榜却败于日常任务",
+      "title_en": "PhoneBench: Phone Agents Ace Existing Benchmarks but Fail Everyday Tasks",
+      "one_line_takeaway": "揭露基准饱和与真实日常任务巨大落差，评测痛点价值高。",
+      "url": "https://arxiv.org/abs/2611.41383",
+      "published_date": "2026-11-30",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2611.41383"
+    },
+    {
+      "slug": "fold-vlm-infra-sierra-completes-3-months-of-work-in-2-da",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Sierra用Codex两天完成三个月工作",
+      "title_en": "Sierra completes 3 months of work in 2 days with Codex",
+      "one_line_takeaway": "客户使用Codex的案例宣传，缺乏可复现技术细节。",
+      "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
+      "published_date": "2026-12-04",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-02762",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "SparseGUI：用学习稀疏注意力加速长程GUI智能体",
+      "title_en": "SparseGUI: Accelerating Long-Horizon GUI Agents with Learned Sparse Attention",
+      "one_line_takeaway": "以稀疏注意力缓解长程截图历史开销，工程价值明确但常规。",
+      "url": "https://arxiv.org/abs/2612.02762",
+      "published_date": "2026-12-01",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.02762"
+    },
+    {
+      "slug": "fold-ossl-ood-2611-40337",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "挖掘暗影：为OOD检测蒸馏暗排序知识",
+      "title_en": "Mining the Shadows: Distilling Dark Ranking Knowledge for OOD Detection",
+      "one_line_takeaway": "从排序暗知识角度改进OOD检测，视角新颖且具实用潜力。",
+      "url": "https://arxiv.org/abs/2611.40337",
+      "published_date": "2026-11-30",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2611.40337"
+    },
+    {
+      "slug": "fold-vlm-infra-expanding-ai-access-for-california-s-publ",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "扩大加州公务员的AI使用权限",
+      "title_en": "Expanding AI access for California’s public servants",
+      "one_line_takeaway": "面向政府机构的ChatGPT企业版优惠公告，非技术研究。",
+      "url": "https://openai.com/index/expanding-ai-access-california-government",
+      "published_date": "2026-12-04",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-00689",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "HELIOS：遥感广义类别发现的双曲方法",
+      "title_en": "HELIOS: Hyperbolic Generalized Category Discovery for Remote Sensing",
+      "one_line_takeaway": "将双曲嵌入用于遥感新类发现，组合新颖但属领域增量。",
+      "url": "https://arxiv.org/abs/2612.00689",
+      "published_date": "2026-12-01",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.00689"
+    },
+    {
+      "slug": "fold-ossl-ood-2611-40276",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "FedBARE：联邦开放集半监督学习的服务端重校准",
+      "title_en": "FedBARE: Server-Side Recalibration for Federated Open-Set Semi-Supervised Learning",
+      "one_line_takeaway": "服务端重校准处理联邦开放集半监督，设定务实但改进有限。",
+      "url": "https://arxiv.org/abs/2611.40276",
+      "published_date": "2026-11-30",
+      "venue_or_source": "arXiv cs.LG",
+      "arxiv_id": "2611.40276"
+    }
+  ]
+}

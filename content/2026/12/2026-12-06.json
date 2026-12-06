@@ -1,0 +1,618 @@
+{
+  "date": "2026-12-06",
+  "weekday_zh": "周日",
+  "generated_at_cst": "2026-12-06 09:20:22 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 4 条高信噪比动态（GUI-RL 论文 0 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 4 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[GUI-RL] UC Berkeley BAIR 实验室 NeurIPS 2026…；[VLM/RL底座] Qwen4-35B-A3B 开源发布…。"
+  ],
+  "highlights_top3": [
+    "• [GUI-RL] UC Berkeley：UC Berkeley BAIR 实验室 NeurIPS 2026 录用论文与参会日程汇总（224篇NeurIPS2026录用）",
+    "• [VLM/RL底座] Latent Space：Qwen4-35B-A3B 开源发布：混合线性稀疏注意力与原生百万上下文 MoE（35B总参/3B激活MoE）",
+    "• [VLM/RL底座] Latent Space：8GB RTX 4070 笔记本三级存储卸载运行 56.4B 参数 Qwen4-35B-A3B 实测（36.2–42.1 tok/s解码）"
+  ],
+  "special_conference_banner": {
+    "slug": "aaai-2027",
+    "name": "AAAI 2027",
+    "ccf_grade": "A",
+    "headline": "🎯 AAAI 2027 放榜特刊窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/aaai-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "gui-rl-bair-at-neurips-2026",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl",
+        "gui-env",
+        "gui-security"
+      ],
+      "lab_tags": [
+        "lab-berkeley"
+      ],
+      "institution_tags": [
+        "UC Berkeley",
+        "UC Berkeley BAIR"
+      ],
+      "title_zh": "UC Berkeley BAIR 实验室 NeurIPS 2026 录用论文与参会日程汇总",
+      "title_en": "BAIR at NeurIPS 2026",
+      "one_line_pain": "针对NeurIPS2026三会场日程分散难检索问题，汇总BAIR共224篇录用论文与日程并支持前端筛选",
+      "metric_badges": [
+        {
+          "text": "224篇NeurIPS2026录用",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "5篇Oral与12篇Spotlight",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：Training-Free",
+      "authors": [
+        "UC Berkeley BAIR"
+      ],
+      "published_date": "2026-12-04",
+      "venue_or_source": "UC Berkeley BAIR",
+      "url_primary": "https://bair.berkeley.edu/blog/2026/12/04/bair-at-neurips-2026/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "-->\nThe Conference on Neural Information Processing Systems (NeurIPS) takes place December 6–12, 2026, in Sydney, Australia, with satellite sites in Atlanta and Paris running December 9–13. BAIR faculty, postdocs and students will be presenting research at various sessions, including five oral presentations and 12 spotlight papers. See below for the full schedule of sessions with BAIR members, including papers co-authored with collaborators at other universities and companies.\n.neurips { font-size: 0.95rem; text-align: left; }\n.neurips [hidden] { display: none !important; }\n.neurips p, .neurips ul, .neurips li { text-align: left; }\n.neurips a { word-break: break-word; }\n.neurips-sans, .neurips-meta, .neurips-stat, .neurips-nav, .neurips-jump, .neurips-tools, .neurips-time, .neurips-tag, .neurips-line,\n.neurips-day-sub, .neurips-venue, .neurips-also, .neurips-sources, .neurips-more summary { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; }\n.neurips-meta { color: #555; margin: 0 0 1.2em; }\n.neurips-meta span + span::before { content: \"·\"; margin: 0 0.5em; color: #aaa; }\n.neurips-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; margin: 0 0 1.4em; }\n.neurips-stat { border: 1px solid #e3e3e3; border-radius: 6px; padding: 0.7rem 0.8rem; line-height: 1.25; }\n.neurips-stat strong { display: block; font-size: 1.7rem; font-weight: 900; color: #003262; }\n.neurips-stat span { display: block; font-size: 0.8rem; color: #333; }\n.neurips-stat small { display: block; font-size: 0.75rem; color: #777; }\n.neurips-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin: 0 0 1.2em; }\n.neurips-nav a { border: 1px solid #cfd8e3; border-radius: 4px; padding: 0.3rem 0.7rem; text-decoration: none; font-weight: 700; font-size: 0.85rem; }\n.neurips-nav a small { font-weight: 400; color: #777; margin-left: 0.3em; }\n.neurips-nav a:hover, .neurips-jump a:hover { background: #f2f6fb; }\n.neurips-nav-note { font-size: 0.8rem; color: #777; flex-basis: 100%; }\n.neurips-notes { background: #f7f7f7; border-left: 3px solid #FDB515; padding: 0.8rem 1rem; margin: 0 0 1.4em; font-size: 0.85rem; }\n.neurips-notes p { margin: 0 0 0.5em; }\n.neurips-notes p:last-child { margin-bottom: 0; }\n.neurips-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: flex-end; margin: 0 0 0.4em; font-size: 0.85rem; }\n.neurips-tools label { display: block; font-size: 0.75rem; color: #555; margin-bottom: 0.2em; }\n.neurips-tools .neurips-field { flex: 1 1 9rem; }\n.neurips-tools .neurips-field-wide { flex: 2 1 14rem; }\n.neurips-tools input, .neurips-tools select { width: 100%; font: inherit; padding: 0.35rem 0.5rem; border: 1px solid #ccc; border-radius: 4px; height: auto; margin: 0; background: #fff; }\n.neurips-tools button { font: inherit; padding: 0.35rem 0.8rem; border: 1px solid #ccc; border-radius: 4px; background: #fff; cursor: pointer; }\n.neurips-status { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; font-size: 0.75rem; color: #777; margin: 0 0 1.5em; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5em; }\n.neurips-empty { padding: 1rem; border: 1px dashed #ccc; border-radius: 6px; text-align: center; }\n.neurips-day { margin-top: 2.2em; }\n.neurips-day > h2 { border-bottom: 2px solid #003262; padding-bottom: 0.3rem; margin-bottom: 0.2rem; }\n.neurips-day-sub { font-size: 0.8rem; color: #666; margin: 0 0 0.6em; }\n.neurips-day-sub span + span::before { content: \"·\"; margin: 0 0.5em; color: #aaa; }\n.neurips-jump { display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0 0 0.8em; font-size: 0.75rem; }\n.neurips-jump a { border: 1px solid #e0e6ee; border-radius: 3px; padding: 0.1rem 0.45rem; text-decoration: none; white-space: nowrap; }\n.neurips-jump a small { color: #777; margin-left: 0.3em; }\n.neurips-session { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 1rem 0; border-top: 1px solid #eee; }\n.neurips-session:first-of-type { border-top: 0; }\n.neurips-body { min-width: 0; }\n.neurips-time { font-weight: 700; font-size: 0.9rem; line-height: 1.3; }\n.neurips-time small { display: block; font-weight: 400; font-size: 0.7rem; color: #777; text-transform: uppercase; letter-spacing: 0.03em; }\n.neurips-tag { display: inline-block; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.1rem 0.45rem; border-radius: 3px; background: #eef2f7; color: #003262; margin-right: 0.3em; }\n.neurips-tag.k-site { background: #fff; color: #333; box-shadow: inset 0 0 0 1px #c9c9c9; }\n.neurips-tag.k-tutorial { background: #FDB515; color: #1a1a1a; }\n.neurips-tag.k-oral, .neurips-tag.b-oral { background: #003262; color: #fff; }\n.neurips-tag.b-spotlight { background: #3b7ea1; color: #fff; }\n.neurips-tag.k-poster { background: #eef2f7; color: #003262; }\n.neurips-tag.b-track { background: #e7f3ec; color: #145a32; }\n.neurips-tag.k-workshop { background: #f1ecf7; color: #4a2a75; }\n.neurips-session h3 { margin: 0.35rem 0 0.15rem; font-size: 1.05rem; }\n.neurips-venue { font-size: 0.8rem; color: #666; margin: 0 0 0.8em; }\n.neurips-paper, .neurips-appearance { margin: 0 0 0.95em; }\n.neurips-paper h4, .neurips-appearance h4 { font-size: 0.92rem; margin: 0 0 0.15em; line-height: 1.35; font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; font-weight: 700; }\n.neurips-line { font-size: 0.72rem; color: #666; margin: 0 0 0.2em; line-height: 1.7; }\n.neurips-line .neurips-tag { font-size: 0.65rem; }\n.neurips-board { display: inline-block; color: #555; border: 1px solid #ddd; border-radius: 3px; padding: 0 0.35rem; margin-right: 0.4em; line-height: 1.5; }\n.neurips-authors { font-size: 0.82rem; margin: 0 0 0.2em; line-height: 1.45; }\n.neurips-more summary { cursor: pointer; font-size: 0.75rem; color: #3b7ea1; margin: 0.1em 0; }\n.neurips-also, .neurips-sources, .neurips-see { font-size: 0.75rem; color: #666; margin: 0 0 0.15em; }\n.neurips-see { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; font-style: italic; }\n.neurips-appearance p { font-size: 0.85rem; margin: 0 0 0.2em; }\n.neurips-about { margin-top: 2.5em; border-top: 2px solid #003262; padding-top: 0.5em; font-size: 0.85rem; }\n.neurips-about-links { font-family: 'Lato', 'Helvetica Neue', Helvetica, sans-serif; display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; }\n@media (max-width: 40em) {\n .neurips-stats { grid-template-columns: repeat(2, 1fr); }\n .neurips-session { grid-template-columns: 1fr; gap: 0.3rem; }\n .neurips-time small { display: inline; margin-left: 0.4em; }\n .neurips-time { font-size: 1rem; }\n .neurips-tools .neurips-field-wide { flex-basis: 100%; }\n .neurips-venue, .neurips-also, .neurips-sources, .neurips-line, .neurips-tag, .neurips-time small,\n .neurips-day-sub, .neurips-stat small, .neurips-nav-note, .neurips-see, .neurips-jump, .neurips-more summary { font-size: 0.8rem; }\n .neurips-line .neurips-tag { font-size: 0.7rem; }\n .neurips-authors { font-size: 0.9rem; }\n .neurips-jump a { padding: 0.25rem 0.5rem; }\n}\n@media print {\n .neurips-tools, .neurips-status, .neurips-nav, .neurips-jump, .neurips-empty { display: none !important; }\n}\n December 6–13, 2026 Sydney · Atlanta · Paris Times are local to each site \n 224 Papers 168 main track · 51 evaluations & datasets · 5 position \n 17 Orals & spotlights 5 orals · 12 spotlights \n 3 Conference sites Sydney 141 · Atlanta 63 · Paris 20 \n 6 Days of research December 7–12 \n Mon Dec 7 \n Tue Dec 8 \n Wed Dec 9 \n Thu Dec 10 \n Fri Dec 11 \n Sat Dec 12 \n Main conference Dec 8–10 in Sydney and Dec 9–11 in Atlanta and Paris · Workshops Dec 11–13 \nNeurIPS 2026 is held at three sites. Each paper is listed at the site where the program schedules its poster, and dates and times are local to that site: Sydney AEDT (UTC+11), Paris CET (UTC+1), Atlanta EST (UTC−5).\nOral papers appear in both their oral session and their poster session. Spotlight papers are marked within their poster sessions.\n Paper inclusion: At least one author is affiliated with UC Berkeley; joint affiliations qualify. Affiliations are those listed in the official NeurIPS program. Tutorials and workshops organized by BAIR faculty are also included.\n Organizing committee: Nika Haghtalab (UC Berkeley) is a NeurIPS 2026 Program Chair and Kathryne Metcalf (UC Berkeley) is a Position Paper Track Assistant Chair, per the NeurIPS 2026 committees page .\n Find a paper or person \n Site All sites Sydney Paris Atlanta \n Session or paper type All sessions Oral sessions Poster sessions Tutorials & workshops Spotlight papers Evaluations & Datasets Track Position Paper Track \n Reset \n Showing all sessions Program data retrieved December 2, 2026 \n No matching sessions. \nTry a surname, a shorter paper title, or reset the filters.\n Monday , December 7 \n Tutorial day in Sydney 1 tutorial \n 2:00–5:00 PM AEDT · Sydney \n Sydney Tutorial \n Principles of Deep Representation Learning via Low-Dimensional Models\nParkside 1 · ICC Sydney\n Yi Ma\nTutorial presenter, with Qing Qu and Peng Wang.\n Tutorial page on neurips.cc ↗ \n Tuesday , December 8 \n Main conference in Sydney 50 papers \n Sydney · Poster Session 1 30 Sydney · Poster Session 2 20 \n 10:00 AM–1:00 PM AEDT · Sydney \n Sydney Posters \n Poster Session 1\nHall 1 - 4 · ICC Sydney · 30 papers \n #S407 OpenReview ↗ \n Predictive Concept Decoders: Training Scalable End-to-End Interpretability Assistants \nVincent Huang, Dami Choi, Daniel D Johnson, Sarah Schwettmann, Jacob Steinhardt\n #S415 Spotlight Evaluations & Datasets Track OpenReview ↗ \n Political Neutrality as Balanced Approval: A Large-Scale Human Evaluation of AI Responses \nJonathan Stray, David Yang, Steven Luo, Miu N Takagi, Serina Chang\n #S416 Position Paper Track OpenReview ↗ \n AI Alignment Should Build Moral Autonomy \nKaile Wang, Hantao Lou, Tianyi (Alex) Qiu, Sebastian Sunday-Grève, Sitong Fang, Xinxiong Wu, Jiaming Ji, Yaodong Yang\n #S417 Position Paper Track OpenReview ↗ \n Position: A Safe LLM and a Safe Harness Do Not Make a Safe Agent \nKyle Montgomery, Vincent Siu, Yujin Potter, Zhun Wang, Dawn Song, Chenguang Wang\n #S507 OpenReview ↗ \n Towards Anytime-Valid Statistical Watermarking \nBaihe Huang, Eric Xu, Kannan Ramchandran, Jiantao Jiao, Michael Jordan\n #S603 Evaluations & Datasets Track OpenReview ↗ \n FraudBench: A Legal Evaluation of AI Deception \nKevin Wei, Sumaya N Adan, Stephan Llerena, Mark L Gitau, Jakob Merane, Anita Srinivasan, Colette Le Brannan, Keethan R. Kleiner, Alessandro Tacconelli, Michael T Tiu, Case Thomason, Kyle Emili, Natasza Gadowska, Alex Mark, Eric Ren, Umang Bhatt, Jatinder Singh, Jacy Anthis, Doni Bloomfield, Noam Kolt\n #S605 Evaluations & Datasets Track OpenReview ↗ \n SudoBench: A Contextual Authorization Benchmark for LLM Agents \nVincent Siu, Tianneng Shi, Shangding Gu, Zhun Wang, Dawn Song, Chenguang Wang\n #S702 OpenReview ↗ \n Complexity of Differentially Private Selection via Federated APIs \nHilal Asi, Vitaly Feldman, Jelani Nelson, Huy Nguyen, Kunal Talwar, Samson Zhou\n #S712 OpenReview ↗ \n Strategic Feature Selection \nJivat Neet Kaur, Pratik Patil, Divya Shanmugam, Emma Pierson, Michael Jordan, Nika Haghtalab, Meena Jagadeesan, Ahmed Alaa, Serena Wang\n #S713 OpenReview ↗ \n Weird Generalization from Narrow Finetuning: Persona Shifts and Inductive Backdoors \nJan Betley, Jorio Cocola, Dylan Feng, James Chua, Andy Arditi, Anna Sztyber-Betley, Owain Evans\n #S1001 OpenReview ↗ \n Phase Transitions in Heavy-Tailed Mean Estimation under $\\ell_p$ Norms \nIshaq Aden-Ali, Yeshwanth Cherapanamjeri, Mikael Møller Høgsgaard, Kasper Green Larsen, Nikita Zhivotovskiy\n #S1010 OpenReview ↗ \n Posterior Sampling-based Online Learning for Episodic POMDPs \nDengwang Tang, Dongze Ye, Rahul Jain, Ashutosh Nayyar, Pierluigi Nuzzo\n #S1320 OpenReview ↗ \n ODEWorld: A Continuous Predictive Architecture via Physical-Time Flow \nDongxiu Liu, Haoyi Niu, Peng Cheng, Yuan Gao, Xirui Kang, Sangli Teng, Koushil Sreenath, Xianyuan Zhan\n #S1420 OpenReview ↗ \n Uncovering Hidden Propensities in Language Models via Limited-Parameter Finetuning \nBoyd Kane, Jo Jiao, Bryce Woodworth, Elizabeth Donoway, Alex Cloud, Alexander Turner\n #S1712 Spotlight OpenReview ↗ \n Embedded Arena: Iterative Optimization via Hardware Feedback \nZhihan Zhang, Alexander Le Metzger, Jiuyang Lyu, Chun-Cheng Chang, Jiayi Shao, Yujia Liu, Emmanuel A Mensah, Edward Wang, Kurtis Heimerl, Gregory D Abowd, Shwetak Patel, Natasha Jaques, Vikram Iyer\n #S1719 OpenReview ↗ \n Bridging the Simulation-to-Experiment Gap with Generative Models using Adversarial Distribution Alignment \nKai Nelson, Tobias Kreiman, Sergey Levine, Aditi Krishnapriyan\n #S1919 Evaluations & Datasets Track OpenReview ↗ \n ER-Reason: A Benchmark Dataset for LLM Clinical Reasoning in the Emergency Room \nNikita Mehandru, Niloufar Golchini, Namrata Garg, Kathy T LeSaint, Christopher J Nash, Anu Ramachandran, Travis Zack, Liam Greg McCoy, Adam Rodman, David Bamman, Melanie Molina, Ahmed Alaa\n #S2307 Evaluations & Datasets Track OpenReview ↗ \n CME–SpectrumBench: Can LLMs Analyze Condensed Matter Spectral Data? \nJin Gene Wong, Anjney Midha, Joseph Tennyson, Wei-Lin Chiang, Ion Stoica, Zhi-Xun Shen\n #S2507 Evaluations & Datasets Track OpenReview ↗ \n SENTINEL: A Multi-Level Formal Framework for Safety Evaluation of Foundation Model-based Embodied Agents \nSimon Zhan, Philip Wang, Yao Liu, Yiyan Peng, Yiqi Lyu, Zinan Wang, Qineng Wang, Zhian Ruan, Xiangyu Shi, Xinyu Cao, Frank Yang, Zhenyang Ni, Kangrui Wang, Ruohan Zhang, Huajie Shao, Manling Li, Qi Zhu\n #S2903 OpenReview ↗ \n EfficientRollout: System-Aware Self-Speculative Decoding for RL Rollouts \nMinseo Kim, Minjae Lee, Seunghyuk Oh, Kevin Galim, Donghoon Kim, Coleman Hooper, Harman Singh, Amir Gholami, HYUNG IL KOO, Wonjun Kang\n #S2911 OpenReview ↗ \n DUET: Optimize Token-Budget Allocation for Reinforcement Learning with Verifiable Rewards \nHaoyu Hu, Xuandong Zhao, Xuhai \"Orson\" Xu, Nori Jacoby\n #S3803 Evaluations & Datasets Track OpenReview ↗ \n Mind The Gap (MTG-AD): Dataset and Fine-grained Evaluation for End-to-End Inline Audio Descriptions \nSubhashini Venugopalan, Yingwen Tan, Taylor Roper, Jimmy Tobin, Anton Kast, Alicia Martin, Sam Sepah, Amy Pavel\n #S4008 OpenReview ↗ \n LiFi: LiDAR Generation from Multi-View Images via Geometric and Semantic Collaborative Guidance \nSizhuo Zhou, Xiaosong Jia, Fanrui Zhang, Qifeng Li, Junjie Li, Zirui Wang, Yukang Feng, Yu Hong, Shaofeng Zhang, Wenlong Liao, Tao He, Juyong Zhang, Junchi Yan\n #S4114 OpenReview ↗ \n HuPER: A Human-Inspired Framework for Phonetic Perception \nChenxu Guo, Jiachen Lian, Louis Liu, Baihe Huang, Shriyaa Narayanan, Bixing Wu, Zoe Ezzes, Jet Vonk, Zachary Miller, Cheol Jun Cho, Maria Luisa Gorno Tempini, Gopala Anumanchipalli\n #S4220 OpenReview ↗ \n Finetuning with Sampling: Make SFT Generalize, Not Forget \nAayush Karan, Sitan Chen, Yilun Du\n #S4303 OpenReview ↗ \n The Unreasonable Effectiveness of Text Embedding Interpolation for Continuous Image Steering \nYiğit Ekin, Yossi Gandelsman\n #S4608 OpenReview ↗ \n DiscoLoop: Looping Discrete Embeddings and Continuous Hidden States for Multi-hop Reasoning \nHengyu Fu, Tianyu Guo, Zixuan Wang, Hanlin Zhu, Jason Lee, Jiantao Jiao, Stuart J Russell, Song Mei\n #S4703 OpenReview ↗ \n SimWorld Studio: Automatic Environment Generation with Evolving Coding Agent for Embodied Agent Learning \nHaoqiang Kang, Xiaokang Ye, Yuhan Liu, Siddhant Hitesh Mantri, Lingjun Mao, James Fleming, Drishti Regmi, Lianhui Qin\n #S4707 OpenReview ↗ \n Aligning AI Teams \nSiddarth Srinivasan, Morgan J Matthews, Jascha Sohl-Dickstein, Erik Jones\n #S4710 OpenReview ↗ \n Offline Materials Optimization with CliqueFlowmer \nJakub Grudzien Kuba, Benjamin K Miller, Sergey Levine, Pieter Abbeel\n 5:00–8:00 PM AEDT · Sydney \n Sydney Posters \n Poster Session 2\nHall 1 - 4 · ICC Sydney · 20 papers \n #S210 OpenReview ↗ \n Why Heavy-Tailed Weight Spectra Predict Model Quality \nJoseph Wilson, Chris van der Heide, Liam Hodgkinson, Zhichao Wang, Fred Roosta, Michael Mahoney\n #S506 OpenReview ↗ \n Prompt Optimization Makes Reward Hacking Legible \nCaleb Biddulph, Micah Carroll\n #S816 Evaluations & Datasets Track OpenReview ↗ \n Benchmarking and Improving Monitors for Out-Of-Distribution Alignment Failure in LLMs \nDylan Feng, Pragya Srivastava, Anca Dragan, Cassidy Laidlaw\n #S1000 OpenReview ↗ \n Integrating Digital Twins with Randomized Experiments \nYanping Li, Xinwei Ma, Jingshen Wang\n #S1419 Spotlight OpenReview ↗ \n FrontierSmith: Synthesizing Open-Ended Coding Problems at Scale \nRunyuan He, Qiuyang Mang, Shang Zhou, Kaiyuan Liu, Hanchen Li, Huanzhi Mao, Qizheng Zhang, Zerui Li, Bo Peng, Lufeng Cheng, Tianfu Fu, Yichuan Wang, Wenhao Chai, Jingbo Shang, Alex Dimakis, Joseph Gonzalez, Alvin Cheung\n #S1908 Position Paper Track OpenReview ↗ \n Bigger Isn’t Better: Why the Indiscriminate Scaling of Foundation Models Can’t Solve Biology \nKathryne Metcalf, Lorin Crawford, Mary L Gray, Kevin K Yang, Alex X Lu\n #S1909 Spotlight Evaluations & Datasets Track OpenReview ↗ \n mRNABench: A curated benchmark for mature mRNA property and function prediction \nRuian (Ian) Shi, Taykhoom Dalal, Philip Fradkin, Divya Koyyalagunta, Simran Chhabria, Andrew Jung, Cyrus L Tam, Defne Ceyhan, Jessica Lin, Kaitlin U Laverty, Ilyes Baali, Bo Wang, Quaid Morris\n #S2103 OpenReview ↗ \n RAG in a Trenchcoat: When Minimal Memory Is Enough for Agentic Systems, and When It Isn’t \nJingyu Liu, Zongze Li, Zach Xu, Zhanhui Zhou, Tahseen Rabbani, Dawn Song, Ce Zhang\n #S2120 Spotlight OpenReview ↗ \n VisInteract: Towards Dynamic Interactive Text-to-Visualization under Imperfect Queries \nWenxin XU, Jinwei Lu, Hwanhee Kim, Chen J Zhang, Xiao-Yong Wei, Haoyang LI, Yuanfeng SONG\n #S2804 Evaluations & Datasets Track OpenReview ↗ \n Formal Conjectures: An Open and Evolving Benchmark for Verified Discovery in Mathematics \nMoritz Firsching, Paul Lezeau, Salvatore Mercuri, Miklós Z. Horváth, Yaël Dillies, Calle Sönne, Eric Wieser, Fred Zhang, Thomas Hubert, Blaise Aguera y Arcas, Pushmeet Kohli\n #S3209 OpenReview ↗ \n When Does Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning \nLuca Viano, Antoine Moulin, Audrey Huang, Volkan Cevher, Philip Amortila, Dylan J Foster\n #S3319 OpenReview ↗ \n Gen-Searcher: Reinforcing Agentic Search for Image Generation \nKaituo Feng, Manyuan Zhang, Shuang Chen, Yunlong lin, Kaixuan Fan, Yilei Jiang, Hongyu Li, Dian Zheng, Chenyang Wang, Xiangyu Yue\n #S3414 OpenReview ↗ \n DreamWorld: Unified World Modeling in Video Generation \nBoming Tan, Xiangdong Zhang, Ning Liao, Jingtao Zhang, 张雨晴, Xiaoqiu Zhong, Xiaosong Jia, Xue Yang, Yanyong Zhang, Shaofeng Zhang\n #S3703 OpenReview ↗ \n Mental Imagery That Matters: Curing Latent Collapse in Multimodal Reasoning \nRomy Luo, Rohan Dugad, Zihui Xue, Alex Dimakis, Kristen Grauman\n #S3910 OpenReview ↗ \n Visual Grounding First, Multimodal In-context Learning Follows \nMinhyuk Seo, Minjae Lee, Chaeeun Lee, Wei Lin, Muhammad Jehanzeb Mirza, Tinne Tuytelaars, Jonghyun Choi\n #S4300 OpenReview ↗ \n M$^2$RNN: Non-Linear RNNs with Matrix-Valued States for Scalable Language Modeling \nMayank Mishra, Shawn Tan, Ion Stoica, Joseph Gonzalez, Tri Dao\n #S4415 OpenReview ↗ \n Equilibrium Forcing: Adaptive Video Generation Without Noise Conditioning \nHansen Lillemark, Alex Rojas, Zachary Novack, Runqian (Ray) Wang, Yilun Du, Yian Ma, Taylor Berg-Kirkpatrick, Rose Yu\n #S4520 OpenReview ↗ \n On Differential Private $\\ell_1$, $\\ell_2$ and $\\ell_p^p$ Distance Queries \nErzhi Liu, Jerry Yao-Chieh Hu, Alex D Reneau, Zhao Song, Han Liu\n #S4615 OpenReview ↗ \n EMO: Pretraining Mixture of Experts for Emergent Modularity \nRyan Wang, Akshita Bhagia, Sewon Min\n #S4924 Evaluations & Datasets Track OpenReview ↗ \n Freeing the Law with LOCUS: A Local Ordinance Corpus for the United States \nDenis Peskoff, Joe Barrow, Christopher Vu, Diag Davenport\n Wednesday , December 9 \n Main conference in Sydney, Paris and Atlanta 67 papers \n Sydney · Poster Session 3 21 Sydney · Poster Session 4 18 Paris · Poster Session 1 2 Paris · Poster Session 2 5 Atlanta · Poster Session 1 9 Atlanta · Orals 1B 1 Atlanta · Poster Session 2 11 \n 10:00 AM–1:00 PM AEDT · Sydney \n Sydney Posters \n Poster Session 3\nHall 1 - 4 · ICC Sydney · 21 papers \n #S412 OpenReview ↗ \n Autonomous Continual Learning for Environment Adaptation of Computer-Use Agents \nTianci Xue, Zeyi Liao, Tianneng Shi, Zilu Wang, Kai Zhang, Dawn Song, Yu Su, Huan Sun\n #S413 Evaluations & Datasets Track OpenReview ↗ \n Harbor Adapters and Harbor-Index: Infrastructure and a Curated Meta-Dataset for Large-Scale Agentic Evaluation \n Lin Shi, Haowei Lin, Zixuan Zhu, Xiaoyue Zhou, Xiang Li, Xiangning Lin, Yaxuan Deng, Han Xu, Yuangang Li, Shanda Li,\n and 111 more authors Zizhao Chen, Hanwen Xing, Harsh Raj, Bo Chen, Quan Shi, Steven Dillmann, Yipeng Gao, Puneesh Khanna, Ruofan Lu, Chao Zhou, Michael Yang, Robert Zhang, Siyuan Chai, Jiayu Chang, Yizhao Chen, Xiaokun Chen, Yiwei Dai, Wenting Yang, Hange Liu, Minghao Liu, Zihan Wang, Adnan E Assadi, Benedikt Stroebl, Estefany Kelly Buchanan, Han Meng, Junwei He, Longxuan YU, Radin Shayanfar, Yukyung Lee, Zhikang Dong, Allen G Hart, Anjiang Wei, Anurag Kashyap, Arpandeep Khatua, Audrey J Zheng, Chengrui Ma, David Heineman, dubing, Hai-Anh Trinh, Haishuo Fang, Hefan Zhang, Hui Shen, Issa Sugiura, Jiankai Sun, Jiechao Gao, Junhong Lin, Junnan Li, Kai Yang, Lei Hsiung, Maoyu Wang, Mengze Tang, Nabil Omi, Negin Raoof, Nicholas Edwards, Ruohao Guo, Orfeas Menis Mastromichalakis, Ryan Ji, Przemysław Hejman, Qi Qi, Qunshu Lin, Richard Zhuang, Rui Yang, Ruichen Zheng, Ryan Marten, Shaghayegh Fazliani, Shizheng Hou, Sicong Jiang, Sijie Li, Song Bian, Terry Yue Zhuo, Tianqing Wu, Tom Tang, Wanjia Zhao, Weihao Xuan, Wenhua Liang, Xian Liu, Xin Lan, Ruby Zhang, Xuandong Zhao, Yanchuan Tang, Yifan Jiang, Yijiang Li, Yitong Guan, Yizhi Li, YONGHUI LIU, Yuheng Tang, Yujun Mao, Yunfei Zhao, Yuxin Wang, Yuxuan Tang, Zhenheng Tang, Zhifei Li, Ziruo Wang, Ziyu She, Kaiyuan Liu, Iheb Chaabane, Yuxin Tang, Xiangyi Li, Soroush Vosoughi, Sanmi Koyejo, Di He, Etash Guha, Benjamin Feuer, Andy Konwinski, Boxuan Li, Leon L Chen, Alex Dimakis, Nicholas Carlini, Mike Merrill, Ludwig Schmidt, Alex Shaw \nListed with a UC Berkeley affiliation: Negin Raoof, Xuandong Zhao, Andy Konwinski, Alex Dimakis\n #S416 Evaluations & Datasets Track OpenReview ↗ \n BankerToolBench: Evaluating AI Agents in End-to-End Investment Banking Workflows \nElaine Lau, Markus Dücker, Ronak Chaudhary, Hui Wen Goh, Rosemary Wei, Vaibhav Kumar, Saed Qunbar, Guram Gogia, Yi Liu, Scott Millslagle, Nasim Borazjanizadeh, Ulyana Tkachenko, Samuel E Danquah, Collin Schweiker, Vijay Karumathil, Asrith Devalaraju, Andrew P Martin, Varsha Sandadi, Haemi Nam, Punit Arani, Ray Epps, Abdullah Arif, Sahil Bhaiwala, Curtis Northcutt, Skyler Wang, Anish Athalye, Jonas Mueller, Francisco Guzmán\n #S515 Evaluations & Datasets Track OpenReview ↗ \n The AI Observatory: A Public Measure of Real-World AI Use \nShayne Longpre, Anka Reuel-Lamparth, Dayeon Ki, Zhiping Zhang, Cathy Fang, Chuanyang Jin, Jennifer Mickel, Cedric Whitney, Niloofar Mireshghallah, Victor Ojewale, Megan Richards, Ariel N. Lee, Alex Pentland, Tianshi Li, Yuntian Deng, Sara Hooker, Mykel J Kochenderfer, Sanmi Koyejo\n #S605 OpenReview ↗ \n Treat Bias as Noise: Training Bias-Robust LLM Reasoning via Reinforcement Learning \nQian Wang, Xuandong Zhao, Zirui Zhang, Zhanzhi Lou, Nuo Chen, Dawn Song, Bingsheng He\n #S606 OpenReview ↗ \n ThinkSafe: Self-Generated Safety Alignment for Reasoning Models \nSeanie Lee, Sangwoo Park, Yumin Choi, Gyeongman Kim, Minki Kang, Jihun Yun, Sung Ju Hwang, Dongmin Park, Jongho Park\n #S608 Spotlight OpenReview ↗ \n Norm Enforcement for AI Agents: Robustly Shaping Behavior in Multi-Agent Systems \nYaowen Ye, Jacob Steinhardt\n #S817 OpenReview ↗ \n Correct, Route, Calibrate: Efficient Preference Optimization from Noisy, Heterogeneous Human Feedback \nZhongming Xie, Xinwei Ma, Jingshen Wang\n #S1102 OpenReview ↗ \n Avoiding Obfuscation with Prover-Estimator Debate \nJonah Brown-Cohen, Geoffrey Irving, Georgios Piliouras, Lijie Chen, Jiawei Li, Zhiyang Xun\n #S1106 OpenReview ↗ \n Large Language Models Enhanced Covariate-adjusted Response-adaptive Randomization Design \nYanping Li, Xinrui Ruan, Jingshen Wang, Waverly Wei\n #S1600 OpenReview ↗ \n Z-AXIS: From Deterministic Ground to Agentic Depth for Enterprise Evaluation \nZifan Song, Mianzhi Chang, Ziyang Liao, haiyan xu, Yutong Liu, Cairong Zhao\n #S2504 OpenReview ↗ \n FlashPlanner: Real-Time Goal-Conditioned Flow-Matching Planning for Autonomous Driving with Online RL Fine-Tuning \nQifeng Li, Yubing Gao, Xiaosong Jia, Zhiliu Liu, Sizhuo Zhou, Wenlong Liao, Tao He, Junchi Yan\n #S2720 OpenReview ↗ \n Diffusion Guidance Is a Controllable Policy Improvement Operator \nKevin Frans, Seohong Park, Pieter Abbeel, Sergey Levine\n #S2809 OpenReview ↗ \n From Chats to Markets: AgenticPay for LLM-Powered Negotiation in Multi-Agent Commerce \nXianyang Liu, Shangding Gu, Fan Xu, Manxi Wu, Boyi Li, Jun Wang, Costas J Spanos, Dawn Song\n #S3102 OpenReview ↗ \n LaMo: Self-Supervised Latent Motion Priors for Physical Realism in Video Generation \nBo Jiang, Depu Meng, yihan hu, Yichen Xie, Tianshuo Xu, Wei Zhan\n #S3103 OpenReview ↗ \n Context-Aware Autoregressive Image Generation for Emerging Reasoning Properties \nJixuan Ying, Haoyu Liu, Timing Yang, Tingyu Zhu, Predrag Neskovic, Anand Bhattad, Cihang Xie, Zeyu Zheng, Alan Yuille, Feng Wang\n #S3214 OpenReview ↗ \n Equilibrium Matching: Generative Modeling with Implicit Energy-Based Models \nRunqian (Ray) Wang, Yilun Du\n #S4203 OpenReview ↗ \n Spectral Feedback for Test-Time Alignment of Protein Diffusion Models \nShai Dickman, Mert Cemri, Landon Butler, Kannan Ramchandran\n #S4216 OpenReview ↗ \n MAGE: All-[MASK] Block Already Knows Where to Look in Block Diffusion LLM \nOmin Kwon, Yeonjae Kim, Doyeon Kim, Minseo Kim, Yeonhong Park, Jae W. Lee\n #S4503 OpenReview ↗ \n Manifold-weighted neural networks \nJunyu Ren, Lek-Heng Lim\n #S4522 OpenReview ↗ \n Neuron Populations Exhibit Divergent Selectivity with Scale \nAmil Dravid, Yasaman Bahri, Alexei Efros, Yossi Gandelsman\n 5:00–8:00 PM AEDT · Sydney \n Sydney Posters \n Poster Session 4\nHall 1 - 4 · ICC Sydney · 18 papers \n #S320 Evaluations & Datasets Track OpenReview ↗ \n Verifying Agents in Rubric-Graded Environments \nMarkus Dücker, Vaibhav Kumar, Yi Liu, Ronak Chaudhary, Andreas Plesner, Francisco Guzmán, Anish Athalye\n #S412 Evaluations & Datasets Track OpenReview ↗ \n TwinRouterBench: Fast Static and Live Dynamic Evaluation for Realistic Agentic LLM Routing \nPei Yang, Wanyi Chen, Tongyun Yang, Pengbin Feng, Jiarong Xing, Wentao Guo, Yuhang Yao, Yuhang Han, Hanchen Li, Xu Wang, Jie Xiao, Anjie Yang, Lynn Ai, Eric Yang, TIANYU SHI\n #S508 OpenReview ↗ \n Incorporating Hierarchical Semantics in Sparse Autoencoder Architectures \nMark Muchane, Sean M Richardson, Kiho Park, Victor Veitch\n #S804 OpenReview ↗ \n Learning to Recommend in Unknown Games \nArwa Alanqary, Zakaria Baba, Manxi Wu, Alexandre Bayen\n #S908 OpenReview ↗ \n Pooling Versus Ensembling for Ridge Regression Under Covariate Shift \nMaya Ramchandran, Rajarshi Mukherjee\n #S1019 OpenReview ↗ \n Sharp Capacity Scaling of Spectral Optimizers in Learning Associative Memory \nJuno Kim, Eshaan Nichani, Denny Wu, Alberto Bietti, Jason Lee\n #S2107 Evaluations & Datasets Track OpenReview ↗ \n Global PIQA: Evaluating Commonsense Reasoning Across 100+ Languages and Cultures \n Tyler Chang, Catherine Arnett, Abdelrahman Sadallah, Abdelrahman Eldesokey, Abeer Kashar, Daud Abolade, Abosede G Olanihun, Adam Labaran M, Adhikarimayum Meerajita Sharma, Aditi Gupta,\n and 327 more authors Adril P Merin, Adwoa A Bremang, Afitab Iyigun, Afonso Simplício, Ahmed Essouaied, Aicha Chorana, Akhil Eppa, Akintunde Oladipo, Akriti Kuri, Akshay Ramesh, Aleksei Dorkin, Alfred M Kondoro, Alham Aji, Ali E Çetintaş, Allan Hanbury, Alp Niksarli, Alvaro Arroyo, Amin Bajand, Amol Khanna, Ana Chkhaidze, Ana C Condez, Anamaria Roberta Hartl, Andiswa Mkhonto, Andrew Hoblitzell, Angelos Poulis, Anirban Majumder, Anjali Chaudhary, Anna Vacalopoulou, Annika Simonsen, Anton Kovalev, Anupam Nayak, Ashvanth.S, Ayodeji Lana, Ayu Purwarianti, Bashar Alhafni, C. Benedict C. Busole, Bernard Ghanem, Bharti Nathani, Biljana Stojanovska Đurić, Ogundipe B Funmilola, Bolaotan Agbonile, Bruce Torres Fischer, Burak Tutar, Burcu Çınar, Cade Kane, Can Udomcharoenchaikit, Chadi Helwe, Cecilia Liu, Chiamaka G Nwokolo, Christopher Homan, Clément Sampebgo, Cristina España-Bonet, Cynthia Amol, Daeyeop Lee, Dan Saattrup Smart, Dana Arad, Daniil Dzenhaliou, Dasol Choi, David Liu, David Semedo, David Anugraha, OLAOYE D Oluwaseun, Deborah Popoola, Deividas Mataciunas, Dennis Asamoah Owusu, Dhyuthy Krishna Kumar, Diogo Tavares, Diogo Glória-Silva, Divyanshu Goyal, DongGeon Lee, Estefany Kelly Buchanan, Ebele N Anajemba, Ngozi G Egonu, Elias Herranen, Eman Nisar, Emile Anand, Emuobonuvie M Ajiboye, Eryawan P Yulianrifat, Esther Adenuga, Ewa Rudnicka, Faith O Itiola, Fareeha Fayyaz Sheikh, Fathima Thekkekara, Fatima Haouari, Faustin NSENGIYUMVA, Fenal A Ilasariya, Filbert A Tjiaranata, Firas Laakom, Francesca Grasso, Francesco Periti, Francesco Orabona, Gbenga K Solomon, Genta Winata, Nghia G Ngo, Gloria Udhedhe-oze, Gonçalo Vinagre, Gopi N Challagolla, Gorka Urbizu-Garmendia, Gouthami Vadithya, Guijin Son, Gyan S Mohapatra, Hafeez Ullah, Hafsteinn Einarsson, Hai Hu, Hamidreza Saffari, Hamza Zaidi, Haopeng Zhang, Harethah Abu Shairah, Hele-Andra Kuulmets, Hitesh Patel, Houda Bouamor, Hwanjo Yu, Iben N Debess, İbrahim Ethem Deveci, Ikhlasul A Hanif, Ikhyun Cho, Inês Vieira, Inês Calvo, Ismail O Daud, Yusuf I Abayomi, Itay Itzhak, Ivan Zhelyazkov, Ivan Belashkin, Ivan Spada, Jacob Brinton, Jafar Isbarov, Jaka Čibej, Jan Kocon, Jan Cuhel, Jauza A Krito, Jebish Purbey, Jennifer Za, Jennifer Mickel, Jenny Kunz, Jessica Ratovondranto, Jeyarajalingam Varsha, Jihae Jeong, Jimena T Dávalos, Jinu Lee, Joao Magalhaes, John S Yi, Jongin Kim, Joseph Chataignon, Joseph Marvin Imperial, Jubeerathan Thevakumar, Judith Land, Iuliia Alekseenko, Jiang Junchen, Jungwhan Kim, Kairit Sirts, Kamesh R, Kanda Patrick Tshinu, Kätriin Kukk, Kaustubh Ponkshe, Kavsar Huseynova, Ke He, Kenneth Enevoldsen, Kent J Alvarez, Kerem Zaman, Khalil Mrini, Kian Kyars, Komal Gour, Krishnakumar Lainitha, Krister Kruusmaa, Kunal Mukherjee, Kusum Chouhan, Laura Castro, Laura M Porrino-Moscoso, Lenny S Nzambi, Leshem Choshen, Lilja Øvrelid, Lisa Alazraki, Lovina Ehimen-Ugbede, Luheerathan Thevakumar, Luxshan Thavarasa, Mamadou K KEITA, Mansi Jangid, Marco De Santis, Marcos Garcia, Marek Suppa, Mariam D'Ciofalo, Marii Ojastu, Marium Atta, Maryam Sikander, Maximos Skandalis, Mehak Soomro, Mehmet İlteriş Bozkurt, Melaku Bayu, Menan Velayuthan, Michael Leventhal, Michał Marcińczuk, Mina Almasi, Mirna Potočnjak, Mithil Bangera, Mohammadamin Shafiei, MOHIBA ANSARI, Mridul Sharma, Mrityunjaya Indoria, Mughees U Rehman, Muhammad Ravi Shulthan Habibi, Murat B Kınay, Nada Galant, Naina S Rathore, Narada Maugin, Nathalie H Norman, Nicholas Kluge Corrêa, Nikola Ljubešić, Nirmal Thomas, Nisansa de Silva, Nisheeth Joshi, Nitish Ponkshe, Nizar Habash, Nneoma C Udeze, Noel Thomas, Noémi Ligeti-Nagy, Odunayo Ogundepo, Odunayo K Buliaminu, God'spraise Okechukwu, Olanrewaju Samuel, Olga Snissarenko, Onyinye A Chiemezie, Orkun Kınay, osman tursun, Pablo Rodríguez, Pablo Gamallo, Pedro Valente, Peter Rupnik, Philip O. EKIUGBO, Prakhar Agarwal, Prokopis Prokopidis, Quadri Yahya, Rachele Mignone, Raghav Singhal, Rahul Raja, Ram Mohan Rao Kadiyala, Raphaël Merx, Rasmus Larsen, Ratnavel Rajalakshmi, Rishav Ghosh, Romina Oji, Rui P Guerra, Rushikesh Zawar, Sa'ad N Bashir, Saeed Alzaabi, Sahil Sandeep, Sai Sandeep Kantareddy, Saleha Muzammil, Salsabila Z Pranida, Sam Buchanan, Samuel Rutunda, Sander Land, Sarah Sulollari, Sardar Ali, Kengatharaiyer Sarveswaran, Saulius Tautvaisas, Sayambhu Sen, Sayantani Banerjee, Sebastien Diarra, Sewoong Lee, Shaan Shah, Shankar Venkitachalam, Sharifa Djurabaeva, Sharon Ibejih, Shivanya S Dutta, Siddhant Gupta, Silvia P Suárez, Sina Ahmadi, Sivasuthan Sukumar, Siyuan Song, Sokratis Sofianopoulos, Sona E Simon, Sonja Benčina, Sophie Gvasalia, Sphurti K More, Spyridon Konstantinos Dragazis, Stefan Milosavljević, Stephan Kaufhold, AlRashed, Surangika Ranathunga, Taiga Someya, Taja Kuzman Pungeršek, Tal Haklay, Tasi'u Jibril, Tatsuya Aoyama, Tea Abashidze, Terenz Jomar Dela Cruz, Terra Blevins, Themistoklis Nikas, Theresa D Idoko, Tilek Chubakov, Tina Munda, Tobiloba Moses Owoeye, Tommaso Gargiani, Uni Johannesen, Vallerie A Putra, Vanya BK, Varvara Arzt, Vasily Konovalov, Vasudevan Nedumpozhimana, Viktória Ondrejová, Viktoryia Horbik, Vuk Dinić, Walelign Sewunetie, Winston Wu, Xiaojing Zhao, Yacouba Diarra, Yaniv Nikankin, Yash Mathur, Yash Bagla, Yeshil Bangera, Yixi Chen, Yiyuan Li, Yolanda Xavier, Yonatan Belinkov, Zaid Alyafeai, Zhengyang Shan, Zhi Rui Tam, Zilu Tang, Zuzana Nadova, Baber Abbasi, Stella Biderman, David Stap, Duygu Ataman, Fabian D Schmidt, Hila Gonen, Jiayi Wang, David Adelani \nListed with a UC Berkeley affiliation: Jennifer Mickel, Sam Buchanan\n #S2220 OpenReview ↗ \n Fine-tuning speech models on slow fMRI improves prediction for fast ECoG \nAditya R Vaidya, Richard Antonello, Alexander Huth\n #S2404 Spotlight OpenReview ↗ \n World Motion Models: Flexible Sequence Modeling of SE(3) Trajectories \nJiahui Lei, Qianqian Wang, Trevor Darrell, Angjoo Kanazawa\n #S2406 OpenReview ↗ \n Large Discrete Policy: Advancing Explicit Behavior Modeling with Stochastic Iterative Scoring \nZhenxin Li, Nadine Chang, Xinglong Sun, Jingde Chen, Wenhao Yao, Zi Wang, Maying Shen, Yu-Gang Jiang, Zuxuan Wu, Shiyi Lan, Jose M. Alvarez\n #S3215 OpenReview ↗ \n Teaching Video Generators to Remember: Eliciting Dynamic Memory for Out-of-Sight State Evolution \nTianshuo Xu, Yichen Xie, Depu Meng, Chensheng Peng, Quentin HERAU, Bo Jiang, yihan hu, Wei Zhan\n #S3619 OpenReview ↗ \n Do We Really Need Diffusion for Generative Object Detection? A Minimal Prototype Perspective \nYu Hong, Xiaosong Jia, Yihan Wang, Wenlong Liao, Tao He, Junchi Yan\n #S3907 OpenReview ↗ \n MixForensics: Blend Before You Encode for Generalizable AI-Generated Video Detection \nRuiqi Liu, ZiAn Wang, Ruoxin Chen, Xuehai Bai, Manni Cui, Ziheng Qin, Zhiyuan Yan, Shu Wu, Wenhao Wang\n #S4012 OpenReview ↗ \n SPECS: Faster Test-Time Scaling through Speculative Drafts and Dynamic Switching \nMert Cemri, Nived Rajaraman, Rishabh Tiwari, Xiaoxuan Liu, Kurt Keutzer, Ion Stoica, Kannan Ramchandran, Ahmad Beirami, Ziteng Sun\n #S4014 OpenReview ↗ \n AsyncOPD: How Stale Can On-Policy Distillation Be? \nWonjun Kang, Kevin Galim, Seunghyuk Oh, Minjun Kang, Sanghyun Park, Donghoon Kim, Minjae Lee, Minseo Kim, Rishabh Tiwari, Yuchen Zeng, HYUNG IL KOO, Kangwook Lee\n #S4110 OpenReview ↗ \n RCSTAT: A Statistical Framework of Relative Contextualization in Transformers \nDebabrata Mahapatra, Shubham Agarwal, Apoorv Saxena, Subrata Mitra\n #S4216 OpenReview ↗ \n VGB for Masked Diffusion Model: Efficient Test-time Scaling for Reward Satisfaction and Sample Editing \nKijung Jeon, Thuy-Duong Vuong, Molei Tao\n #S4901 Evaluations & Datasets Track OpenReview ↗ \n BioSafetyBench: Agentic Evaluation for Bio-AI Safety \nYang Cao, Xiaogeng Liu, Shengchao Liu, Chaowei Xiao\n 11:00 AM–1:00 PM CET · Paris \n Paris Posters \n Poster Session 1\nPalais des congrès Poster Hall · 2 papers \n #P256 Evaluations & Datasets Track OpenReview ↗ \n Aligning Language Model Benchmarks with Pairwise Preferences \nMarco Gutierrez, Xinyi Leng, Hannah Chen, Jonathan Richard Schwarz, Ahmed Alaa, Tom Hartvigsen\n #P287 Evaluations & Datasets Track OpenReview ↗ \n Evaluating Multimodal Narrative Understanding of Popular Hollywood Films \nDavid Bamman, Kent K Chang, Allison Cooper, Juishan Hsu, Reina Kushihashi, Madison Mar, Arnav Podichetty, Rachael G Samberg, Ipek N Sancak, Yuhan Shao\n 3:00–5:00 PM CET · Paris \n Paris Posters \n Poster Session 2\nPalais des congrès Poster Hall · 5 papers \n #P170 OpenReview ↗ \n The Grounding Gap: How LLMs Anchor the Meaning of Abstract Concepts Differently from Humans \nOdysseas S. Chlapanis, Orfeas Menis Mastromichalakis, Christos H Papadimitriou\n #P225 OpenReview ↗ \n P-EAGLE: Parallel-Drafting EAGLE with Scalable Training \nXin Huang, Mude Hui, Jaime Campos Salas, Yue Sun, Nathan Pemberton, Ashish Khetan, Xiang song, George Karypis\n #P256 OpenReview ↗ \n Balancing Frequencies and Pixels in Flow Matching \nLucas Degeorge, Paul Couairon, Arijit Ghosh, Alexei Efros, David Picard, Vicky Kalogeiton\n #P263 Oral OpenReview ↗ \n Surflo: Consistent 3D Surface Flow Model with Global State \nAntoine Guedon, Shu Nakamura, Nicolas Dufour, Jiahui Lei, Ko Nishino, Angjoo Kanazawa\nOral presentation: Oral Session 3 · Fri Dec 11, 10:15–10:30 AM CET · Grand Amphithéâtre\n #P314 OpenReview ↗ \n RubiConv - Efficient Boundary-Respecting Convolutions \nLinda Friso, Annie Marsden, Xinyi Chen, Arushi Gupta, Peter Bartlett, Mark Braverman, Elad Hazan\n 10:00 AM–1:00 PM EST · Atlanta \n Atlanta Posters \n Poster Session 1\nHall C1 · Georgia World Congress Center · 9 papers \n #A300 Evaluations & Datasets Track OpenReview ↗ \n SlackBench: Benchmarking Agents on Collaborative Projects Grounded in Real Code Repositories \nMingxuan (Aldous) Li, Huanzhi Mao, Ruitao Zheng, Jarod Stanbury James, Yunze Li, Natanya Anderson, Joseph Gonzalez, Alex Dimakis\n #A323 Position Paper Track OpenReview ↗ \n Long-Context Language Models Require Extreme Sparsity in Context Dimension \nPrithvi Dixit, Sahil Joshi, Agniva Chowdhury, Anshumali Shrivastava, Joseph Gonzalez, Ion Stoica, Kumar Krishna Agrawal, Aditya Desai\n #A409 OpenReview ↗ \n Transformers Provably Learn Graph Search: Training Dynamics and the Exponential Power of Depth \nXutao Ma, Somayeh Sojoudi\n #A520 OpenReview ↗ \n Sublinear Time Quantum Sensitivity Sampling \nZhao Song, David Woodruff, Lichen Zhang\n #A618 OpenReview ↗ \n Gradient Descent on Two ReLU Neurons: Global Landscape and Bifurcation Dynamics \nBinghua Li, Mengzhe Li, Denny Wu, Tianhao Wang\n #A907 OpenReview ↗ \n On Neural Scaling Laws for Weather Emulation through Continual Training \nShashank Subramanian, Alexander Kiefer, Arnur Nigmetov, Amir Gholami, Dmitriy Morozov, Michael Mahoney\n #A1106 OpenReview ↗ \n Do Reasoning LLMs Refuse What They Infer in Long Contexts? \nYu Fu, Haz Sameen Shahgir, Zhipeng Wei, Huanli Gong, N. Benjamin Erichson, Yue Dong\n #A1203 Evaluations & Datasets Track OpenReview ↗ \n TherapyGym: Evaluating and Aligning Clinical Fidelity and Safety in Therapy Chatbots \nFangrui Huang, Souhad Chbeir, Arpandeep Khatua, Sheng Wang, Sijun Tan, Kenan Ye, Lillian A Bailey, Merryn Daniel, Ryan Louie, Sanmi Koyejo, Ehsan Adeli\n #A1204 Evaluations & Datasets Track OpenReview ↗ \n ExploitGym: Can AI Agents Turn Security Vulnerabilities into Real Attacks? \nZhun Wang, Nico Schiller, Hongwei Li, Srijiith S Narayana, Milad Nasr, Nicholas Carlini, Xiangyu Qi, Eric Wallace, Elie Bursztein, Luca Invernizzi, Kurt Thomas, Yan Shoshitaishvili, Wenbo Guo, Jingxuan He, Thorsten Holz, Dawn Song\n 3:30–4:30 PM EST · Atlanta \n Atlanta Oral \n Orals 1B · Theory: Online Algorithms, Dynamics & Complexity\nC111-112 · Georgia World Congress Center · 1 paper \n 3:30–3:45 PM EST Oral OpenReview ↗ \n The Power of a Random Sample in Online Algorithms \nOmer Wasim, Sami Davies, Shallu Tomer, Rathish Das\nAlso at Poster Session 4 · Thu Dec 10, 4:30–7:30 PM EST · #A520\n 4:30–7:30 PM EST · Atlanta \n Atlanta Posters \n Poster Session 2\nHall C1 · Georgia World Congress Center · 11 papers \n #A202 OpenReview ↗ \n I-PTC: Interactive Programmatic Tool Calling for Stateful Tool-Augmented Agents \nHuanzhi Mao, Chengkun Cao, Shuo Yuan, Joseph Gonzalez\n #A223 OpenReview ↗ \n BenchEvolver: Frontier Task Synthesis Via Solution-Centric Evolution \nYangzhen Wu, Aaron Li, Wenjie Ma, Li Cao, Ziheng Zhou, Mert Cemri, Shu Liu, Yuran Xiu, Chenxiao Yan, Haikun Zhao, Bin Yu, Ion Stoica, Dawn Song\n #A306 OpenReview ↗ \n Nearest-Neighbor Radii under Dependent Sampling \nYuanyuan Gao, Yilong Hou, Zhexiao Lin\n #A311 OpenReview ↗ \n Fast Accurate Quantum Monte Carlo without Metropolis Adjustment \nReuben Cohn-Gordon, Gabriel Pescia, Sumner N Hearth, Jakob Robnik, Uros Seljak, Peter Lunts\n #A420 OpenReview ↗ \n Reject, Resample, Repeat: Understanding Parallel Reasoning in Language Model Inference \nNoah Golowich, Fan Chen, Dhruv Rohatgi, Raghav Singhal, Carles Domingo i Enrich, Dylan J Foster, Akshay Krishnamurthy\n #A425 OpenReview ↗ \n GenEnv: Difficulty-Aligned Co-Evolution Between LLM Agents and Environment Simulators \nJiacheng Guo, Ling Yang, Peter Chen, Qixin Xiao, Yinjie Wang, Xinzhe Juan, Ke Shen, Mengdi Wang\n #A1111 Evaluations & Datasets Track OpenReview ↗ \n Precise Debugging Benchmark: Is Your LLM Debugging or Regenerating Code? \nMiaosen Chai, Wang B Zhu, Shangshang Wang, Yejia Liu, Song Bian, Honghua Dong, Willie Neiswanger, Robin Jia\n #A1215 OpenReview ↗ \n Learning to Follow In-Context Watermark Instructions via Self-Distillation \nYepeng Liu, Tianyi Chen, Xuandong Zhao, Dawn Song, Yuheng Bu\n #A1219 OpenReview ↗ \n Is Decentralized LLM Agent RL Robust to Heterogeneity? An Asymmetric Tale \nCanyu Chen, Kangyu Zhu, Zhaorun Chen, Zhanhui Zhou, Shizhe Diao, Yiping Lu, Tian Li, Manling Li, Dawn Song\n #A1308 OpenReview ↗ \n Flash-KMeans: Fast and Memory-Efficient Exact K-Means \nShuo Yang, Haocheng Xi, Yilong Zhao, Muyang Li, Xiaoze Fan, Jintao Zhang, Han Cai, Yujun Lin, Xiuyu Li, Kurt Keutzer, Song Han, Chenfeng Xu, Ion Stoica\n #A1317 Oral Evaluations & Datasets Track OpenReview ↗ \n MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI \nBohan Lyu, Yucheng Yang, Siqiao Huang, Jiaru Zhang, Qixin Xu, Xinghan Li, Xinyang Han, Yicheng Zhang, Huaqing Zhang, Runhan Huang, Kaicheng Yang, Zitao Chen, Wentao Guo, Junlin Yang, Xinyue Ai, Wenhao Chai, Yadi Cao, Ziran Yang, Kun Wang, Dapeng Jiang, Huan-ang Gao, Shange Tang, Chengshuai Shi, Simon Du, Max Simchowitz, Jiantao Jiao, Dawn Song, Chi Jin\nOral presentation: Orals 3B · Fri Dec 11, 3:30–3:45 PM EST · C111-112\n Thursday , December 10 \n Main conference in Sydney, Paris and Atlanta 85 papers \n Sydney · Poster Session 5 25 Sydney · Orals 3F 1 Sydney · Orals 3A 1 Sydney · Poster Session 6 27 Paris · Poster Session 3 3 Paris · Poster Session 4 6 Atlanta · Poster Session 3 12 Atlanta · Poster Session 4 12 \n 10:00 AM–1:00 PM AEDT · Sydney \n Sydney Posters \n Poster Session 5\nHall 1 - 4 · ICC Sydney · 25 papers \n #S210 Oral OpenReview ↗ \n Free Decompression with Algebraic Spectral Curves \nSiavash Ameli, Chris van der Heide, Liam Hodgkinson, Michael Mahoney\nOral presentation: Orals 3F · Thu Dec 10, 4:30–4:45 PM AEDT · Grand Ballroom B1\n #S319 Evaluations & Datasets Track OpenReview ↗ \n Frontier-Eng: Benchmarking Self-Evolving Agents on Real-World Engineering with Generative Optimization \nDapeng Jiang, Yizhe Chi, Kaisen Yang, Tianwei Luo, Boshi Zhang, Deyao Hong, Dianqiao Lei, Yifan Zhou, Weiyang Jin, Xiaoyan Fan, Han Hao, Zhe Cao, Qian Houde, Qingle Liu, Bohan Lyu, Bowen Wang, Situ Wang, Youjie Zheng, Bingxiang He, Eren Cai, Calvin Xiao, Qinhuai Na\n #S403 OpenReview ↗ \n Extracting Search Trees from LLM Reasoning Traces Reveals Myopic Planning \nSixing Chen, Ji-An Li, Saner Cakir, Sinan Akcali, Kayla Lee, Marcelo G Mattar\n #S818 OpenReview ↗ \n Inadvertent Context Leakage in Language Models \nJaiden Fairoze, Neal Mangaokar, Kamalika Chaudhuri, Sanjam Garg, Saeed Mahloujifar\n #S820 OpenReview ↗ \n Beyond the Training Distribution: Evaluating Predictions Under Distribution Shift and Selection Bias \nAnnie Ulichney, Amanda L Coston\n #S920 OpenReview ↗ \n Assistive Dueling Bandits: No-Regret Algorithms for Assisting No-Regret Users \nMark Bedaywi, Cassidy Laidlaw, Austin Tripp, Nika Haghtalab\n #S1416 Evaluations & Datasets Track OpenReview ↗ \n Continual Learning Bench: Evaluating Frontier AI Systems in Real-World Stateful Environments \nParth Asawa, Christopher M Glaze, Gabriel Orlanski, Ramya Ramakrishnan, Benji Xu, Asim Biswal, Vincent Chen, Frederic Sala, Matei A Zaharia, Joseph Gonzalez\n #S1418 OpenReview ↗ \n Online Quantile Omniprediction for Proper Losses \nHyunsuk Kim, Isaac Gibbs, Michael Mahoney, Ryan Tibshirani\n #S2111 Evaluations & Datasets Track OpenReview ↗ \n PitchBench: Measuring Pitch Hearing in Audio-Language Models \nMilan Liessens Dujardin, Song-Ze Yu, Craver C Thomas-Smith, David Chan, Karina Nguyen\n #S2212 OpenReview ↗ \n What Is Worth Representing? Representational Empowerment for Continual Model Construction \nFei Dai, Hanqi Zhou, Alison Gopnik, Charley M Wu\n #S2302 OpenReview ↗ \n Learning the Entropic Relaxation: Stable Coarse-Grid Emulation with Neural Discrete Equilibrium \nJose Antonio Lara Benitez, Kareem Hegazy, Anastasis Kratsios, Ivan Dokmanić, Maarten V. de Hoop, Michael Mahoney\n #S2920 Spotlight OpenReview ↗ \n GramStatTexNet: Efficient, Interpretable, and Neuro-Inspired Texture Analysis-by-Synthesis \nVasha DuTell, Zeyu Yun, Anne Harrington, Yuan Sheng Fang, Mark Hamilton, Christian Koevesdi, Edward Adelson, Bill Freeman, Ruth Rosenholtz\n #S3301 OpenReview ↗ \n Resolving Representation Ambiguity in Feedforward Novel View Synthesis Transformer via Semantic-Spatial Decoupling \nYihang Wu, Yihang Sun, Shaofeng Zhang, Zuxuan Wu, Junchi Yan, Xiaosong Jia, Yu-Gang Jiang\n #S3507 OpenReview ↗ \n GRASP: Learning to Ground Social Reasoning in Multi-Person Non-Verbal Interactions \nJunho Kim, Xu Cao, Houze Yang, Bikram Boote, Ana Jojic, Fiona Ryan, Bolin Lai, Sangmin Lee, James Rehg\n #S3510 OpenReview ↗ \n The Many Senses of Visual Similarity: A Text-Prompted Image Perceptual Metric \nSheng-Yu Wang, Yotam Nitzan, Aaron Hertzmann, Jun-Yan Zhu, Eli Shechtman, Alexei Efros, Richard Zhang\n #S3616 OpenReview ↗ \n FusionNeXt: Sequence-First 3D Multi-Modal Fusion in the Era of LLMs \nYu Hong, Songbur Wong, Yanhao Liu, Wenlong Liao, Tao He, Xiaosong Jia, Junchi Yan\n #S3704 Evaluations & Datasets Track OpenReview ↗ \n VisGym: Diverse, Customizable, Scalable Environments for Multimodal Agents \nZirui Wang, Junyi Zhang, Jiaxin Ge, Long Lian, Max Fu, Lisa Dunlap, Ken Goldberg, XuDong Wang, Ion Stoica, David Chan, Sewon Min, Joseph Gonzalez\n #S3706 Evaluations & Datasets Track OpenReview ↗ \n LAION-BVD: A 13-Million-Hour Open Video Dataset for Multimodal Pre-training \nAndreas Hochlehnert, Marianna Nezhurina, Mehdi Cherti, Andrej Radonjic, Thaddäus Wiedemer, Christoph Schuhmann, Romain Beaumont, Wieland Brendel, Bernhard Schölkopf, A. Sophia Koepke, Jenia Jitsev, Matthias Bethge\n #S3717 Evaluations & Datasets Track OpenReview ↗ \n Animation2Code: Evaluating Temporal Visual Reasoning in Video-to-Code Generation \nAnya Ji, Abhijith Varma Mudunuri, David Chan, Alane Suhr\n #S4107 OpenReview ↗ \n SpargeAttention2: Trainable Sparse Attention via Hybrid Top-k+Top-p Masking and Distillation Fine-Tuning \nJintao Zhang, Kai Jiang, Chendong Xiang, Weiqi Feng, Yuezhou Hu, Haocheng Xi, Shuo Yang, Mengfei Xia, Jianfei Chen, Jun Zhu\n #S4519 OpenReview ↗ \n Interleaved Head Attention \nSai Surya Duvvuri, Chanakya Ekbote, Rachit Bansal, Rishabh Tiwari, Devvrit Khatri, David Brandfonbrener, Paul Liang, Inderjit Dhillon, Manzil Zaheer\n #S4614 OpenReview ↗ \n Looped Diffusion Language Models \nSanghyun Lee, Chunsan Hong, Seungryong Kim, Jonghyun Lee, Jongho Park, Dongmin Park\n #S4711 OpenReview ↗ \n Ad-Hoc Teamwork from Human Demonstrations \nDarius Muglich, Niklas Lauffer, Tin Dizdarević, Jakob Foerster\n #S4713 OpenReview ↗ \n Near-Optimal Affine-Equivariant Robust Mean Estimation \nZihao Chen, Yeshwanth Cherapanamjeri\n #S4714 OpenReview ↗ \n Asymmetric Hierarchical Anchoring for Robust Audio–Visual Cross-Modal Generalization \nBixing Wu, Yuhong Zhao, Zongli Ye, Jiachen Lian, Xiangyu Yue, Gopala Anumanchipalli\n 3:30–4:45 PM AEDT · Sydney \n Sydney Oral \n Orals 3F · Graphs, Sketching & Scalable Algorithms\nGrand Ballroom B1 · ICC Sydney · 1 paper \n 4:30–4:45 PM AEDT Oral OpenReview ↗ \n Free Decompression with Algebraic Spectral Curves \n Siavash Ameli, Chris van der Heide, Liam Hodgkinson, Michael Mahoney \nAuthors listed under Thursday, Sydney Poster Session 5 \nAlso at Poster Session 5 · Thu Dec 10, 10:00 AM–1:00 PM AEDT · #S210\n 3:30–4:45 PM AEDT · Sydney \n Sydney Oral \n Orals 3A · LLM Agents & Program Synthesis\nTikTok Entertainment Center · ICC Sydney · 1 paper \n 4:00–4:15 PM AEDT Oral OpenReview ↗ \n Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation \nShubham Agarwal, Alexander Krentsel, Shu Liu, Mert Cemri, Audrey Cheng, Rui Meng, Tomas Pfister, Chun-Liang Li, Sylvia Ratnasamy, Aditya Parameswaran, Matei A Zaharia, Ion Stoica, Mohsen Lesani\nAlso at Poster Session 6 · Thu Dec 10, 5:00–8:00 PM AEDT · #S2317\n 5:00–8:00 PM AEDT · Sydney \n Sydney Posters \n Poster Session 6\nHall 1 - 4 · ICC Sydney · 27 papers \n #S306 OpenReview ↗ \n The Piggyback Hypothesis of Generalization: Explaining and Mitigating Emergent Misalignment \nJiachen Zhao, Zhengxuan Wu, Aryaman Arora, Yiyou Sun, David Bau, Weiyan Shi\n #S309 Evaluations & Datasets Track OpenReview ↗ \n SCDBench: A Benchmark for LLM-Based Smart Contract Decompilers \nKaihua Qin, Dawn Song, Arthur Gervais\n #S507 OpenReview ↗ \n Long-Term Risks of Risk-Based Allocation \nJivat Neet Kaur, Jane Lee, Manolis Zampetakis\n #S509 OpenReview ↗ \n Self-Modeling Interventions Modulate Emergent Misalignment \nArush Tagade, Shaoheng Zhou, Jiaxin Wen, Shi Feng\n #S515 OpenReview ↗ \n An Axiomatic Analysis of DPO and NLHF as Reference-Dependent Probabilistic Voting Rules \nWesley H Holliday, Adam Lesnikowski, Roberto-Rafael Maura-Rivero\n #S718 Evaluations & Datasets Track OpenReview ↗ \n IntegrityBench: Can LLMs Be Trusted as Co-Scientists? A Research Integrity Benchmark \nSai Sidhanth Manoharan Jayanthi, Yash Tripathi, Silu Sharma, Shivank Garg, Lin Li\n #S720 OpenReview ↗ \n When Does Online Imitation Learning Help in LLM Post-Training? The Role of (Non-)Realizability Beyond Horizon \nHuaqing Zhang, Jingchu Gai, Juno Kim, Bingbin Liu, Andrej Risteski\n #S817 OpenReview ↗ \n Where Should Society Draw the Line? A Social Choice Approach to Collective Consent \nChris Dong, Sonja Kraiczy, Rohit Prashanth Vasishta, Markus Brill, Wesley H Holliday, Niclas Boehmer\n #S912 OpenReview ↗ \n Explaining and Preventing Alignment Collapse in Iterative RLHF \nEtienne Gauthier, Francis Bach, Michael Jordan\n #S914 OpenReview ↗ \n Spectral Estimation with Deformed Decompression \nSiavash Ameli, Chris van der Heide, Liam Hodgkinson, Michael Mahoney\n #S1305 OpenReview ↗ \n A Unifying View of Anchoring via Operator-Side Tikhonov Regularization \nZihao Chen\n #S2106 Evaluations & Datasets Track OpenReview ↗ \n InformedXRD: Reproducible Benchmarks and Physics-Informed Evaluation for Powder Diffraction Symmetry Classification \nEdward G Friedman, Elizabeth J Baggett, Abhishek Shetty, Derrick Chan-Sew, Vanellsa Acha, Harshitha Dwaracherla, P. A Kienzle, William Ratcliff\n #S2205 Evaluations & Datasets Track OpenReview ↗ \n HandEdit: A Unified Benchmark for Egocentric Human-to-Robot Dexterous Hand Image Editing \nZhenjie Yang, Xingyu Jiao, Guopeng Zhong, Shuzhe Yang, Shi Che, Chao Wu, Chenyu Jiang, Dongjie Zhang, Yideng Zhang, Zheng Zhang, Muyun Jiang, Haisheng Su, Shuang Jin, Donghang Zhang, Chao Yang, Li Chen, Hongyang Li, Zuxuan Wu, Yu-Gang Jiang, Xiaosong Jia, Junchi Yan\n #S2216 OpenReview ↗ \n WorldComposer: Generative High-Fidelity Simulation with Digital Cousins for Generalizable Robot Learning and Evaluation \nJasper Lu, Zhenhao Shen, Yuanfei Wang, Shugao Liu, Shengqiang Xu, Shawn Xie, Jingkai Xu, Feng Jiang, Jade Yang, Chen Xie, Ruihai Wu\n #S2317 Oral OpenReview ↗ \n Inductive Deductive Synthesis: Co-Evolving Code-and-Proof Generation \n Shubham Agarwal, Alexander Krentsel, Shu Liu, Mert Cemri, Audrey Cheng, Rui Meng, Tomas Pfister, Chun-Liang Li, Sylvia Ratnasamy, Aditya Parameswaran, Matei A Zaharia, Ion Stoica, Mohsen Lesani \nAuthors listed under Thursday, Sydney Orals 3A \nOral presentation: Orals 3A · Thu Dec 10, 4:00–4:15 PM AEDT · TikTok Entertainment Center\n #S2402 Spotlight OpenReview ↗ \n When Does Non-Uniform Replay Matter in Reinforcement Learning? \nMichal Korniak, Mikołaj Czarnecki, Yarden As, Piotr Miłoś, Pieter Abbeel, Michal Nauman\n #S2420 Evaluations & Datasets Track OpenReview ↗ \n WiREBench: Evaluating AI Agents' Capabilities in Reverse-Engineering Black-Box Applications in the Real World \nAlexandra Maxwell, Robin Rheem, Mona Wang, Benjamin Mixon-Baca, Tianneng Shi, Jeffrey Knockel, Ali Aldakheel, Basel Alomair, Prateek Mittal, Dawn Song\n #S3019 OpenReview ↗ \n Attention Itself Could Retrieve. RetrieveVGGT: Training-Free Long Context Streaming 3D Reconstruction via Query-Key Similarity Retrieval \nZichen Zou, Xiaosong Jia, Zuxuan Wu, Yu-Gang Jiang\n #S3507 OpenReview ↗ \n ReGuidance: Diffusion Steering with Strong Latent Initializations Solves Hard Inverse Problems \nAayush Karan, Kulin Shah, Sitan Chen\n #S3517 OpenReview ↗ \n AlphaQ: Calibration-Free Bit Allocation for Mixture-of-Experts Quantization \nWanqi Yang, Yuexiao Ma, Alexander Conzelmann, Xiawu Zheng, Michael Mahoney, T. Konstantin Rusch, Shiwei Liu\n #S3602 OpenReview ↗ \n SLA2: Sparse-Linear Attention with Learnable Routing and Quantization-aware Training \nJintao Zhang, Haoxu Wang, Kai Jiang, Kaiwen Zheng, Youhe Jiang, Ion Stoica, Jianfei Chen, Jun Zhu, Joseph Gonzalez\n #S3603 OpenReview ↗ \n No More Free Lunch: Corpus Task Complexity Matters as Corpora Grow \nPrasann Singhal, Amanda Bertsch, Jacob Steinhardt, Sewon Min\n #S3610 OpenReview ↗ \n Can Language Models Actually Retrieve In-Context? Drowning in Documents at Million Token Scale \nSiddharth Gollapudi, Prasann Singhal, Nilesh Gupta, Sewon Min\n #S3801 Spotlight OpenReview ↗ \n Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples \nAlexandra Souly, Javier Rando, Ed Chapman, Xander Davies, Burak Hasircioglu, Ezzeldin Shereen, Carlos Mougan, Vasilios Mavroudis, Erik Jones, Chris Hicks, Nicholas Carlini, Yarin Gal, Robert Kirk\n #S4125 OpenReview ↗ \n Training Language Models to Explain Their Own Computations \nBelinda Z Li, Zifan Carl Guo, Vincent Huang, Jacob Steinhardt, Jacob Andreas\n #S4204 OpenReview ↗ \n Natural Language Actor-Critic: Scalable Off-Policy Learning in Language Space \nJoey Hong, Kang Liu, Zhan Ling, Jiecao Chen, Sergey Levine\n #S4313 OpenReview ↗ \n On-Policy Counterfactual Influence \nRhys Gould, Yaowen Ye, Stuart J Russell, Jacob Steinhardt\n 11:00 AM–1:00 PM CET · Paris \n Paris Posters \n Poster Session 3\nPalais des congrès Poster Hall · 3 papers \n #P126 OpenReview ↗ \n On the Existence of Uniformly Optimal Policies in MDPs under Epistemic Uncertainty \nAxel Benyamine, Julien Grand-Clément, Marek Petrik, Michael Jordan, Alain Durmus\n #P180 OpenReview ↗ \n Recon: Reconstruction-Guided Reasoning Synthesis for User Modeling \nAlan Zhu, Mihran Miroyan, Carolyn Wang, Andrew Zhou, Lisa Dunlap, Narges Norouzi, Joseph Gonzalez\n #P222 Evaluations & Datasets Track OpenReview ↗ \n CalArena: A Large Scale Post-Hoc Calibration Benchmark \nEugène Berta, David Holzmüller, Francis Bach, Michael Jordan\n 3:00–5:00 PM CET · Paris \n Paris Posters \n Poster Session 4\nPalais des congrès Poster Hall · 6 papers \n #P124 OpenReview ↗ \n Your Group-Relative Advantage Is Biased \nFengkai Yang, Zherui Chen, Xiaohan Wang, Xiaodong Lu, Jiajun Chai, Guojun Yin, Wei Lin, Fuzhen Zhuang, Shuai Ma, deqing wang, Yaodong Yang, Yikun Ban\n #P160 OpenReview ↗ \n Momentum Smooths the Path to Gradient Equilibrium \nJoão Vitor Romano, Margaux Zaffran, Ryan Tibshirani\n #P169 Evaluations & Datasets Track OpenReview ↗ \n TabBioMed: A Large-Scale Benchmark for Biomedical Tabular Learning \nPau Mateo-Bernadó, Saivenkata Nagavyjayanthi Polapragada, David Bonet, Pol Arbiol Rakuljic, Laia M Pladevall, Marçal Comajoan Cara, Jesus Gonzalez Ferrer, Jordi Abante, Daniel Mas Montserrat, David Haussler, Alexander Ioannidis\n #P193 OpenReview ↗ \n AgentRoom: Concurrent Multi-Agent Coding in a CRDT-Backed Shared Workspace \nSeonglae Cho, Donghyun Lee\n #P212 OpenReview ↗ \n GradShield: Alignment Preserving Finetuning \nZhanhao Hu, Xiao Huang, Patrick Mendoza, Emad A Alghamdi, Basel Alomair, Raluca Popa, David Wagner\n #P300 OpenReview ↗ \n Qrita: High-performance Top-k and Top-p Algorithm for GPUs using Pivot-based Truncation and Selection \nJongseok Park, Sunga Kim, Alvin Cheung, Ion Stoica\n 10:00 AM–1:00 PM EST · Atlanta \n Atlanta Posters \n Poster Session 3\nHall C1 · Georgia World Congress Center · 12 papers \n #A213 Evaluations & Datasets Track OpenReview ↗ \n HERO: Improving the Reliability and Sensitivity of Generative Model Evaluation Using Historical Data \nXinrui Ruan, Zhenyu Zhao, Waverly Wei, Yueshan Zhang, Zeyu Zheng, Sui Huang, Jingshen Wang\n #A219 OpenReview ↗ \n VICO: Visual Environments Co-Evolving for Vision-Language Model Reasoning \nMeng Lu, Ligeng Zhu, Olivia Xiao, Yuchen Zhuang, Zihan Wang, Kuncheng Wu, Bangya Liu, Yu Wang, Charles Fleming, Wenqi Shi, Xuan Wang\n #A606 OpenReview ↗ \n Reward-Conditioned Reinforcement Learning \nMichal Nauman, Marek Cygan, Pieter Abbeel\n #A608 OpenReview ↗ \n SkillRL: Evolving Agents via Recursive Skill-Augmented Reinforcement Learning \nPeng Xia, Jianwen Chen, Hanyang Wang, Jiaqi Liu, Kaide Zeng, Yu Wang, Siwei Han, Yiyang Zhou, Xujiang Zhao, Haifeng Chen, Zeyu Zheng, Cihang Xie, Huaxiu Yao\n #A619 OpenReview ↗ \n Is $\\sqrt{d}$ Separation Necessary for Gradient EM to Learn Gaussian Mixtures in High Dimensions? \nYiran Zhang, Mo Zhou, Weihang Xu, Maryam Fazel, Simon Du\n #A907 OpenReview ↗ \n MIRROR: Manifold Ideal Reference ReconstructOR for AI-Generated Image Detection \nRuiqi Liu, Manni Cui, Ziheng Qin, Zhiyuan Yan, Ruoxin Chen, Yi Han, Zhiheng Li, Junkai Chen, ZhiJin Chen, Kaiqing Lin, Jialiang Shen, Lubin Weng, Yan Wang, Shu Wu\n #A1014 Evaluations & Datasets Track OpenReview ↗ \n Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors \nShuhaib Mehri, Philippe Laban, Sumuk Shashidhar, Marwa Abdulhai, Sergey Levine, Michel Galley, Dilek Hakkani-Tur\n #A1203 Evaluations & Datasets Track OpenReview ↗ \n MetaPI: Constructing Prompt Injection Benchmarks from Any Agent Benchmarks \nPeiran Wang, Chong Xiang, Wenjie Qu, Ying Li, Jiaheng Zhang, G. Edward Suh, Yuan Tian\n #A1209 OpenReview ↗ \n Response Time Enhances Alignment with Heterogeneous Preferences \nFederico Echenique, Alireza Fallah, Baihe Huang, Michael Jordan\n #A1314 OpenReview ↗ \n Learning What to Remember: Test-Time Training via Context Distillation \nZixuan Wang, Xingyu Dang, Rui-Jie Zhu, Zixin Wen, Hengyu Fu, Wenhao Chai, Jason Lee\n #A1321 OpenReview ↗ \n Prompt Driven Exploration: Language as an Exploration Space for VLA Reinforcement Learning \nSunshine Jiang, John Marangola, David Zhang, Raghuram Kowdeed, Ruiyang Luo, Nitish Dashora, Richard Li, Pulkit Agrawal, Zhang-Wei Hong\n #A1326 Evaluations & Datasets Track OpenReview ↗ \n SkillsBench: Benchmarking How Well Agent Skills Work Across Diverse Tasks \n Xiangyi Li, Yimin Liu, Wenbo Chen, Bingran You, Yifeng He, Binxu Li, Kyoung Whan Choe, Jiankai Sun, Chujun Tao, Shuyi Wang,\n and 51 more authors Zonglin Di, Shenghan Zheng, Xuandong Zhao, Hejia Geng, Junwei Zhou, Xiaokun Chen, Hanwen Xing, Yubo Li, Qunhong Zeng, Di Wang, Yuanli Wang, Roey B Chaim, Penghao Jiang, Haotian Shen, Chris Kong, Xinyi Liu, Runhui Wang, Xuanqing Liu, Jiachen Li, Xin Lan, Yueqian Lin, Wengao Ye, Junwei He, Songlin Li, Yue Zhang, Yipeng Gao, Yijiang Li, Ze Ma, Liqiang Jing, Tianyu Wang, Kaixin Li, Yiqi Xue, Yizhuo He, Yuchen Tian, Yixuan Gao, Bo Chen, Litong Liu, Sikai Cheng, Jiajun Bao, Shuaicheng Tong, Shuwen Xu, Terry Yue Zhuo, Tinghan Ye, Qi Qi, Miao Li, Longtai Liao, Zelin Tan, Chang Shi, Zhikang Dong, Steven Dillmann, Han-chung Lee \nListed with a UC Berkeley affiliation: Xuandong Zhao\n 4:30–7:30 PM EST · Atlanta \n Atlanta Posters \n Poster Session 4\nHall C1 · Georgia World Congress Center · 12 papers \n #A323 OpenReview ↗ \n Expanding LLM Reasoning \nRian Atri, Evan Luo\n #A520 Oral OpenReview ↗ \n The Power of a Random Sample in Online Algorithms \n Omer Wasim, Sami Davies, Shallu Tomer, Rathish Das \nAuthors listed under Wednesday, Atlanta Orals 1B \nOral presentation: Orals 1B · Wed Dec 9, 3:30–3:45 PM EST · C111-112\n #A612 OpenReview ↗ \n Signature Approach for Contextual Bandits with Nonlinear and Path-dependent Rewards \nXin Guo, Grace He, Xinyu Li\n #A721 OpenReview ↗ \n 2FFS: 2-fidelity best-arm identification for minimax tree search \nPeter Chen, Xi Chen\n #A809 OpenReview ↗ \n Aligning Forest and Trees in Images & Long Captions for Visually Grounded Understanding \nByeongju Woo, Zilin Wang, Byeonghyun Pak, Sangwoo Mo, Stella X. Yu\n #A906 Evaluations & Datasets Track OpenReview ↗ \n Acting Without Knowing: Multimodal Models Do Not Yet Understand the Consequences of Their Actions \nEunice Yiu, Shiry Ginosar, Alison Gopnik, Kevin Murphy, Kelsey Allen\n #A910 OpenReview ↗ \n Rethinking the Readout: Unlocking Video Backbones for AI-Generated Video Detection \nManni Cui, Ziheng Qin, ZiAn Wang, Ruiqi Liu, Dianyuan Zou, Jianglan Wei, Han Zhou, Yu Liu, Xu Jingrui, Wenhao Wang, Zhenyu Zhang\n #A913 OpenReview ↗ \n Dense Flow from Adaptive Correspondence \nCheng-Lin Hsieh, Stella X. Yu\n #A1008 Position Paper Track OpenReview ↗ \n Introspection Tools Help LLMs Understand and Control Themselves \nXiao Liu, Junsol Kim, Shiyang Lai, Jacy Anthis, Siyang Wu, Chenhao Tan, James Evans\n #A1115 Evaluations & Datasets Track OpenReview ↗ \n Vero: Can AI Agents Build Formally Verified Software Repositories? \nZhe Ye, Hantao Lou, Yuechun Sun, Peiyang Song, Zhengxu Yan, Timothe Kasriel, Qingyang Zhang, Kaiyu Yang, Soonho Kong, Jingxuan He, Dawn Song\n #A1118 Evaluations & Datasets Track OpenReview ↗ \n MT-JailBench: A Modular Benchmark for Understanding Multi-Turn Jailbreak Attacks \nXinkai Zhang, Zhipeng Wei, Huanli Gong, Jing Ting Zheng, Yuchen Zhang, Yue Dong, N. Benjamin Erichson\n #A1312 OpenReview ↗ \n StyleStream 2.0: Fast and Controllable Streaming Voice Style Conversion \nLouis Liu, Nicholas Lee, Gopala Anumanchipalli\n Friday , December 11 \n Main conference in Paris and Atlanta · Workshops in Sydney 25 papers + 1 workshop \n Sydney · Workshop Paris · Oral Session 3 1 Paris · Poster Session 5 2 Paris · Poster Session 6 2 Atlanta · Poster Session 5 6 Atlanta · Orals 3B 1 Atlanta · Poster Session 6 13 \n 8:00 AM–5:00 PM AEDT · Sydney \n Sydney Workshop \n NeurIPS 2026 Workshop on Dynamic Alignment in Human-AI Coupled Systems\nCockle Bay Room 1 · ICC Sydney\n Dawn Song\nWorkshop organizer, with Hua Shen, Divy Thakkar, Gordon Dai, Vivek Myers, Nick Haber, Joan Bruna and Yoshua Bengio.\n Workshop page on neurips.cc ↗ \n 10:00–11:00 AM CET · Paris \n Paris Oral \n Oral Session 3\nGrand Amphithéâtre · Palais des Congrès de Paris · 1 paper \n 10:15–10:30 AM CET Oral OpenReview ↗ \n Surflo: Consistent 3D Surface Flow Model with Global State \n Antoine Guedon, Shu Nakamura, Nicolas Dufour, Jiahui Lei, Ko Nishino, Angjoo Kanazawa \nAuthors listed under Wednesday, Paris Poster Session 2 \nAlso at Poster Session 2 · Wed Dec 9, 3:00–5:00 PM CET · #P263\n 11:00 AM–1:00 PM CET · Paris \n Paris Posters \n Poster Session 5\nPalais des congrès Poster Hall · 2 papers \n #P136 OpenReview ↗ \n Super-Level-Set Regression: Conditional Quantiles via Volume Minimization \nSacha Braun, Michael Jordan, Francis Bach\n #P243 OpenReview ↗ \n NTK Regression under dual power-law model: Deterministic Equivalents via SDE and PDE Methods \nCollin Cranston, Zhichao Wang, Todd Kemp\n 3:00–5:00 PM CET · Paris \n Paris Posters \n Poster Session 6\nPalais des congrès Poster Hall · 2 papers \n #P172 Evaluations & Datasets Track OpenReview ↗ \n PieArena: Ranking and Profiling Language Agents in Realistic Negotiation Scenarios \nYu Zhu, Sasha Cui, Will S Dufallo, Runzhi Jin, Zhen Xu, Linjun Zhang, Daylian M Cain\n #P295 OpenReview ↗ \n Learning to Discover Iterative Spectral Algorithms \nZihang Liu, Oleg Balabanov, Yaoqing Yang, Michael Mahoney\n 10:00 AM–1:00 PM EST · Atlanta \n Atlanta Posters \n Poster Session 5\nHall C1 · Georgia World Congress Center · 6 papers \n #A316 OpenReview ↗ \n Frontier Language Models Struggle to Copy: Text Can Be Better Viewed in 2D \nHaodong Wen, Yiran Zhang, Yingfa Chen, Kaifeng Lyu\n #A319 OpenReview ↗ \n Demystifying Numerical Errors in LLM Inference: Achieving Reproducible Inference for Mission-Critical Tasks with HEAL \nZhenting Zhu, Lucas Thai, Shan Yu, Yicheng Liu, Yifan Qiao, Chenxi Wang, Harry Xu, Junyi Shu\n #A607 OpenReview ↗ \n Test-Time Gradient Guidance of Flow Policies in Reinforcement Learning \nZhiyuan (Paul) Zhou, Andy Peng, Charles Xu, Qiyang Li, Jost Springenberg, Kevin Frans, Sergey Levine\n #A613 OpenReview ↗ \n Approximation Algorithms for GPU Pricing under Finite Capacity \nYaolong Yu, Hanrui Zhang, Zeyu Zheng, Kirthevasan Kandasamy\n #A1019 OpenReview ↗ \n Language Model Goal Selection Differs from Humans' in a Self-Directed Learning Task \nGaia Molinaro, Dave August, Danielle Perszyk, Anne Collins\n #A1117 Spotlight Evaluations & Datasets Track OpenReview ↗ \n EVALUATION CARDS: An Interpretive Layer for AI Evaluation Reporting \n Avijit Ghosh, Anka Reuel-Lamparth, Wm. Matthew Kennedy, Jenny Chim, Yilin Huang, Srishti Yadav, Anastassia Kornilova, Damian Stachura, Kevin Klyman, Jennifer Mickel,\n and 38 more authors Felix Friedrich, Max Lamparth, Jan Batzner, Anoop Mishra, Jeba Sania, Eliya Habba, Nathan Heath, Shalaleh Rismani, Usman Gohar, Andrea Loehr, David Manheim, Ruchira Dhar, Sree Harsha Nelaturu, Aarush Sinha, Leshem Choshen, Yixiong Hao, Yanan Long, Andrew Tran, Drishti Sharma, Ishan Khire, Amit Saha, Subramanyam Sahoo, Michael Hardy, Michael A. Riegler, Kabir Manghnani, Michelle Lin, Nancy Jiang, Asaf Yehudai, Nuno Moniz, Yacine Jernite, Zeerak Talat, Stella Biderman, Mubashara Akhtar, Jessica Ji, Aris Hofmann, Mykel J Kochenderfer, Sanmi Koyejo, Irene Solaiman \nListed with a UC Berkeley affiliation: Jennifer Mickel\n 3:30–4:30 PM EST · Atlanta \n Atlanta Oral \n Orals 3B · Benchmarks & Evaluation Methodology\nC111-112 · Georgia World Congress Center · 1 paper \n 3:30–3:45 PM EST Oral Evaluations & Datasets Track OpenReview ↗ \n MLS-Bench: A Holistic and Rigorous Assessment of AI Systems on Building Better AI \n Bohan Lyu, Yucheng Yang, Siqiao Huang, Jiaru Zhang, Qixin Xu, Xinghan Li, Xinyang Han, Yicheng Zhang, Huaqing Zhang, Runhan Huang, Kaicheng Yang, Zitao Chen, Wentao Guo, Junlin Yang, Xinyue Ai, Wenhao Chai, Yadi Cao, Ziran Yang, Kun Wang, Dapeng Jiang, Huan-ang Gao, Shange Tang, Chengshuai Shi, Simon Du, Max Simchowitz, Jiantao Jiao, Dawn Song, Chi Jin \nAuthors listed under Wednesday, Atlanta Poster Session 2 \nAlso at Poster Session 2 · Wed Dec 9, 4:30–7:30 PM EST · #A1317\n 4:30–7:30 PM EST · Atlanta \n Atlanta Posters \n Poster Session 6\nHall C1 · Georgia World Congress Center · 13 papers \n #A213 Evaluations & Datasets Track OpenReview ↗ \n MCP-Atlas: A Large-Scale Benchmark for Tool-Use Competency with Real MCP Servers \nChaithanya Bandi, Razvan-Gabriel Dumitru, Ben Hertzberg, Divyansh Agarwal, Geobio Boo, Tejas Polakam, Jeff Da, HiJae Kim, Vipul Gupta, Manasi Sharma, Andrew Park, Martin Villanueva Dimakis, Ernesto G Montoya, Rafael Cruz, MohammadHossein Rezaei, Chetan Rane, Daniel Y Zhang, Brad Kenstler, Bing Liu\n #A406 OpenReview ↗ \n Continuity Laws for Sequential Models \nAnnan Yu, Dongwei Lyu, N. Benjamin Erichson\n #A606 OpenReview ↗ \n Learning Process Rewards via Visitation Matching for Efficient RL \nRaymond Tsao, Andrew Wagenmaker, Sergey Levine\n #A610 OpenReview ↗ \n Evolving Agent Teams \nShiyi Cao, Ziming Mao, Dacheng Li, Joseph Gonzalez, Ion Stoica\n #A709 Evaluations & Datasets Track OpenReview ↗ \n GPT-Image-Edit-1M: An Auditable Million-Scale Dataset for Instruction-Guided Image Editing \nYuhan Wang, Siwei Yang, Bingchen Zhao, Letian Zhang, Jiawei Mao, Juncheng Wu, Zeyu Zheng, Huaxiu Yao, Qing Liu, Cihang Xie, Yuyin Zhou\n #A812 OpenReview ↗ \n PM1: A Multimodal Foundation Model for Genomes, Phenotypes, and Images at Biobank Scale \nChristophe Thomassin, Marçal Comajoan Cara, Margarita Geleta, David Bonet, Benet O Sabat, Daniel Mas Montserrat, Alexander Ioannidis\n #A905 OpenReview ↗ \n Prototypes of the Mind: A Unified Framework for Probing the Visual Brain \nShi Chen, Seoyoung Ahn, Doris Tsao\n #A926 Evaluations & Datasets Track OpenReview ↗ \n JobBench: Aligning Agent Work With Human Will \nYuetai Li, Yichen Feng, Zhangchen Xu, Zixian Ma, Kaiyuan Zheng, Fengqing Jiang, Xinghua Sun, Rulin Shao, Zichen Chen, Yue Huang, Xinyang Han, Brian Lee, Kayla Xu, Shenglai Zeng, Hang Hua, Xiangliang Zhang, Basel Alomair, Ranjay Krishna, Luke Zettlemoyer, Pang Wei Koh, Bhaskar Ramasubramanian, Luyao Niu, Xiang Yue, Radha Poovendran\n #A1022 OpenReview ↗ \n How to Have a Sensitive Debate: An Instance-Optimal Protocol for AI Debate \nJiawei Li, Zhiyang Xun, Lijie Chen, Jonah Brown-Cohen\n #A1118 OpenReview ↗ \n AstraFlow: Dataflow-Oriented Reinforcement Learning for Agentic LLMs \nHaizhong Zheng, Yizhuo Di, Jiahui Wang, Shuowei Jin, Xueshen Liu, Yongji Wu, Zhuoqing Morley Mao, Ion Stoica, Jiawei Zhao, Beidi Chen\n #A1125 Spotlight OpenReview ↗ \n Arena-T2I Hard: Benchmarking and Improving Faithfulness with Dependency-Aware Checklist Rewards \nYuanhao Ban, Tong Xie, Sohyun An, Yunqi Hong, Evan Frick, I-Hung Hsu, Wei-Lin Chiang, Ion Stoica, Cho-Jui Hsieh\n #A1212 Evaluations & Datasets Track OpenReview ↗ \n Agents' Last Exam \n Yiyou Sun, Xinyang Han, Weichen Zhang, Yuanbo Pang, Tianyu Wang, Yuhan Cao, Yixiao Huang, Christopher Duroiu, Haoyun Zhang, Jeffrey Lin,\n and 252 more authors Weishu Zhang, Tianren Zeng, Ying Yan, Bo Liu, Hanson Wen, Mingyang Xu, Xiaoyuan Liu, Zimeng Chen, Weiyan Shi, Amanda Dsouza, Vincent Chen, Yushan Li, Wenxi Deng, Huiqi Wang, Justin Xu, Tao Sun, Zhun Wang, Chris Liu, Yafei Cheng, Rongwang Hu, Aras Bacho, Shengcao Cao, Zengyi Qin, Yixiong Chen, Hengduan Fan, Hao Liu, Lin Zeng, Shashank M Bharadwaj, Litian Gong, Maojia Song, Ruheng Wang, Zongzheng Zhang, Jianhong Tu, Zhonghua Wang, Zheng Zhang, Zijiao Chen, Yanqiong Jiang, Zhendong Li, Bohan Lyu, Ma Chang, Peiran Xu, Benran Zhang, Shangding Gu, Haoyue Hua, Haoyang Li, Wanzhe Liao, Chengzhi Liu, Junbo Peng, Zechen Xu, Bo Chen, Jiayi Cheng, Yi Jiang, Maggie Kuang, Yuan Li, Youbang Pan, Ziyan Rao, Alexander Schubert, Ivan Shen, Vincent Siu, Xiatao Sun, Xiaopan Zhang, Yuchen Zhu, Ishaan S Chandok, Lei Ding, Jingxuan Fan, Andrew Glover, Jiaming Hu, Yiran HU, Wenbo Huang, Haoran Jin, Lukas Kim, Ming Liu, Alireza Rafiei, Kunyang Sun, Ting Sun, Yingze Wang, Yixin Wang, Hanwen Xing, Sihan Xu, Yuzheng Xu, Zhongxing Xu, Zhiling Yan, Boqin Yuan, Ruiqi Zhang, Yifan Zhang, Zibo Zhao, Haoyue Bai, Carlo Bosio, Joe Cavanagh, Tianxing Chen, Yipu Chen, CHENYU ZHU, Chen Dai, Stefano De Castro, Yunfu Deng, Kaustubh Dhole, Jiayuan Ding, Chenchen Du, Zhehang Du, Hao Fan, Run-Ze Fan, Hengyu Fu, Shi Gu, Yifan Gu, Baihe Huang, Baixiang Huang, Ran Jin, Xin Lan, Joseph Lee, Deren Lei, Chenyu Li, Daofeng Li, Jingyan Li, Yi Li, Yuangang Li, Zhixu Li, Yinsheng Li, Wenyu Liang, Longtai Liao, Kevin Qinghong Lin, Zeyi (Andy) Liu, Jiaming Liu, Kaiyuan Liu, Xuan Liu, Pan Lu, Yicheng Lyu, Qiuyang Mang, Kyle Montgomery, Ruoxi Ning, Jorin Overwiening, Xu Pan, Core Francisco Park, Justin Purnomo, Scott Rankin, Bixuan Ren, HaoYang Shang, Hejia Shen, JIAWEI SHEN, Shi Qiu, Tianneng Shi, Jonah So, Vladislav Susoy, Haocheng Wang, Jialu Wang, Wei Wang, Xinyu J Wang, Zehao Wang, Ruoxi Wu, Dehao Wu, Fangyu Wu, Mengyuan Wu, Yu Wu, Yuchen Wu, Yuhao Wu, Qingpo Wuwu, Weihang Xiao, Yongyi Xiong, Fan Xu, Ruiling Xu, Mingxuan Yan, Benjamin Yang, Jirong Yang, Xiaoli Yang, Yushi Yang, Haoran Ye, Xiaohu Yu, Zhengming Yu, Chenlong Zhang, Chi Zhang, Hanning Zhang, Hanwen Zhang, Junge Zhang, Kunpeng Zhang, Song Zhang, Wenjin Zhang, Wenshuo Zhang, Qijian Zhao, Yimin Zhao, Yuhaohua Zheng, Liwei Zhou, Tianyue Zhou, Sichen Zhu, Yan Zhu, Yishu Zhu, Jerry Zuo, Chonghao Cai, Helena Casademunt, Cheng Cheng, Nawen Deng, Rao Fu, Yifan Han, He Ren, Zhenyu He, Qiao Jin, Langlang Li, Yuetai Li, Lu Lu, Luqing Zhou, Subhabrata Mukherjee, Yunqi Ouyang, Yin Ren, Dawei Shi, Haoran Wu, Zhiyue Wu, Hannah Yao, Zhuoran Yi, Jenny Yu, Rhea Zhan, Hang Zhou, Shiqiao Zhu, Junfan Zhu, Zhen Dong, Ali Emami, Yanjun Gao, Haimin Hu, Erika J Schneider, Zhenglu Li, Jiachen Li, Lihui Liu, Murphy Niu, Yi Shao, Wenqi Shi, Lichao Sun, Jianxin Sun, Chenguang Wang, Xuhai \"Orson\" Xu, Huaxiu Yao, Aylin Caliskan, Jing Huang, Yang Liu, Mark W Mueller, Russell Poldrack, Sanjiv R Das, Zhiyong Lu, Radha Poovendran, Somayeh Sojoudi, Costas J Spanos, Molei Tao, Mikko Tolonen, Ting Wang, Alan Yuille, Patrick Bryant, Carl Boettiger, Arvind Rao, Tapio Schneider, Georgios N Yannakakis, Laure Zanna, Ida Sim, Tarek Zohdi, Jack Gallant, Teresa Head-Gordon, Dawn Song \nListed with a UC Berkeley affiliation: Yiyou Sun, Xinyang Han, Yuanbo Pang, Yuhan Cao, Yixiao Huang, Jeffrey Lin, Weishu Zhang, Tianren Zeng, Hanson Wen, Xiaoyuan Liu, Yushan Li, Wenxi Deng, Huiqi Wang, Tao Sun, Zhun Wang, Bohan Lyu, Maggie Kuang, Alexander Schubert, Lukas Kim, Kunyang Sun, Yingze Wang, Ruiqi Zhang, Carlo Bosio, Joe Cavanagh, Stefano De Castro, Hengyu Fu, Yi Li, Qiuyang Mang, Justin Purnomo, Scott Rankin, Tianneng Shi, Haocheng Wang, Ruoxi Wu, Fan Xu, Tianyue Zhou, Yan Zhu, Yishu Zhu, Rao Fu, Zhenyu He, Langlang Li, Lu Lu, Rhea Zhan, Mark W Mueller, Somayeh Sojoudi, Costas J Spanos, Carl Boettiger, Ida Sim, Tarek Zohdi, Teresa Head-Gordon, Dawn Song\n #A1218 OpenReview ↗ \n NitroBox: Lightning-Fast Sandbox for Large-Scale RL Training \nYuzhou Nie, Ruilin Zhou, Zhaorun Chen, Jingyang Zhang, Yan Shao, Hongwei Li, Bo Li, Dawn Song, Wenbo Guo\n Saturday , December 12 \n Workshops 1 workshop \n 8:00 AM–5:00 PM EST · Atlanta \n Atlanta Workshop \n Dynamics at the Frontiers of Optimization, Sampling, and Games\nC101 (Aud) · Georgia World Congress Center\n Michael I. Jordan\nWorkshop organizer, with Zhiyu He, Jiaming Liang, Wenlong Mou, Michael Muehlebach, Purnamrita Sarkar, Molei Tao and Andre Wibisono.\n Workshop page on neurips.cc ↗ \n About this schedule\nSchedule compiled from the official NeurIPS 2026 program on neurips.cc (the orals and posters data feed, the tutorial and workshop listings, and the dates and committees pages), retrieved December 2, 2026. Session times, rooms and poster positions may change; check the official program on the day.\nCoverage includes 224 papers accepted to the main track, the Evaluations & Datasets Track and the Position Paper Track. Workshop papers, workshop speakers, competitions and expo events are not covered. The program lists tutorial presenters and workshop organizers by name only, so BAIR faculty were identified there by matching names against the BAIR faculty list.\nAffiliations come from each author's NeurIPS profile as published in the program data. 24 of the 2,366 author entries on these papers have no affiliation listed, and a paper whose Berkeley authors list a different institution, or none, will be missing from this page.\n NeurIPS 2026 ↗ Official dates ↗ Official paper list ↗ BAIR faculty ↗ Back to top ↑ \n(function () {\n \"use strict\";\n var root = document.querySelector(\".neurips\");\n if (!root) return;\n function byId(id) { return document.getElementById(id); }\n function list(sel, el) { return Array.prototype.slice.call((el || root).querySelectorAll(sel)); }\n function norm(s) { return s.normalize(\"NFKD\").replace(/[̀-ͯ]/g, \"\").toLowerCase(); }\n var search = byId(\"neurips-search\"), site = byId(\"neurips-site\"), type = byId(\"neurips-type\");\n var status = byId(\"neurips-status\"), empty = byId(\"neurips-empty\");\n var all = {};\n /* Search text is built once, before the page's math typesetting rewrites any titles. */\n var sessions = list(\".neurips-session\").map(function (el) {\n var head = norm(el.querySelector(\".neurips-time\").textContent + \" \" + el.querySelector(\".neurips-head\").textContent);\n var cards = list(\".neurips-paper\", el).map(function (c) {\n all[c.getAttribute(\"data-paper\")] = 1;\n return { el: c, id: c.getAttribute(\"data-paper\"), tier: c.getAttribute(\"data-tier\") || \"\",\n track: c.getAttribute(\"data-track\") || \"\", hay: head + \" \" + norm(c.textContent) };\n });\n var n = el.querySelector(\".neurips-n\");\n return { el: el, kind: el.getAttribute(\"data-kind\"), site: el.getAttribute(\"data-site\"), cards: cards,\n n: n, label: n ? n.textContent : \"\", hay: norm(el.textContent), chip: root.querySelector('.neurips-jump a[href=\"#' + el.id + '\"]') };\n });\n var days = list(\".neurips-day\").map(function (el) { return { el: el, sessions: list(\".neurips-session\", el), jump: el.querySelector(\".neurips-jump\") }; });\n var total = Object.keys(all).length;\n function plural(n, word) { return n + \" \" + word + (n === 1 ? \"\" : \"s\"); }\n function filter() {\n var tokens = norm(search.value.trim()).split(/\\s+/).filter(Boolean), t = type.value, where = site.value;\n var perPaper = t === \"spotlight\" || t === \"ed\" || t === \"position\";\n var shown = {}, visible = 0;\n function has(hay) { return tokens.every(function (k) { return hay.indexOf(k) !== -1; }); }\n sessions.forEach(function (s) {\n var ok = !where || s.site === where;\n if (ok && t && !perPaper) ok = t === \"event\" ? (s.kind === \"tutorial\" || s.kind === \"workshop\") : s.kind === t;\n var any = false;\n if (s.cards.length) {\n var m = 0;\n s.cards.forEach(function (c) {\n var hit = ok && (!perPaper || c.tier === t || c.track === t) && has(c.hay);\n c.el.hidden = !hit;\n if (hit) { m++; shown[c.id] = 1; }\n });\n any = m > 0;\n if (s.n) s.n.textContent = m === s.cards.length || m === 0 ? s.label : m + \" of \" + s.label;\n } else {\n any = ok && !perPaper && has(s.hay);\n }\n s.el.hidden = !any;\n if (s.chip) s.chip.hidden = !any;\n if (any) visible++;\n });\n days.forEach(function (d) {\n var left = d.sessions.filter(function (s) { return !s.hidden; }).length;\n d.el.hidden = left === 0;\n if (d.jump) d.jump.hidden = left 0;\n status.textContent = (!tokens.length && !t && !where) ? \"Showing all \" + plural(total, \"paper\") + \" in \" + plural(visible, \"session\")\n : plural(Object.keys(shown).length, \"paper\") + \" in \" + plural(visible, \"matching session\");\n }\n function reset() { search.value = \"\"; site.value = \"\"; type.value = \"\"; filter(); }\n root.querySelector(\".neurips-tools\").hidden = false;\n search.addEventListener(\"input\", filter);\n site.addEventListener(\"change\", filter);\n type.addEventListener(\"change\", filter);\n byId(\"neurips-reset\").addEventListener(\"click\", function () { reset(); search.focus(); });\n list(\".neurips-nav a, .neurips-see a\").forEach(function (a) { a.addEventListener(\"click\", reset); });\n window.addEventListener(\"beforeprint\", reset);\n filter();\n})();",
+      "four_elements": {
+        "pain_point": "① 痛点与场景：本文并非单篇算法论文，而是 UC Berkeley BAIR 实验室发布的会议导航页。NeurIPS 2026 在悉尼、亚特兰大与巴黎三地分时区举办，研究者在官方总日程中快速定位 BAIR 相关论文、口头报告、教程及研讨会较为繁琐。",
+        "mechanism": "② 组织方式与功能：页面基于 2026 年 12 月 2 日抓取的 neurips.cc 官方日程数据，按“至少一位作者标注 UC Berkeley 单位（含联合署名）”筛选出 224 篇主会/评测数据集/立场论文，以及 1 场教程和 2 场研讨会；前端通过原生 JavaScript 提供按会场、环节类型、论文类别及关键词的即时过滤与 OpenReview 跳转。",
+        "experiments_summary": "③ 实验与指标口径：本文为会议日程索引，不包含模型训练、消融或基准实测数据。统计口径明确为 224 篇录用论文（主赛道 168 篇、评测与数据集赛道 51 篇、立场论文赛道 5 篇），含 5 篇 Oral 与 12 篇 Spotlight，按张贴海报所在会场分布为悉尼 141 篇、亚特兰大 63 篇、巴黎 20 篇；所给材料未单列具体论文的实验设置。",
+        "repro_and_reference": "④ 公开参考与使用成本：无复现算力门槛，适合作为精读选题清单使用。对于关注强化学习、智能体与分布外检测的研究者，可直接从日程中定向检索 OpenReview 链接，例如计算机使用智能体持续学习、EfficientRollout、NitroBox、VisGym 以及分布外对齐监控评测等条目，但具体代码与实验可复现性需逐篇核查原论文。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（本文为会议论文索引页，非具体模型研究）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "会议日程索引非单篇研究",
+        "verdict_reason": "该条目是 BAIR 实验室在 NeurIPS 2026 的 224 篇录用论文与会场日程汇总页，本身不含可验证的技术主张或实验数据，仅适合作为按方向筛选 OpenReview 精读目标的入口。",
+        "critique_points": [
+          "收录口径存在结构性漏检边界：页面完全依赖官方日程中的作者单位字段，材料明确指出 2,366 条作者记录中有 24 条缺失单位，且未标注伯克利单位的成员论文以及所有 Workshop 论文、竞赛与展台活动均未被纳入，跨会场时间与展位号亦可能在会前变动。",
+          "作为纯目录索引，材料仅提供论文标题、作者列表与 OpenReview 链接，不包含任何单篇工作的基座模型、评测指标分母、随机种子方差或算力预算信息，无法据此判断其中任何一篇论文的实证可靠性，必须回溯对应原论文核查。",
+          "收录规则采用“至少一名作者具 UC Berkeley 联合或正式署名”的宽松口径（部分论文作者多达数十至数百人，如 Harbor-Index、Global PIQA、Agents' Last Exam），未能区分 BAIR 主导工作与外部合作挂名工作，无法直接作为单一实验室独立技术贡献的度量。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 11.0
+    },
+    {
+      "slug": "vlm-infra-qwen-qwen4-35b-a3b-hugging-face-activity-5966",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Qwen4-35B-A3B 开源发布：混合线性稀疏注意力与原生百万上下文 MoE",
+      "title_en": "Qwen/Qwen4-35B-A3B · Hugging Face (Activity: 5966): Qwen/Qwen4-35B-A3B was posted on Hugging Fac",
+      "one_line_pain": "针对长上下文显存爆炸与大稠密模型推理慢痛点，采用线性与稀疏混合注意力配3B激活MoE支持原生1M上下文",
+      "metric_badges": [
+        {
+          "text": "35B总参/3B激活MoE",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "原生1,048,576上下文",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=89",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen/Qwen4-35B-A3B · Hugging Face (Activity: 5966): Qwen/Qwen4-35B-A3B was posted on Hugging Face : a post-trained causal model with Qwen4 hybrid architecture combining Gated DeltaNet linear attention, Qwen sparse attention, MoE ( 35B total / 3B active), 20B n-gram embeddings, and 2B MTP, advertising a native 1,048,576 -token context window with reduced KV/cache footprint. Commenters note that an Unsloth GGUF quantized build is already available at unsloth/Qwen4-35B-A3B-GGUF , and highlight claimed performance surpassing “3.8 27B dense,” plus compatibility with Transformers/vLLM/SGLang-style serving; usage requires trust_remote_code=True and tiktoken . The thread is highly enthusiastic about the long-context + low-active-parameter MoE design, especially for VRAM-constrained local users; the dominant sentiment is that Qwen is “feeding” the local LLM community with a practical 1M context model. \n Unsloth already has GGUF support for Qwen4-35B-A3B available on Hugging Face: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF . Commenters highlight this as important for local inference users, especially those constrained by VRAM, and note the model reportedly includes Ngram support plus a native context length of 1,048,576 tokens.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：标准全注意力大模型在处理超长上下文时，键值缓存（KV cache）随序列长度线性膨胀，极易在显存受限的本地设备上显存溢出；同时数十亿至数百亿参数的稠密模型解码延迟高，难以兼顾百万级上下文与本地可用推理速度。",
+        "mechanism": "② 具体方法机制：Qwen4-35B-A3B 为后训练因果语言模型，采用多层混合架构以同时压低计算量与缓存占用：第一步，以门控 DeltaNet 线性注意力结合 Qwen 稀疏注意力替代纯稠密全注意力，降低长序列下的键值缓存开销，支持原生 1,048,576 个词元的上下文窗口；第二步，采用总参数 35B、每次仅激活 3B 参数的混合专家（MoE）结构控制前向计算量；第三步，额外引入 20B 参数的 n-gram 嵌入表与 2B 参数的多词元预测（MTP）模块以增强容量与生成效率。所给材料未披露各模块的层间配比与路由训练细节。",
+        "experiments_summary": "③ 实验基准数字与对比口径：所给材料为社区动态摘要，未提供任何具体基准名称、评测指标数值、样本分母或对照实验表。文中仅转述评论区提及该模型宣称性能超过“3.8 27B 稠密模型”，但未说明测试集、评测口径、推理长度预算、卡数与随机种子数，原文均未单列。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：权重已在 Hugging Face 公开（Qwen/Qwen4-35B-A3B），且 Unsloth 已同步提供 GGUF 量化版（unsloth/Qwen4-35B-A3B-GGUF），支持 Transformers、vLLM 与 SGLang 风格部署，加载需开启 trust_remote_code=True 并安装 tiktoken。推理部署门槛较低，但需留意总参 35B 加 20B n-gram 嵌入与 2B MTP 带来的显存/内存常驻开销；预训练与后训练代码、数据配方未在材料中体现，从零复现不可行。",
+        "experiment_rows": [],
+        "backbone_and_params": "Qwen4 混合架构（MoE 35B 总参 / 3B 激活 + 20B n-gram 嵌入 + 2B MTP）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "架构亮眼但缺实测细节",
+        "verdict_reason": "该模型把线性注意力、稀疏注意力、3B 激活 MoE、20B n-gram 嵌入与 2B MTP 组合到原生 1M 上下文中，且已有 GGUF 与主流推理引擎支持，工程部署价值高；但当前材料仅为新闻聚合帖，无任何可核查的基准数字与消融证据，需待技术报告或独立实测后再做学术定论。",
+        "critique_points": [
+          "线性注意力（Gated DeltaNet）与稀疏注意力虽能压低键值缓存占用，但在 1,048,576 词元极限长度下往往面临精确大海捞针检索、多跳状态追踪与远距离细节遗忘风险；所给材料仅宣称支持原生 1M 窗口，尚未给出长程召回随上下文长度衰减的实测曲线，需通过长文本检索与推理压力测试验证失效边界。",
+          "材料中唯一的性能参照是转述“超越 3.8 27B 稠密模型”，既无具体基准分母、评测模板与思考长度限制，也未说明两者在预训练数据量、后训练算力与总参数规模（含 20B n-gram 嵌入和 2B MTP 后总存储远超 27B）上是否公平，单凭二手口头转述无法判断优势是否成立。",
+          "该架构同时叠加了门控 DeltaNet 线性注意力、Qwen 稀疏注意力、35B/3B MoE、20B n-gram 嵌入与 2B MTP 五项改动，所给材料缺乏控制同数据与同训练算力的逐项消融，无法区分收益究竟来自新型混合注意力机制，还是单纯源于 20B n-gram 嵌入扩参或更新的后训练数据。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.6
+    },
+    {
+      "slug": "vlm-infra-i-m-running-qwen4-35b-a3b-56b-total-params-w-2",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "8GB RTX 4070 笔记本三级存储卸载运行 56.4B 参数 Qwen4-35B-A3B 实测",
+      "title_en": "I'm running Qwen4-35B-A3B (56B total params w/ 20GB Q8_0 Engram + Vision) at 42 tok/s decode and",
+      "one_line_pain": "针对8GB笔记本显存跑不动56.4B大模型痛点，用显存/内存/NVMe三级分层卸载在4070本实现42tok/s解码",
+      "metric_badges": [
+        {
+          "text": "36.2–42.1 tok/s解码",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "625.6 tok/s预填充",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=113",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "I'm running Qwen4-35B-A3B (56B total params w/ 20GB Q8_0 Engram + Vision) at 42 tok/s decode and 625 tok/s prefill on an 8GB RTX 4070 LAPTOP with only 16GB RAM (Activity: 1081): The post reports running Qwen4-35B-A3B ( 56.4B total params including a 20.5B Engram table) on an 8GB RTX 4070 Laptop + 16GB RAM using llama.cpp b12973 /CUDA 13.5 , with a 3-tier layout: dense weights/KV/Gated DeltaNet state and a 3200 MiB MoE expert LRU cache in VRAM, 10.9 GiB of mmap’d routed experts in RAM/CPU, and a 20.75 GiB   Q8_0 Engram lazily read from Gen4 NVMe via --ple --lazy-mode . Reported warm-cache performance peaks at 625.6 tok/s prefill and 36.2–42.1 tok/s decode with -b 2048 -ub 2048 --moe-cache-cpu-share 0.90 , versus 27.2–33.4 tok/s decode baseline; key tuning claims include -np 1 to avoid multi-slot recurrent-state VRAM blowup, disabling MTP to save 348 MiB , CPU-pinning mmproj-F16.gguf for vision, and using q8_0 KV cache at 32K context. Commenters were mostly impressed but argued this should not be surprising to users familiar with Strata-style VRAM/RAM/NVMe offload; one commenter criticized the community for assuming 24GB+ VRAM or large unified memory is required. Another expects higher future throughput once polystrata support lands, citing roughly 100 tok/s decode on an 8GB RTX 4060 laptop for a related Qwen 35B setup and predicting 70–80 tok/s here. \n A commenter expects further speedups once polystrata support lands, citing current results of about 100 tok/s decode on an 8GB VRAM RTX 4060 laptop with 16GB RAM using iq3xxs for a Qwen 35B -class model, and estimating 70–80 tok/s for the posted setup after support improves.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：Qwen4-35B-A3B 计入 20.5B Engram 表与视觉模块后总参数达 56.4B，普通 8GB 显存、16GB 内存的笔记本既装不下完整权重，又容易在多并发槽位下因线性注意力循环状态（Gated DeltaNet state）占满显存而崩溃，社区普遍认为必须 24GB 以上显存或大统一内存才能实用。",
+        "mechanism": "② 具体方法机制：作者基于 llama.cpp b12973 与 CUDA 13.5 搭建“显存—内存—固态硬盘”三级分层推理布局：第一步，将稠密层权重、32K 上下文下的 q8_0 键值缓存、Gated DeltaNet 循环状态及 3200 MiB 混合专家（MoE）最近最少使用（LRU）缓存留在 8GB 显存；第二步，将 10.9 GiB 路由专家通过内存映射（mmap）驻留 16GB 系统内存由 CPU 辅助，并将视觉投影模块 mmproj-F16.gguf 固定在 CPU；第三步，将 20.75 GiB 的 Q8_0 Engram 表留在 Gen4 NVMe 固态硬盘，通过 --ple --lazy-mode 按需懒加载；第四步，设 -np 1 避免多槽位循环状态撑爆显存，关闭多词元预测（MTP）省出 348 MiB 显存，并配合 -b 2048 -ub 2048 与 --moe-cache-cpu-share 0.90 提升热缓存吞吐。",
+        "experiments_summary": "③ 实验基准数字与对比口径：仅提供单机推理吞吐测试，无模型质量评测。在 8GB RTX 4070 Laptop + 16GB RAM 上，调优后热缓存预填充峰值达 625.6 tok/s，解码速度为 36.2–42.1 tok/s；对比同一帖子给出的调优前基线 27.2–33.4 tok/s，解码速度提升约 9 tok/s（相对增幅约 26%–33%）。原文未单列测试提示词长度、生成词元数、视觉输入开销、主权重具体量化精度、重复运行次数与冷启动延迟。（⚠️ 原文待核数字：9、26%、33%）",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：属于高实用价值的端侧部署调优经验，硬件门槛仅为消费级 8GB 显存笔记本加 16GB 内存与 Gen4 NVMe 硬盘，软件基于开源 llama.cpp b12973，命令行参数清晰可直接照搬复测。但缺少完整复现脚本、具体主权重量化文件名与自动化基准日志，需研究者自行拉取对应 GGUF 文件并核验自身 NVMe 随机读带宽。",
+        "experiment_rows": [
+          {
+            "benchmark": "本地推理吞吐（热缓存预填充）",
+            "metric": "Prefill 峰值速率",
+            "value": "625.6 tok/s",
+            "baseline_delta": "",
+            "setup_note": "8GB RTX 4070 Laptop + 16GB RAM，llama.cpp b12973/CUDA 13.5，-b 2048 -ub 2048，32K上下文配q8_0 KV缓存；提示词长度与分母未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "本地推理吞吐（热缓存解码）",
+            "metric": "Decode 速率区间",
+            "value": "36.2–42.1 tok/s",
+            "baseline_delta": "对照同机基线 27.2–33.4 tok/s",
+            "setup_note": "同硬件，--moe-cache-cpu-share 0.90、-np 1、关闭MTP、3200 MiB显存MoE缓存+10.9 GiB内存专家+20.75 GiB NVMe Engram；生成长度与重复次数未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B（含 20.5B Engram 表与视觉模块，总参 56.4B，激活 3B）",
+        "gpu_and_duration": "推理：单张 8GB RTX 4070 Laptop GPU + 16GB RAM + Gen4 NVMe（未涉及训练；总测试耗时所给材料未单列）",
+        "seeds_note": "所给材料未单列（未报告测试轮次、提示词集合与耗时方差）",
+        "verdict_label": "极低显存部署实用调优",
+        "verdict_reason": "在 8GB 显存笔记本上利用三级存储卸载把 56.4B 混合架构模型跑到 36.2–42.1 tok/s 热缓存解码，打破了必须 24GB 显存的经验预设；但仅报告了热缓存速度区间，缺少冷启动、长上下文填满与量化精度损失验证。",
+        "critique_points": [
+          "方案核心依赖 3200 MiB 显存 MoE LRU 缓存命中率与单并发槽位（-np 1）：一旦进入冷启动、跨领域高频切换导致专家路由抖动、多并发请求（触发循环状态显存暴涨）或逼近 32K/更高上下文填满场景，从 16GB 内存换入 10.9 GiB 专家与从 Gen4 NVMe 懒读 20.75 GiB Engram 的 I/O 延迟将显著拉低实际解码速度，原文未给出这些边界条件下的退化曲线。",
+          "评测口径仅覆盖热缓存吞吐区间（36.2–42.1 vs 27.2–33.4 tok/s），未说明测试提示词长度、输出长度、是否含图像编码以及重复次数，且完全没有报告关闭 MTP、启用 q8_0 KV 缓存和主权重量化后的困惑度或任务准确率变化；评论区提及的 4060 笔记本 100 tok/s 属于不同量化（iq3xxs）与未验证推测，不能作为公平对照。",
+          "作者同时叠加了 3200 MiB 显存 LRU 缓存、--ple --lazy-mode 懒加载、-b/-ub 2048、--moe-cache-cpu-share 0.90、关闭 MTP 与 CPU 绑定视觉模块多项参数，但未给出单因素消融表，无法独立量化每项调优对约 9 tok/s 解码增益的实际贡献，也不能区分架构特性与 llama.cpp 后端调度红利。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    },
+    {
+      "slug": "gui-rl-new-benchmarks",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Vals 发布专业计算机使用基准 CUA-Bench Work：Opus 5.5 领先但半数任务零通过",
+      "title_en": "New benchmarks",
+      "one_line_pain": "针对现有GUI基准偏易痛点，Vals发布40题专业办公基准CUA-Bench Work，半数任务无一模型通过",
+      "metric_badges": [
+        {
+          "text": "Opus 5.5 43.6%领先",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "20/40任务全员零通过",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=56",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "New benchmarks : \n CUA-Bench Work : On this professional computer-use benchmark, Opus 5.5 leads at 43.6%, and 20 of 40 tasks have no pass from any model ( Vals ).",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：当前计算机使用智能体（GUI Agent）在常规简单操作基准上容易出现分数趋近饱和，但在真实专业办公软件与复杂跨步骤工作流中频繁翻车。该新闻简讯反映出前沿模型在专业桌面工作场景下仍有大量任务完全无法完成。",
+        "mechanism": "② 具体方法机制：本条目为评测基准发布简讯，非算法论文。Vals 构建了包含 40 项任务的专业计算机使用基准 CUA-Bench Work，用于测试前沿模型在真实专业电脑操作中的端到端完成能力；但所给片段未披露操作系统环境、涉及软件类型、智能体交互脚手架（如纯视觉点击或辅助无障碍树）以及自动判定规则。",
+        "experiments_summary": "③ 实验基准数字与对比口径：仅给出两项聚合数字——Opus 5.5 以 43.6% 位列第一，且 40 项任务中有 20 项没有任何参评模型通过。值得注意的是，40 项任务若按单次二值通过率计算应为 2.5% 的整数倍，43.6% 暗示计分可能采用了部分得分、子步骤加权或多次尝试均值，但原文未单列具体分母、其余基线模型成绩、最大交互步数、卡数与随机种子数。（⚠️ 原文待核数字：2.5%）",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：所给材料仅有一句话摘要，未提供基准论文、开源仓库、任务样本或 Vals 官方排行榜细则链接，因此当前无法评估本地复现成本与评测环境开放程度。对 GUI 智能体方向研究者有明确风向标价值，但需追踪 Vals 原始发布页核实评测脚本与数据是否公开。",
+        "experiment_rows": [
+          {
+            "benchmark": "CUA-Bench Work",
+            "metric": "综合得分/通过率（原文未明示口径）",
+            "value": "43.6%",
+            "baseline_delta": "",
+            "setup_note": "Opus 5.5 领先；共40项专业计算机使用任务，43.6%非2.5%整数倍，提示可能含多次运行均值或部分给分，预算与步数未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "2.5%"
+            ]
+          },
+          {
+            "benchmark": "CUA-Bench Work",
+            "metric": "全模型零通过任务占比",
+            "value": "20 / 40 (50%)",
+            "baseline_delta": "",
+            "setup_note": "分母为40项任务；参评模型集合、单任务尝试次数及评测器类型未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "50%"
+            ]
+          }
+        ],
+        "backbone_and_params": "原文仅提及领先模型 Opus 5.5，未单列其参数量及其他参评模型清单",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "40 项专业计算机使用任务中半数全员零通过且榜首 Opus 5.5 仅达 43.6%，说明该基准具备较强区分度，值得 GUI 智能体方向跟进；但当前仅为单句资讯，缺失任务定义、计分分母与开源状态，无法据此做严谨对比。",
+        "critique_points": [
+          "基准仅包含 40 项任务，样本量偏小，在统计上单题成败即可带来 2.5 个百分点的波动；且所给材料未说明 20 项“零通过”任务是源于真实推理规划瓶颈，还是受限于环境不稳定、验证码/权限阻塞或固定步数上限，需核查失败归因以确认难度有效性。",
+          "43.6% 的得分与 40 题的二值通过率（步长 2.5%）无法整除，暴露出分母与计分口径（部分得分、多轮均值或加权指标）在摘要中完全缺失；同时未披露各模型是否使用同一套 GUI 脚手架、屏幕分辨率、动作空间、最大步数及 API 成本预算，无法判断 Opus 5.5 领先是否公平。",
+          "材料未说明 CUA-Bench Work 相比既有桌面基准（如 OSWorld 等）在任务真实度、确定性验证器设计及防数据污染上的具体增量，也未提供各模型在子任务维度上的错误分解，单凭两个汇总数字无法确认该基准是否带来了新的诊断维度。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-gui-rl-fantastic-ml-discoveries-and-where-to-find-t",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Fantastic ML Discoveries and Where to Find Them",
+      "title_en": "Fantastic ML Discoveries and Where to Find Them",
+      "one_line_takeaway": "属「轨迹判分与过程奖励 / 可验证环境与轨迹合成」方向的边际/常规增量动态（来源：UC Berkeley BAIR，原文报告 95%）",
+      "url": "https://bair.berkeley.edu/blog/2026/12/05/fantasticml/",
+      "published_date": "2026-12-05",
+      "venue_or_source": "UC Berkeley BAIR",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2603-03280",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human…",
+      "title_en": "How to Peel with a Knife: Aligning Fine-Grained Manipulation with Human Preference",
+      "one_line_takeaway": "属「GUI 在线/离线 RL / 轨迹判分与过程奖励」方向的边际/常规增量动态（来源：UC Berkeley BAIR，原文报告 90%, 90%）",
+      "url": "https://bair.berkeley.edu/blog/2026/12/02/peel/",
+      "published_date": "2026-12-02",
+      "venue_or_source": "UC Berkeley BAIR",
+      "arxiv_id": "2603.03280"
+    },
+    {
+      "slug": "fold-vlm-infra-rl-rollouts-a-skyrl-vllm-megatron-stack-p",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "SkyRL+vLLM+Megatron 实现 RL 采样与训练对数概率逐位一致",
+      "title_en": "RL rollouts : A SkyRL + vLLM + Megatron stack produced bitwise-identical rollout and trainer log",
+      "one_line_takeaway": "在 10 步 DAPO 训练中实现 68 万余次采样零偏差，精准解决 RL 训练推理对齐痛点。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=12",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-a3b-benchmarks-evaluations-t-s",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "社区汇总 Qwen4-35B-A3B 量化、Engram 与评测反馈",
+      "title_en": "Qwen4-35B-A3B - Benchmarks, Evaluations, t/s stats, Feedback - Long thread (Activity: 1773): OP ",
+      "one_line_takeaway": "整理 GGUF 量化支持、原生 Engram 特性及初步吞吐反馈，信息较为零散。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=91",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-unslothai-unsloth-local-ui-to-run-and-tra",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "unslothai/unsloth: Local UI to run and train LLMs and diffusion models.…",
+      "title_en": "unslothai/unsloth: Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/unslothai/unsloth",
+      "published_date": "2026-12-06",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-release-alibaba-released-qwen4-35b-a3b-un",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "阿里 Apache 2.0 开源原生多模态 MoE 模型 Qwen4-35B-A3B",
+      "title_en": "Release : Alibaba released Qwen4-35B-A3B under Apache 2",
+      "one_line_takeaway": "总参 35B 激活 3B 并支持 1M 原生上下文，以小激活量实现跨代稠密模型性能超越。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=1",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-molmo-3-bringing-3d-understanding-and-gro",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Molmo 3 发布：具备 3D 理解与空间定位的开源 VLM",
+      "title_en": "Molmo 3: Bringing 3D understanding and grounding to an open vision-language model",
+      "one_line_takeaway": "开源视觉语言模型 Molmo 3 强化 3D 空间理解与定位能力，对具身与界面定位有益。",
+      "url": "https://huggingface.co/blog/allenai/molmo3",
+      "published_date": "2026-12-03",
+      "venue_or_source": "Hugging Face",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-support-merged-in-llama",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4 support merged in llama",
+      "title_en": "Qwen4 support merged in llama",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=103",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-03863",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "面向跨架构分布外监控的族条件隐马尔可夫模型",
+      "title_en": "Family-Conditioned Hidden Markov Models for Cross-Architecture Out-of-Distribution Monitoring",
+      "one_line_takeaway": "提出族条件隐马尔可夫运行时监控方案，实现跨不同神经网络架构的 OOD 可靠检测。",
+      "url": "https://arxiv.org/abs/2612.03863",
+      "published_date": "2026-12-02",
+      "venue_or_source": "arXiv cs.LG",
+      "arxiv_id": "2612.03863"
+    },
+    {
+      "slug": "fold-vlm-infra-day-0-serving-support",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vLLM 为 Qwen4-35B-A3B 提供首日多卡推理支持",
+      "title_en": "Day-0 serving support",
+      "one_line_takeaway": "已在 B300、GB200、H200 及 MI355X 完成验证，支持 MXFP4 专家与主机内存 n-gram。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=11",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-02599",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "title_en": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.02599",
+      "published_date": "2026-12-01",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.02599"
+    },
+    {
+      "slug": "fold-gui-rl-2603-26738",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
+      "title_en": "SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2603.26738",
+      "published_date": "2026-12-02",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2603.26738"
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-a3b-is-pretty-solid-activity-53",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B-A3B is pretty solid (Activity: 537)…",
+      "title_en": "Qwen4-35B-A3B is pretty solid (Activity: 537): OP reports Qwen4-35B-A3B passes their “sniff test",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 35%, 75%）",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=97",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-is-out-now-activity-458-the-image-i",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4 is out now! (Activity: 458): The image is a promotional/technical…",
+      "title_en": "Qwen4 is out now! (Activity: 458): The image is a promotional/technical launch graphic for Qwen4",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=105",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-there-is-interest-in-waiting-for-q4-gguf",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "There is interest in waiting for Q4 GGUF quantizations before judging…",
+      "title_en": "There is interest in waiting for Q4 GGUF quantizations before judging practical local performanc",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=106",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-architecture-details",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Architecture details",
+      "title_en": "Architecture details",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 0.2%）",
+      "url": "https://x.com/MiniMax_AI/status/2128599744457167252",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-tpuv7-sglang-inference-on-tpuv7-is-called",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "TPUv7 : SGLang inference on TPUv7 is called cost-competitive with Blackwell…",
+      "title_en": "TPUv7 : SGLang inference on TPUv7 is called cost-competitive with Blackwell on GLM5",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://x.com/SemiAnalysis_/status/2128504026547237111",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-v4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek-V4",
+      "title_en": "DeepSeek-V4",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/DeepSeek/comments/1yarhck/deepseekv41flash_actual_production_performance_on/",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-tpu7x-sglang",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "TPU7x + SGLang",
+      "title_en": "TPU7x + SGLang",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/?ainews_item=55",
+      "published_date": "2026-12-03",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-there-was-interest-in-applying-the-same-l",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "There was interest in applying the same looping approach to other strong…",
+      "title_en": "There was interest in applying the same looping approach to other strong open models, specifical",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/?ainews_item=101",
+      "published_date": "2026-12-03",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

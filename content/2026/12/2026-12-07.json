@@ -1,0 +1,510 @@
+{
+  "date": "2026-12-07",
+  "weekday_zh": "周一",
+  "generated_at_cst": "2026-12-07 09:21:07 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 3 条高信噪比动态（GUI-RL 论文 0 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 3 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] NeurIPS 2026 前瞻：alphaXiv 2026年度百大…；[VLM/RL底座] 阿里通义 Qwen Code v0.29.5 工程版本发布说明。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Latent Space：NeurIPS 2026 前瞻：alphaXiv 2026年度百大论文导读（Top 100论文索引）",
+    "• [VLM/RL底座] 阿里通义 Qwen：阿里通义 Qwen Code v0.29.5 工程版本发布说明（85项PR工程更新）",
+    "• [VLM/RL底座] 阿里通义 Qwen：阿里通义 Qwen Code 桌面端 v0.29.5 更新日志（v0.29.1至0.29.5汇总 ⚠️ 原文待核）"
+  ],
+  "special_conference_banner": {
+    "slug": "aaai-2027",
+    "name": "AAAI 2027",
+    "ccf_grade": "A",
+    "headline": "🎯 AAAI 2027 放榜特刊窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/aaai-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-neurips-2026-preview-alphaxiv-s-top-100-papers",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "NeurIPS 2026 前瞻：alphaXiv 2026年度百大论文导读",
+      "title_en": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+      "one_line_pain": "针对年度论文洪流下难以快速筛选高价值文献的痛点，结合alphaXiv阅读量与研究者人工补录整理出八大领域精选导读",
+      "metric_badges": [
+        {
+          "text": "Top 100论文索引",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "8大领域播客导读",
+          "verified": false,
+          "unverified_numbers": [
+            "8"
+          ]
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space"
+      ],
+      "published_date": "2026-12-06",
+      "venue_or_source": "Latent Space",
+      "url_primary": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. \nAt NeurIPS last year , we talked with the alphaXiv team about finding good papers and making it easier to try the work behind them. For NeurIPS in Sydney this year, we caught up with Rehaan Ahmad, Daniel Kim, and Lino Le Van to ask what they’d actually go back and read from 2026.\nThe team started with readership on alphaXiv, then asked researchers what the numbers had missed. For the conference program, browse alphaXiv’s NeurIPS 2026 paper index .\nWe started with everyone’s picks. Rehaan chose Finetuning with Sampling , a fresh look at how far supervised fine-tuning can go. Lino picked LeJEPA for its approach to learning representations. Daniel picked Recursive Language Models , which lets a model inspect long inputs with code. swyx had the same pick. Vibhu chose MiMo-V2.6 for its multi-teacher distillation and the team’s public look at a large RL run.\n In this episode \nRecursive Language Models and long inputs\nFinetuning with Sampling and how to choose training examples\nDiffusion drafting in DFlash and load-aware verification in DSpark\nLooped transformers and when to stop reasoning\nDeepSeek-V4.1-Flash and smaller KV caches\nThe Dead Salmons test for interpretability methods\nOne-pass generation and continuous latent diffusion\nFast-WAM’s towel-folding experiment\nOpenResearch for running and tracking experiments\n Paper highlights from the episode \nWe went through alphaXiv’s list category by category and talked about what stood out. A few are highlighted below.\n Agents \nDaniel’s Recursive Language Models pick lets a model break up a long prompt and spend more compute on the hard parts. Recursive Language Models \n Post-training \nRehaan’s Finetuning with Sampling pick asks how far supervised fine-tuning can go when expert examples are reshaped to be closer to what the model would produce on its own. Finetuning with Sampling \n Inference \nRehaan pairs DFlash , which uses diffusion to draft tokens, with DSpark , which adjusts how much to verify as the server gets busy. DFlash · DSpark \n Architectures \nRehaan singles out two looped-transformer papers. Fixed-Point Reasoners explores when to stop looping, and How Much Is One Recurrence Worth? asks how much capacity you gain by reusing a layer. Fixed-Point Reasoners · How Much Is One Recurrence Worth? \n Open models \nLino thought DeepSeek-V4.1-Flash deserved a major version bump, pointing to the causal encoder–decoder and the much smaller KV cache. DeepSeek-V4.1-Flash \n Interpretability and safety \nLino’s Dead Salmons pick asks whether interpretability methods still find convincing patterns in an untrained network. Mind Viruses asks which ideas stick and spread when agents share memory. The Dead Salmons of AI Interpretability · Mind Viruses \n Diffusion and flow \nswyx highlights Continuous Latent Diffusion Language Model for planning text in a continuous representation. Lino picks Generative Modeling via Drifting , which moves work into training so the generator can sample in one pass. Continuous Latent Diffusion Language Model · Generative Modeling via Drifting \n Robotics and world models \nRehaan singles out π₀.₇ for transfer across robot tasks. Lino uses Fast-WAM ’s towel-folding experiment to explain why video helps during training even when the robot skips generating future frames while acting. π₀.₇ · Fast-WAM \nWe close with what the team is building next for people who want to run and track their own experiments. OpenResearch \n From the pod and Paper Club \nWe’ve covered a few of the same papers and benchmarks on the Latent Space pod and at Paper Club .\n On the pod.   Recursive Language Models with coauthor Alex Zhang · Terminal-Bench with creators Alex Shaw and Mike Merrill · ARC-AGI-3 preview with ARC Prize’s Greg Kamradt \n At Paper Club.   Recursive Language Models · Reinforcement Learning via Self-Distillation · Self-Distilled Reasoner in Everything Distillation · DeepSeek-V4 launch discussion \n Chapters \n00:00 Cold open\n00:22 Welcome, intros & 2026 top picks\n02:19 The paper deluge & Top 100 methodology\n14:30 Agents, Recursive Language Models & alphaXiv profiles\n21:52 Reasoning, self-distillation & Finetuning with Sampling\n37:59 Inference, kernel agents & diffusion drafters\n49:53 Architectures: looped transformers, mHC & Mamba-3\n54:25 Open models: DeepSeek-V4.1-Flash & Xiaomi MiMo-V2.6\n59:00 Interpretability & safety: Dead Salmons to Mind Viruses\n1:06:25 Diffusion & flow models: Cola DLM & Drifting\n1:12:03 Robotics & world models: π₀.₇, Fast-WAM & Dyna\n1:20:46 OpenResearch, Society of AI Scientists & wrap",
+      "four_elements": {
+        "pain_point": "① 面对全年激增的预印本洪流（原文称 paper deluge），单纯依赖平台点击或阅读量容易遗漏冷门但扎实的工作，研究者难以快速判断哪些2026年论文值得回看精读。本篇是播客文字导览而非原创方法论文，解决的是文献初筛的信息过载问题。",
+        "mechanism": "② 筛选流程分两步：先以 alphaXiv 平台阅读量为初筛基线，再向一线研究者征集“纯数据指标漏掉的论文”作为人工补录，最终按八个主题分栏整理：智能体（Recursive Language Models 用代码拆分长输入并按难度分配算力）、后训练（Finetuning with Sampling 改写专家样本以贴近模型自身分布）、推理（DFlash 扩散草稿配合 DSpark 负载感知验证）、架构（循环 Transformer 的停止条件与单次循环容量收益）、开源模型（DeepSeek-V4.1-Flash 的因果编解码器与更小键值缓存、MiMo-V2.6 的多教师蒸馏与大规模强化学习公开记录）、可解释性与安全（Dead Salmons 用未训练网络检验解释方法、Mind Viruses 研究共享记忆中的观念传播）、扩散与流模型（连续潜空间规划与一步生成）以及具身与世界模型（π₀.₇ 跨任务迁移、Fast-WAM 折叠毛巾实验），文末顺带提及实验管理工具 OpenResearch。",
+        "experiments_summary": "③ 本条目属于播客节目导读与年度书单索引，不含任何原始定量实验、消融数据或统计对比；所提及各篇论文的具体模型规模、卡数、随机种子与基准分数在所给材料中均未单列，需逐篇回溯原论文核查。",
+        "repro_and_reference": "④ 作为二手导读索引，本身无代码或模型权重可供复现，仅提供播客时间戳（全长超80分钟）与所提及论文的主题线索。研究者若要落地复现，必须进入对应原始论文与开源仓库逐一核验算力与数据门槛。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（非单篇技术论文，仅按主题提及 DeepSeek-V4.1-Flash、MiMo-V2.6、π₀.₇ 等外部工作）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "仅适合作为选读索引",
+        "verdict_reason": "该条目是播客文字摘要与 Top 100 论文导览，没有任何实证数据或方法推导；其价值仅在于快速定位 Recursive Language Models、Finetuning with Sampling、DFlash/DSpark 等细分方向的原论文入口，不应当作技术证据引用。",
+        "critique_points": [
+          "筛选机制依赖“alphaXiv 平台阅读量 + 少量受访者人工补录”，在平台用户分布偏向热门大模型与社交传播的扰动下，必然放大流量偏差与圈层偏好；原文未公开 Top 100 的入围阈值、去重口径或跨领域配额，难以验证该榜单对 NeurIPS 2026 整体研究格局的代表性。",
+          "正文对每篇入选工作仅用一两句定性概括（如称 DeepSeek-V4.1-Flash 拥有“更小键值缓存”或 Fast-WAM 展示“训练期视频有效”），完全缺失基线设置、数据规模、算力预算、随机种子方差及指标分母等核查要素；若要判断这些结论是否成立，必须查阅各原论文对照实验。",
+          "作为二手合集，内容混合了论文总结、社区播客与团队自家工具 OpenResearch 的宣传，未控制“热门话题效应”与“真实机制增量”之间的混淆；研究者需要针对具体子方向（例如 Finetuning with Sampling 对照标准监督微调、或 DSpark 在不同并发负载下的延迟吞吐消融）单独检视原论文的受控消融。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.95
+    },
+    {
+      "slug": "vlm-infra-release-v0-29-5",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "multimodal-base"
+      ],
+      "lab_tags": [
+        "lab-qwen"
+      ],
+      "institution_tags": [
+        "阿里通义 Qwen"
+      ],
+      "title_zh": "阿里通义 Qwen Code v0.29.5 工程版本发布说明",
+      "title_en": "Release v0.29.5",
+      "one_line_pain": "针对多副本托管代理并发锁争用与推送调度难扩展问题，转向纯拉取无状态架构、原生TLS安全监听并默认启用事件总线内核",
+      "metric_badges": [
+        {
+          "text": "85项PR工程更新",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "纯Pull无状态调度",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "阿里通义 Qwen"
+      ],
+      "published_date": "2026-12-06",
+      "venue_or_source": "阿里通义 Qwen",
+      "url_primary": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.5",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Highlights\n Managed Agent internal listener supports native TLS and optional mutual TLS via named SSL bundles, with in-place certificate rotation and fail-closed validation. ( #19009 )\n Web Shell adds opt-in task suggestions above the welcome composer for trusted workspaces, with cached results, host-controlled refresh, and editable prompts. ( #18928 )\n Scheduled tasks with a persistent session can deliver one run's final reply to up to 16 Channel targets, recording a result per Channel. ( #18855 )\n Command and HTTP hooks can set onFailure to block, turning failures on PreToolUse, UserPromptSubmit, and PermissionRequest into blocking decisions. ( #18975 )\n ACP sessions in Zed, VS Code, Web Shell, channels, and the daemon now run on the event-bus kernel by default, with opt-out via settings or environment variable. ( #19012 )\n Daemons can issue, list, and revoke link grants with qwen daemon link grant, letting another daemon resolve a workspace and launch streamed sub-sessions. ( #19017 )\n Breaking Changes\nNo known breaking changes.\n Managed Agent TLS and deployment\nNative TLS, mutual TLS, and scalable Helm deployments for the Managed Agent listener and control plane.\n Managed Agent's internal listener now supports native TLS and optional mutual TLS via named SSL bundles, with in-place certificate rotation and fail-closed validation. ( #19009 )\n Managed Agent Helm chart now deploys separately scalable control-plane and Hosted Harness Deployments over an internal ClusterIP HTTPS Service with rolling updates. ( #19031 )\n managed-agent: harden multi-replica Helm chart TLS guards and tests ( #19054 )\n Managed Agent scheduling and scaling\nStateless ACP, pull-only scheduling, shared SQL contracts, and multi-replica coordination for Hosted Harness.\n Hosted Harness now uses pull scheduling only; the legacy push scheduling stack, direct HTTP mode, and transitional rollout toggles are removed across servers, templates, and docs. ( #18948 )\n Managed Agent ACP v1 now runs statelessly across replicas with no sticky sessions and no hard Redis or RocketMQ LiteTopic dependency. ( #18955 )\n Hosted Harness feature contracts are now stored in shared SQL with database-time leases, so all control-plane replicas converge on the same contract. ( #19022 )\n Hardens the shared SQL Hosted Harness contract with safer lease margins, retry handling for transient poller failures, and reduced SQL read duplication. ( #19059 )\n Side-query cancellation now propagates across replicas and survives restarts via persisted claim reconstruction, without adding any SQL tables or columns. ( #19060 )\n Managed Agent cleanup retry scans now share leases and backoff state across replicas via SQL, preventing duplicate work when multiple control-plane replicas run. ( #19062 )\n Pull-mode Hosted Harness workers now run without a local TCP listener, dispatching work in-process and failing closed if listener flags are supplied. ( #19063 )\n Hosted Harness work polling now waits for local capabilities to load before the first poll and logs machine-readable error codes from the control plane. ( #19064 )\n Lets the Hosted Harness event-push endpoint accept unattached control-plane requests without a client identifier and evicts stale attachment cache entries. ( #19076 )\n Managed Agent Pull claims now verify each poller's capabilities per Session and harden locking and diagnostics for mixed Harness versions during rolling upgrades. ( #19001 )\n Unbound text Sessions no longer trigger Managed Runtime warm-up or environment provisioning events, while Workspace-bound Sessions keep existing behavior. ( #19055 )\n Concurrent Managed Agent Session writes now use READ COMMITTED isolation on MySQL with bounded retries for deadlock victims, reducing write failures. ( #19074 )\n Reduces redundant SQL locks and Java virtual-thread pinning in the managed agent server, improving concurrency and responsiveness. ( #19102 )\n Managed agent server moves object storage I/O and SHA-256 verification outside DB locks, adds composite indexes, and fixes scoped queries to use indexed lookups. ( #19103 )\n Managed agent server downgrades verified read-only checks to shared locks on MySQL, defers stream locks, and adds lock-mode overloads to cut contention. ( #19104 )\n Web Shell suggestions and navigation\nTask and follow-up suggestions, custom sidebar entries, and richer session navigation in Web Shell.\n Web Shell adds opt-in task suggestions above the welcome composer for trusted workspaces, with cached results, host-controlled refresh, and editable prompts. ( #18928 )\n Web Shell now shows clickable multi-option follow-up suggestion chips, controlled by the new ui.followupSuggestionCount setting. ( #18856 )\n web-shell: reference past sessions with @ ( #18939 )\n Web Shell client API now supports custom left-sidebar navigation entries and custom main-area views with active, disabled, and close states. ( #18950 )\n Web Shell custom rail items gain panelKey state retention, compact-layout context, and overflow handling, plus Settings promotion and a Home hover preview fix. ( #18969 )\n serve: list first-turn create_sub_session launches in the composer chip ( #18974 )\n Web Shell session and PR insights\nPR status badges, resilient history handling, and Generated UI controls in Web Shell.\n Web Shell GitHub PR badges now show merge conflicts, failing CI checks, review decisions, new comments, and remote head updates in session catalog, overview, picker, and details. ( #18887 )\n Web Shell now keeps restored messages visible when a history read fails and shows an inline Retry action instead of auto-refetching. ( #18859 )\n Turning Generated UI off in Web Shell now immediately stops running sessions from offering or accepting the tool, releases on-screen cards, and keeps saved card state. ( #18976 )\n Activity previews now show a transcript-too-large notice instead of a retry button when the daemon rejects an oversized transcript, while transient failures keep retry. ( #18932 )\n Speeds up persisted session catalog listing and project session ID enumeration with a parallel Rust directory scanner and improved catalog caching. ( #19011 )\n Hooks and tool result integrity\nBlocking hook failures and accurate truncation signals for nested and MCP tool results.\n Command and HTTP hooks can set onFailure to block, turning failures on PreToolUse, UserPromptSubmit, and PermissionRequest into blocking decisions. ( #18975 )\n Nested tool results clipped at the 100,000-character limit now set truncated: true, so scripts can detect missing suffixes instead of treating partial output as complete. ( #19045 )\n Large MCP responses delivered as persisted previews to JavaScript callers now report truncated: true, with the recovery notice still present in the text output. ( #19046 )\n Nested tool results whose images are dropped to fit the transport frame now set truncated: true while keeping text available to the caller. ( #19047 )\n FileChanged hooks now receive the first file written into a newly discovered directory even when the write lands before watch registration completes. ( #18885 )\n Sessions, daemons, and ACP runtime\nEvent-bus ACP by default, daemon link grants, legacy session resume, and session rotation clarity.\n ACP sessions in Zed, VS Code, Web Shell, channels, and the daemon now run on the event-bus kernel by default, with opt-out via settings or environment variable. ( #19012 )\n On the event-bus kernel, a cancelled ACP prompt now waits for its started tools to stop before the next prompt begins. ( #18977 )\n Daemons can now issue, list, and revoke link grants with qwen daemon link grant, enabling another daemon to resolve a workspace and launch streamed sub-sessions. ( #19017 )\n Qwen Code 1.0 can now list and resume historical sessions created by the legacy CLI, with no changes to the harness or legacy core packages. ( #18775 )\n Session rotation notices now name the limit reached, confirm the message is handled in a new session, and note earlier messages are not carried over. ( #19014 )\n Takeover cancellation now stops all pending executions before polling, and settled executions recover their original results instead of being reported as cancelled. ( #18883 )\n Hosted sessions now track per-message cursors for resume, close broker fixture listeners, and apply consistent evidence retention on setup and runtime failures. ( #18884 )\n Scheduled task delivery\nScheduled tasks can fan out a run's final reply to multiple Channel targets.\n Scheduled tasks with a persistent session can now deliver one run's final reply to up to 16 Channel targets, recording a result per Channel. ( #18855 )\n CLI and status-line polish\nTerminal layout refinements, status-line theme colors, and collapsible tool summaries.\n Polishes the CLI terminal layout with a bottom-pinned composer, centered dialogs, muted completed activity summaries, and smoother virtual scrolling and selection. ( #17541 )\n Status-line items get four semantic theme colors, and the /statusline picker now previews selections live while keeping input and footer visible. ( #16122 )\n Expanded tool-call summaries can now be collapsed with a second click, including after moving into committed history. ( #11837 )\n Reads at or past end of file now report zero lines instead of impossible ranges, and empty ranges render correctly in live reads and replay. ( #19048 )\n Mobile slash and skill menu now uses the vertical space above the keyboard, with compact one-line rows and ellipsized command names for predictable 44px touch targets. ( #19032 )\n Other Changes\n CI gates now run SDK session-ID tests through the real CLI and share strict duration checks, while Serve A/B builds each revision only once. ( #18880 )\n Provider docs add a Straitly section under OpenAI-compatible providers with base URL, API key setup, and a sample settings.json. ( #18193 )\n Test-only change consolidating Feishu inbound-file coverage and verifying that rejected messages alone lose dedup entries without re-dispatching successful ones. ( #15518 )\n Re-baselines the document export size budget to the merged tree's actual output, fixing a build failure that blocked all lanes before tests ran. ( #19015 )\n Raises the Web Shell visual capture time budget on self-hosted runners from 90 to 120 minutes and updates the related assertion and guidance. ( #18852 )\n Managed MySQL CI gate is unblocked by exempting the opt-in SQL performance test from the roster and making quiet-gate and durable-close checks overlap-tolerant. ( #18968 )\n core: use the loaded settings path in qc-helper ( #19029 )\n core: use the registered edit tool name in the qc-helper skill ( #19021 )\n The SDK Java workflow now runs Hosted MySQL coverage in three parallel jobs, each with its own MySQL and cgroup resources and reports. ( #19053 )\n Headless CLI unit tests now run on the shared agent loop, keeping structured output, Goal runs, teammate turns, and stream-json coverage on the only remaining path. ( #19061 )\n Redundant test coverage was removed and the largest slow suites were split into smaller files, with assertions and CI shard counts unchanged. ( #18992 )\n Assigns HostedAcpIT to the Workspace failsafe shard, fixing official CI Linux unit test failures caused by an unassigned Hosted class. ( #19089 )\n Restricts official provider docs to vetted Tier 1 providers, excludes non-Tier-1 relays and reseller gateways, and adds a review gate for provider doc changes. ( #19071 )\n Adopts a dual-track lint pipeline pairing Oxlint with a reduced concurrent ESLint pass, cutting lint overhead while keeping custom architecture and boundary rules. ( #18991 )\n Keys project memory directories by a readable prefix plus a full-path hash so distinct projects, including CJK-named workspaces, no longer share memory storage. ( #18754 )\n Removes a stray HTML anchor in CONTRIBUTING.md that broke the contributor-guide merge-gate guard and kept Lint & Static red on main. ( #19092 )\n Runs all Java SDK CI on JDK 21, retiring the Java 11 matrix entry and standalone daemon job to save runner time while keeping lint and packaging. ( #19085 )\n Fork reviews now use a job-scoped token and a root-owned proxy so model credentials stay isolated from PR-controlled processes. ( #18470 )\n Added unit tests pinning the Broker observation window override and the foreground Shell timeout slack so regressions are caught. ( #19081 )\n Publish-verify comments now match local /verify-pr --publish layout, with inlined evidence images and a vendored Markdown parser. ( #18912 )\n The sidebar overload indicator is now clickable, opening overload diagnostics with load thresholds and slow-route hotspots, and autofix watch scans no longer stall the main thread. ( #18917 )\n Sidebar multi-select gains an idle-guarded confirmed Delete action and per-workspace Select all/Deselect all, so running conversations are never force-closed. ( #18922 )\n Updates the English and Simplified Chinese Web Shell PR attention signals design docs to mark the feature as implemented and reflect merged behavior. ( #19066 )\n core: register autofix_pr tool on demand when bundled autofix-pr skill activates ( #19106 )\n Fixes OpenAI Responses defects: tool media now moves to a user turn by default, summary-only reasoning emits a signature, and DashScope proxy dialect is honored. ( #18747 )\n Hardens the PR verification lane with stricter environment allowlists, /tmp isolation, and proxy staging to block malicious install and build scripts. ( #18863 )\n Removes unused CLI modules and stale ESLint allowlist entries, and adds automated tests to keep the allowlists current. ( #19026 )\n core: discover Code Mode tools inside exec ( #19049 )\n code-mode: expose composable, typed tool results ( #19023 )\n The built-in system prompt now asks Qwen4 Max to use plain, concrete language in answers and progress updates, while allowing metaphors when requested. ( #19084 )\n Managed agent docs now clarify that a valid drain receipt alone proves a physical stop, while deletion without one requires both loss and stopped-writer evidence. ( #19120 )\n Export docs now verify HTML renderer size by comparing two isolated worktrees, measuring JS, CSS, and template separately with reproducible tests and browser comparison. ( #19125 )\n The overload diagnostics design note now records the merge commit of the clickable diagnostics follow-up and links the tracking issue for open review deferrals. ( #19111 )\n The triage CI job now fails immediately when a successful run produces no draft files, surfacing the real cause instead of a later job failure. ( #18920 )\n Adds a TypeScript and TSX production file-size ratchet that pins 35 oversized files and enforces a 5,000-line threshold to curb further growth. ( #19027 )\n Fixes web-shell turn navigation so it configures immediately when requestAnimationFrame is unavailable, restoring the failing journal-recovery E2E test. ( #19073 )\n Unblocks main's unit lanes by removing a duplicate HostedAcpIT shard entry and updating a stale Code Mode exposure test expectation. ( #19128 )\n Re-baselines seven TypeScript file-size ceilings to current main line counts, unblocking Quality Checks and Release workflows. ( #19138 )\n 中文摘要\n 亮点\n Managed Agent 内部监听器支持通过命名 SSL bundle 启用原生 TLS 和可选双向 TLS，支持证书热轮换，配置无效时启动失败。 ( #19009 )\n Web Shell 在受信任工作区的欢迎输入框上方新增可选任务建议，支持缓存、宿主控制刷新，并可插入可编辑提示词。 ( #18928 )\n 带持久会话的定时任务可将一次运行的最终回复发送至最多 16 个 Channel 目标，并为每个 Channel 记录结果。 ( #18855 )\n 命令和 HTTP hook 可将 onFailure 设为 block，使 PreToolUse、UserPromptSubmit 和 PermissionRequest 上的失败转为阻止决策。 ( #18975 )\n Zed、VS Code、Web Shell、channels 和 daemon 中的 ACP 会话现在默认运行在 event-bus kernel 上，可通过设置或环境变量关闭。 ( #19012 )\n daemon 可用 qwen daemon link grant 签发、列出和撤销 link grant，使另一个 daemon 能解析工作区并启动流式 sub-session。 ( #19017 )\n Managed Agent TLS 与部署\nManaged Agent 监听器与控制平面支持原生 TLS、双向 TLS 及可扩展的 Helm 部署。\n Managed Agent 内部监听器现支持通过命名 SSL bundle 启用原生 TLS 和可选双向 TLS，支持证书热轮换，并在配置无效时启动失败。 ( #19009 )\n Managed Agent Helm chart 现通过内部 ClusterIP HTTPS 服务部署可独立扩缩的控制平面和 Hosted Harness Deployment，并支持滚动更新。 ( #19031 )\n 多副本 Managed Agent Helm chart 新增 internalTls.enabled 开关（默认 true），并加强对静默 CA 轮换、超大副本输入和模板漂移的防护。 ( #19054 )\n Managed Agent 调度与扩展\nHosted Harness 支持无状态 ACP、纯 pull 调度、共享 SQL 契约与多副本协调。\n Hosted Harness 现仅使用 pull 调度，服务端、模板和文档中的旧 push 调度栈、直接 HTTP 模式及过渡开关均已移除。 ( #18948 )\n Managed Agent ACP v1 现可跨副本无状态运行，无需粘性会话，也不强依赖 Redis 或 RocketMQ LiteTopic。 ( #18955 )\n Hosted Harness 功能契约现存储于共享 SQL 并使用数据库时间租约，使所有控制面副本收敛到同一契约。 ( #19022 )\n 加固共享 SQL Hosted Harness 契约：更安全的租约余量、瞬时轮询失败重试，并减少 SQL 重复读取。 ( #19059 )\n side-query 取消现在可通过持久化 claim 重建跨副本传播并在重启后生效，且无需新增任何 SQL 表或列。 ( #19060 )\n Managed Agent 清理重试扫描现在通过 SQL 在多个副本间共享租约和退避状态，避免多控制面副本重复执行。 ( #19062 )\n Pull 模式的 Hosted Harness worker 不再绑定本地 TCP 端口，改为进程内分发任务，若提供监听参数则启动失败。 ( #19063 )\n Hosted Harness 工作轮询现在会等待本地 capabilities 加载后再首次轮询，并记录控制面返回的机器可读错误码。 ( #19064 )\n Hosted Harness 事件推送端点支持无 client 标识的未附加控制面请求，并清理过期的附加缓存条目。 ( #19076 )\n Managed Agent Pull 认领现按会话校验各 poller 的能力，并加强混合 Harness 版本滚动升级时的锁定和诊断。 ( #19001 )\n 未绑定 Workspace 的文本 Session 不再触发 Managed Runtime 预热或环境预配事件，已绑定 Workspace 的 Session 行为保持不变。 ( #19055 )\n 并发 Managed Agent Session 写入现在在 MySQL 上使用 READ COMMITTED 隔离级别，并对死锁受害者进行有限重试，减少写入失败。 ( #19074 )\n 减少托管代理服务器中冗余的 SQL 锁和 Java 虚拟线程固定，提升并发性和响应速度。 ( #19102 )\n 托管代理服务将对象存储 I/O 和 SHA-256 校验移出数据库锁，新增复合索引，并修复作用域查询以使用索引查找。 ( #19103 )\n 托管代理服务在 MySQL 上将已验证的只读检查降级为共享锁，延迟流锁，并新增锁模式重载以减少争用。 ( #19104 )\n Web Shell 建议与导航\nWeb Shell 新增任务与后续建议、自定义侧栏项及更丰富的会话导航。\n Web Shell 在受信任工作区的欢迎输入框上方新增可选任务建议，支持缓存、宿主控制刷新，并可插入可编辑提示词。 ( #18928 )\n Web Shell 现显示可点击的多选项后续建议标签，由新增的 ui.followupSuggestionCount 设置控制。 ( #18856 )\n web-shell: reference past sessions with @ ( #18939 )\n Web Shell 客户端 API 现支持自定义左侧边栏导航项和主区域视图，并支持激活、禁用和关闭状态。 ( #18950 )\n Web Shell 自定义侧栏项新增 panelKey 状态保留、紧凑布局上下文和溢出处理，并提升 Settings 入口、修复 Home 悬停预览。 ( #18969 )\n serve: list first-turn create_sub_session launches in the composer chip ( #18974 )\n Web Shell 会话与 PR 洞察\nWeb Shell 提供 PR 状态徽章、更稳健的历史处理及 Generated UI 控制。\n Web Shell 的 GitHub PR 徽章现在在会话目录、概览、选择器和详情中显示合并冲突、CI 失败、评审决定、新评论和远程 head 更新。 ( #18887 )\n Web Shell 在历史读取失败时仍保留已恢复的消息，并显示内联 Retry 操作，而不是自动重新请求。 ( #18859 )\n 在 Web Shell 中关闭 Generated UI 后，运行中的会话立即停止提供和接受该工具，释放屏幕上的卡片并保留已保存的卡片状态。 ( #18976 )\n 当守护进程拒绝过大转录时，活动预览现显示转录过大提示而非重试按钮，临时故障仍可重试。 ( #18932 )\n 通过并行 Rust 目录扫描器和改进的目录缓存，加快持久化会话目录列表和项目会话 ID 枚举速度。 ( #19011 )\n Hook 与工具结果完整性\nHook 失败可阻止执行，嵌套与 MCP 工具结果提供准确的截断信号。\n 命令和 HTTP hook 可将 onFailure 设为 block，使 PreToolUse、UserPromptSubmit 和 PermissionRequest 上的失败转为阻止决策。 ( #18975 )\n 嵌套工具结果在 100,000 字符上限被截断时现在会设置 truncated: true，脚本可识别缺失的后缀而非把部分输出当作完整结果。 ( #19045 )\n 以持久化预览形式传给 JavaScript 调用方的大型 MCP 响应现在会报告 truncated: true，文本输出中仍保留恢复提示。 ( #19046 )\n 嵌套工具结果因传输帧限制丢弃图片时现在会设置 truncated: true，同时调用方仍可获得文本。 ( #19047 )\n FileChanged 钩子现在能收到新发现目录中写入的第一个文件，即使写入发生在监听注册完成之前。 ( #18885 )\n 会话、daemon 与 ACP 运行时\nACP 默认使用 event-bus，daemon 支持 link grant，可恢复旧版会话并明确会话轮换提示。\n Zed、VS Code、Web Shell、channels 和 daemon 中的 ACP 会话现在默认运行在 event-bus kernel 上，可通过设置或环境变量关闭。 ( #19012 )\n 在 event-bus 内核上，被取消的 ACP 提示现会等待其已启动的工具停止后，才开始下一个提示。 ( #18977 )\n daemon 现在可用 qwen daemon link grant 签发、列出和撤销 link grant，使另一个 daemon 能解析工作区并启动流式 sub-session。 ( #19017 )\n Qwen Code 1.0 现在可以列出并恢复旧版 CLI 创建的历史会话，无需改动 harness 或旧版 core 包。 ( #18775 )\n 会话轮换提示现会说明触发的限制、确认消息在新会话中处理，并提示早期消息不会保留。 ( #19014 )\n 接管取消现在会先停止所有待执行任务再轮询，已完成的执行会恢复原始结果，而不再被报告为已取消。 ( #18883 )\n 托管会话现按消息记录游标以支持恢复，关闭 broker 测试监听器，并在初始化与运行时失败时统一保留证据。 ( #18884 )\n 定时任务投递\n定时任务可将一次运行的最终回复分发至多个 Channel 目标。\n 带持久会话的定时任务现可将一次运行的最终回复发送至最多 16 个 Channel 目标，并为每个 Channel 记录结果。 ( #18855 )\n CLI 与状态栏优化\n优化终端布局、状态栏主题色及可折叠工具摘要。\n 优化 CLI 终端布局：输入框固定在底部、对话框居中、已完成活动以弱化摘要显示，并改进虚拟滚动与选择体验。 ( #17541 )\n 状态栏项目新增四种语义主题色，/statusline 选择器可实时预览并保持输入框和页脚可见。 ( #16122 )\n 已展开的工具调用摘要现可再次点击折叠，包括移入已提交历史后。 ( #11837 )\n 读取到达或超过文件末尾时现报告零行而非不可能的范围，空范围在实时读取和回放中正确显示。 ( #19048 )\n 移动端斜杠和技能菜单现利用键盘上方空间，采用紧凑单行布局和省略命令名，保持可预测的 44px 触控目标。 ( #19032 )\n 其他变更\n CI 门禁现通过真实 CLI 运行 SDK 会话 ID 测试并统一严格时长检查，Serve A/B 每个版本仅构建一次。 ( #18880 )\n 提供商文档在 OpenAI 兼容提供商下新增 Straitly 章节，包含 base URL、API key 配置和示例 settings.json。 ( #18193 )\n 仅测试变更，整合飞书入站文件覆盖，并验证只有被拒绝的消息丢失去重记录，成功消息不会重复派发。 ( #15518 )\n 将文档导出体积预算重新对齐到合并后代码的实际大小，修复导致所有流水线在测试前即失败的构建问题。 ( #19015 )\n 将自托管运行器上 Web Shell 视觉截图的时间预算从 90 分钟提高到 120 分钟，并更新相关断言和文档。 ( #18852 )\n 通过将可选的 SQL 性能测试从名单中豁免，并让 quiet-gate 和 durable-close 检查容忍重叠，Managed MySQL CI 门禁已恢复。 ( #18968 )\n core: use the loaded settings path in qc-helper ( #19029 )\n core: use the registered edit tool name in the qc-helper skill ( #19021 )\n SDK Java 工作流现在将 Hosted MySQL 覆盖拆分为三个并行任务，各自使用独立的 MySQL 和 cgroup 资源并上传报告。 ( #19053 )\n Headless CLI 单元测试现在运行在共享 agent loop 上，使结构化输出、Goal 运行、队友回合和 stream-json 覆盖保留在唯一保留的路径上。 ( #19061 )\n 移除了冗余测试覆盖，并将最大的慢速测试套件拆分为更小的文件，断言和 CI 分片数量保持不变。 ( #18992 )\n 将 HostedAcpIT 分配到 Workspace failsafe 分片，修复官方 CI Linux 单元测试因 Hosted 类未分配而失败的问题。 ( #19089 )\n 官方 provider 文档仅限经过审核的 Tier 1 provider，排除非 Tier 1 中转与转售网关，并为 provider 文档变更增加审核门禁。 ( #19071 )\n 采用 Oxlint 与精简并发 ESLint 的双轨 lint 流程，在保留自定义架构与边界规则的同时降低 lint 开销。 ( #18991 )\n 项目记忆目录改用可读前缀加完整路径哈希命名，避免不同项目（含中文名工作区）共用同一记忆存储。 ( #18754 )\n 移除 CONTRIBUTING.md 中多余的 HTML 锚点，修复贡献者指南合并门禁校验失败及 main 上 Lint & Static 报红的问题。 ( #19092 )\n Java SDK CI 全部改用 JDK 21，移除 Java 11 矩阵项和独立 daemon 任务，节省 Runner 时间并保留 lint 与打包步骤。 ( #19085 )\n Fork 审查改用作业级 token 和 root 专属代理，使模型凭据与 PR 可控进程隔离。 ( #18470 )\n 新增单元测试固定 Broker 观察窗口覆盖值和前台 Shell 超时余量，以便捕获回归。 ( #19081 )\n publish-verify 评论现与本地 /verify-pr --publish 布局一致，内联证据图片并引入内置 Markdown 解析器。 ( #18912 )\n 侧栏过载提示现可点击，打开含负载阈值和慢路由热点的过载诊断，autofix 监视扫描不再阻塞主线程。 ( #18917 )\n 侧栏多选新增空闲保护的确认删除和按工作区全选/取消全选，运行中的会话不会被强制关闭。 ( #18922 )\n 更新中英文 Web Shell PR 关注信号设计文档，标记该功能已实现并反映合并后的行为。 ( #19066 )\n core: register autofix_pr tool on demand when bundled autofix-pr skill activates ( #19106 )\n 修复 OpenAI Responses 缺陷：工具媒体默认移至用户消息，仅摘要推理输出签名，并遵循 DashScope 代理方言。 ( #18747 )\n 通过更严格的环境白名单、/tmp 隔离和代理暂存加固 PR 验证流程，阻止恶意安装和构建脚本。 ( #18863 )\n 移除未使用的 CLI 模块和过时的 ESLint 白名单条目，并新增自动化测试以保持白名单最新。 ( #19026 )\n core: discover Code Mode tools inside exec ( #19049 )\n code-mode: expose composable, typed tool results ( #19023 )\n 内置系统提示词现在要求 Qwen4 Max 在回答和进度更新中使用具体平实的语言，用户要求时仍可使用比喻。 ( #19084 )\n 托管代理文档现说明有效的 drain receipt 本身即可证明物理停止，无 receipt 时删除需同时具备丢失和写入停止证据。 ( #19120 )\n 导出文档现通过比较两个隔离工作树验证 HTML 渲染器大小，分别测量 JS、CSS 和模板，并提供可复现测试和浏览器对比。 ( #19125 )\n 过载诊断设计说明现记录可点击诊断后续工作的合并提交，并链接未决评审事项的跟踪 issue。 ( #19111 )\n 当成功运行未生成任何草稿文件时，triage CI 任务现在会立即失败，直接暴露真正原因，而不是等到后续任务才报错。 ( #18920 )\n 新增 TypeScript 和 TSX 生产文件大小棘轮，锁定 35 个超大文件并强制 5,000 行阈值，以遏制进一步增长。 ( #19027 )\n 修复 web-shell 轮次导航：当 requestAnimationFrame 不可用时立即配置，恢复失败的 journal-recovery E2E 测试。 ( #19073 )\n 通过移除重复的 HostedAcpIT 分片条目并更新过时的 Code Mode 暴露测试预期，解除 main 单元测试通道的阻塞。 ( #19128 )\n 将七个 TypeScript 文件大小上限重新对齐到当前 main 的行数，解除 Quality Checks 和 Release 工作流的阻塞。 ( #19138 )\n Complete Change List (85 pull requests) \n Features\n managed-agent: Support native TLS on the internal listener ( #19009 ) by @doudouOUC \n web-shell: add workspace welcome task suggestions ( #18928 ) by @callmeYe \n scheduled-tasks: support multiple Channel delivery targets ( #18855 ) by @jkxiao \n serve: list first-turn create_sub_session launches in the composer chip ( #18974 ) by @qqqys \n generated-ui: apply the setting to running sessions ( #18976 ) by @qqqys \n managed-agent: Unify Hosted Harness on pull scheduling and remove push mode (P6.1-P6.3) ( #18948 ) by @doudouOUC \n hooks: block the action when a hook with onFailure \"block\" fails ( #18975 ) by @qqqys \n web-shell: reference past sessions with @ ( #18939 ) by @callmeYe \n managed-agent: Share Hosted Harness feature contract across replicas in SQL ( #19022 ) by @doudouOUC \n qwen: add product-layer legacy transcript migration for resume compatibility ( #18775 ) by @luoxuanzao \n web-shell: support custom left-sidebar entries and main-area views ( #18950 ) by @callmeYe \n managed-agent: separate multi-replica Helm Deployments over internal HTTPS ( #19031 ) by @doudouOUC \n web-shell: add clickable multi-option follow-up suggestion chips ( #18856 ) by @chiga0 \n managed-agent: Make ACP v1 stateless across replicas and harden P0 ( #18955 ) by @doudouOUC \n cli: add semantic statusline colors and live footer preview ( #16122 ) by @DragonnZhang \n core: run ACP sessions on the event-bus kernel by default ( #19012 ) by @qqqys \n serve: let another daemon start sub-sessions with a link grant ( #19017 ) by @qqqys \n web-shell: surface GitHub PR attention signals on session badges ( #18887 ) by @wenshao \n managed-agent: forward side-query cancel across replicas via persisted claim ( #19060 ) by @doudouOUC \n managed-agent: deduplicate cleanup retry and wake proof scans across replicas ( #19062 ) by @doudouOUC \n cli: polish terminal layout and streaming interactions ( #17541 ) by @DragonnZhang \n managed-agent: run pull-mode Hosted Harness without a TCP listener ( #19063 ) by @doudouOUC \n web-shell: extend custom rail (panelKey, controlled state, overflow), promote Settings, and fix Home hover preview ( #18969 ) by @dreamWB \n web-shell,serve: add clickable overload diagnostics, slow-route hotspots, and non-blocking autofix watch scans ( #18917 ) by @wenshao \n web-shell: add idle-guarded bulk delete and workspace select-all to sidebar multiselect ( #18922 ) by @wenshao \n core: add Rust dual-track session directory scanner and watched catalog cache ( #19011 ) by @wenshao \n core: register autofix_pr tool on demand when bundled autofix-pr skill activates ( #19106 ) by @wenshao \n core: discover Code Mode tools inside exec ( #19049 ) by @DragonnZhang \n code-mode: expose composable, typed tool results ( #19023 ) by @DragonnZhang \n core: encourage plain language for Qwen4 Max ( #19084 ) by @DragonnZhang \n Bug Fixes\n cli: let a cancelled ACP turn's tools stop before the next prompt on the kernel ( #18977 ) by @qqqys \n web-shell: stop offering retry for a too-large transcript preview ( #18932 ) by @yiliang114 \n build: re-baseline the document export budget to the merged tree ( #19015 ) by @yiliang114 \n ci: extend visual capture timeout for self-hosted runners ( #18852 ) by @wenshao \n ci: unblock the Managed MySQL gate after the unit-test repair ( #18968 ) by @yiliang114 \n web-shell: keep session history visible and retry failed reads ( #18859 ) by @callmeYe \n core: use the loaded settings path in qc-helper ( #19029 ) by @qqqys \n managed-agent: Harden Pull claim checks and locking for mixed Harness versions ( #19001 ) by @doudouOUC \n managed-agent: skip Runtime warm for unbound text Sessions ( #19055 ) by @doudouOUC \n managed-agent: harden shared Harness contract overlap, retry, and logging ( #19059 ) by @doudouOUC \n core: use the registered edit tool name in the qc-helper skill ( #19021 ) by @qqqys \n channels: say which limit rotated the session and that a reply is coming ( #19014 ) by @qqqys \n cli: allow collapsing expanded tool details ( #11837 ) by @DragonnZhang \n core: report zero lines when a read reaches EOF ( #19048 ) by @DragonnZhang \n core: flag clipped text in nested tool results ( #19045 ) by @DragonnZhang \n core: flag persisted MCP previews in nested tool results ( #19046 ) by @DragonnZhang \n core: flag images dropped from nested tool results ( #19047 ) by @DragonnZhang \n managed-agent: harden multi-replica Helm chart TLS guards and tests ( #19054 ) by @doudouOUC \n serve: Wait for local capabilities before starting Hosted Harness work polls ( #19064 ) by @doudouOUC \n core: recover files created during directory watch registration ( #18885 ) by @yiliang114 \n serve: preserve parked results and stop the full takeover batch ( #18883 ) by @yiliang114 \n managed-agent: Run remaining concurrent Session writes at READ COMMITTED and retry deadlock victims ( #19074 ) by @doudouOUC \n ci: assign HostedAcpIT to the Workspace failsafe shard ( #19089 ) by @qqqys \n core: key project memory by an injective path hash ( #18754 ) by @yiliang114 \n managed-agent: support unattached holder event push and evict stale attachment cache ( #19076 ) by @doudouOUC \n ci: isolate fork review model credentials ( #18470 ) by @yiliang114 \n serve: address hosted observation and verification follow-ups ( #18884 ) by @yiliang114 \n web-shell: reclaim keyboard-room for the mobile slash menu ( #19032 ) by @wenshao \n core: default Responses tool media to user-turn and honor DashScope proxy dialect ( #18747 ) by @yiliang114 \n ci: harden verify lane env allowlists, /tmp isolation, and proxy staging ( #18863 ) by @wenshao \n web-shell: configure turn navigation when requestAnimationFrame is missing ( #19073 ) by @qqqys \n unblock main's unit lanes (duplicate Hosted shard entry, stale Code Mode exposure test) ( #19128 ) by @yiliang114 \n Performance\n lint: adopt Oxlint dual-track with ESLint concurrency ( #18991 ) by @yiliang114 \n managed-agent: reduce redundant SQL locks and Java pinning (batch 1) ( #19102 ) by @doudouOUC \n managed-agent: move OSS I/O off DB locks and cut publication/GC contention (batch 2) ( #19103 ) by @doudouOUC \n managed-agent: downgrade read locks to FOR SHARE, defer stream locks, and convert CAS paths (batch 3) ( #19104 ) by @doudouOUC \n Documentation\n providers: document Straitly under OpenAI-compatible providers ( #18193 ) by @HashimSyedUBC \n governance: restrict official provider docs to vetted providers and remove non-Tier-1 relays ( #19071 ) by @yiliang114 \n drop the unused provider anchor that broke the contributor-guide guard ( #19092 ) by @yiliang114 \n design: mark Web Shell PR attention signals as implemented ( #19066 ) by @wenshao \n managed-agent: clarify proof required to retire a binding ( #19120 ) by @Barzabel \n export: make HTML renderer size verification reproducible ( #19125 ) by @Barzabel \n design: record the overload diagnostics merge commit and its tracking issue ( #19111 ) by @wenshao \n Internal Changes\n ci: align SDK and export gates and avoid duplicate Serve A/B builds ( #18880 ) by @yiliang114 \n test(feishu): consolidate inbound-file coverage and pin scoped rollback ( #15518 ) by @jabrailkhalil \n ci: Parallelize Managed Agent Java validation ( #19053 ) by @doudouOUC \n test(cli): run headless unit tests on the shared agent loop ( #19061 ) by @qqqys \n test: prune redundant coverage and partition slow suites ( #18992 ) by @yiliang114 \n ci(sdk-java): Run Java CI on JDK 21 only ( #19085 ) by @doudouOUC \n test(serve): Pin Broker observation window and foreground Shell timeout slack ( #19081 ) by @iterationjia \n ci(verify): align publish-verify comment layout with local /verify-pr --publish ( #18912 ) by @wenshao \n chore(cli): remove dead files and enforce eslint allowlist freshness ( #19026 ) by @wenshao \n ci(triage): fail the triage job when a successful run leaves no drafts ( #18920 ) by @wenshao \n chore(repo): add TypeScript production file-size ratchet ( #19027 ) by @wenshao \n chore(repo): refresh TS file-size ratchet baseline to main 56ec5c0 ( #19138 ) by @wenshao \n New Contributors\n @HashimSyedUBC made their first contribution in #18193 \n @iterationjia made their first contribution in #19081 \n Full Changelog : v0.29.3...v0.29.4",
+      "four_elements": {
+        "pain_point": "① 这是一份面向工程部署与开发体验的软件版本更新说明（包含 85 个 PR），而非算法论文。旧版托管代理（Managed Agent）依赖推送调度与粘性会话，在多副本扩容时易受数据库锁争用、Java 虚拟线程阻塞和重复清理任务拖累；同时，嵌套工具或大型 MCP 输出被截断、图片被丢弃时缺少显式截断标记，容易导致上层脚本误将残缺结果当完整输出处理。",
+        "mechanism": "② 核心工程改动分四条线：其一，安全与部署层在内部监听器加入原生 TLS 与可选双向 TLS、证书热轮换及失败关闭校验（#19009），并用 Helm 将控制平面与 Hosted Harness 拆分为可独立扩缩的部署（#19031）；其二，调度与并发层彻底移除旧推送调度与直连 HTTP 模式，统一为纯拉取（Pull）调度（#18948），让 ACP v1 摆脱粘性会话及 Redis/RocketMQ 强依赖，改用共享 SQL 数据库时间租约协调多副本（#18955、#19022），并通过 MySQL READ COMMITTED 隔离、有限死锁重试、将对象存储 I/O 与 SHA-256 校验移出数据库锁以及读检查降级为共享锁来降低争用（#19074、#19102-#19104）；其三，运行时与工具完整性层默认启用 event-bus 内核（#19012），支持命令/HTTP 钩子失败时阻断执行（#18975），并为 10 万字符截断、持久化预览和丢图场景统一补齐 truncated: true 信号（#19045-#19047）；其四，交互层补齐 Web Shell 任务建议、PR 状态徽章、并行 Rust 会话目录扫描（#19011）及最多 16 通道定时投递（#18855）。",
+        "experiments_summary": "③ 本条目为工程发布日志，不包含任何机器学习基准测试或定量性能对比数据。文中提及的数据库锁优化、Java 虚拟线程去固定、Rust 并行目录扫描与双轨代码检查均未给出吞吐量、延迟分位数、并发规模或对照基线数字，模型规模、GPU 配置与随机种子均未单列。",
+        "repro_and_reference": "④ 面向使用 Qwen Code / Managed Agent 的工程团队具备直接升级参考价值，对纯算法研究者无需复现。部署完整多副本托管架构需具备 Kubernetes（Helm）、MySQL 及 JDK 21 环境；所给材料仅含 PR 编号与变更摘要，未附带直接的仓库链接或性能压测脚本。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（仅在 #19084 提及内置系统提示词要求 Qwen4 Max 使用具体平实的语言，未提供参数量）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "工程基建加固版本",
+        "verdict_reason": "这是一次以多副本高可用、数据库并发调优和工具链鲁棒性为核心的 85-PR 工程迭代，不含算法创新或定量评测；仅建议正在部署或二次开发 Qwen Code / Managed Agent 的工程人员按需研读，算法研究者可跳过。",
+        "critique_points": [
+          "去粘性会话与移除 Redis/RocketMQ 后，多副本协调全部压向共享 MySQL 租约与 READ COMMITTED 死锁重试（#18955、#19022、#19074）；在高并发副本扩容、主从切换或数据库时钟抖动下，租约余量与重试上限是否会引发活锁或重复认领缺少压测与故障注入证据。此外，文首宣称“无已知破坏性变更”，但 #18948 移除了旧推送调度与直连 HTTP 模式、#19063 对传入监听参数的拉取工作节点直接启动失败，存量部署升级时实际存在兼容性风险。",
+          "多项变更宣称提升并发与响应速度（如 #19102-#19104 削减 SQL 锁与虚拟线程固定、#19011 引入 Rust 并行目录扫描、#18991 双轨 Lint），但全程未报告任何优化前后的 QPS、P95/P99 延迟或负载配置；且 #18968 明确指出为了解除 CI 阻塞已将可选 SQL 性能测试从门禁名单中豁免，缺乏可核验的量化基线对照。",
+          "作为 85 个 PR 打包的工程版本，唯一涉及模型行为的改动是 #19084（修改系统提示词以约束 Qwen4 Max 输出风格），并未提供受控消融验证该提示词对代码生成或智能体任务通过率的影响；若研究者关注截断标记（#19045-#19047）或阻塞钩子（#18975）对长程智能体错误恢复的实际收益，需自行在统一基准上做开关对照实验。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.4
+    },
+    {
+      "slug": "vlm-infra-qwen-code-desktop-v0-29-5",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "multimodal-base"
+      ],
+      "lab_tags": [
+        "lab-qwen"
+      ],
+      "institution_tags": [
+        "阿里通义 Qwen"
+      ],
+      "title_zh": "阿里通义 Qwen Code 桌面端 v0.29.5 更新日志",
+      "title_en": "Qwen Code Desktop v0.29.5",
+      "one_line_pain": "针对桌面端多副本托管调度延迟、长会话检索慢与沙箱隔离不足，集中合入纯拉取调度、Rust并行检索及事件总线内核更新",
+      "metric_badges": [
+        {
+          "text": "v0.29.1至0.29.5汇总",
+          "verified": false,
+          "unverified_numbers": [
+            "0.29"
+          ]
+        },
+        {
+          "text": "Rust加速+纯Pull调度",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "阿里通义 Qwen"
+      ],
+      "published_date": "2026-12-06",
+      "venue_or_source": "阿里通义 Qwen",
+      "url_primary": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.5",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "What's Changed\n fix(ci): route legacy transcript renderer fetches through proxy, npm registry mirror, and verified cache by @wenshao in #18678 \n feat(managed-agent): Expose Session Skills in the public API by @doudouOUC in #18674 \n ci(visuals): route trusted PR captures to the persistent fleet by @wenshao in #18673 \n feat(managed-agent): Store holder requests for pull-held Sessions (P1.2) by @doudouOUC in #18684 \n feat(sdk-java): Let the Hosted Harness client use a supplied HttpClient by @doudouOUC in #18688 \n ci(verify): cancel active automatic verify-pr runs when a PR closes by @wenshao in #18662 \n feat(review): tiered sandbox cutover, CLI capability gate, and external content-allowlist downgrade by @wenshao in #18355 \n test(managed-agent): read the client turn, not the injected permission snapshot by @wenshao in #18670 \n feat(extensions): load AGENTS.md as default extension context by @callmeYe in #18530 \n feat(managed-agent): Connect the P1.2 holder channel end to end by @doudouOUC in #18690 \n fix(permissions): include AGENTS.md in Auto Mode project intent by @callmeYe in #18704 \n fix(ci): isolate /tmp inside review scratch via bwrap on self-hosted runners by @wenshao in #18686 \n ci(triage): bracket the agent transcript so a quoted workflow command stays inert by @wenshao in #18700 \n feat(managed-agent): Make pull-held Turns stream-free (P1.2 step 3a) by @doudouOUC in #18705 \n ci(verify): stop declaring \"no report\" without checking the artifact by @wenshao in #18699 \n feat(managed-agent): Let pollers outside the pool claim pull-held Sessions (P1.2 step 3b) by @doudouOUC in #18708 \n docs: tell fork contributors to clear the merge gate locally by @wenshao in #18653 \n feat(web-shell): let settings hide the PR watches, Goals and Artifacts sidebar entries by @wenshao in #18707 \n fix(hooks): let PreCompact hooks block compaction and steer the summary by @qqqys in #18656 \n feat(mods): let Mods read the environment and settings, and log telemetry by @qqqys in #18654 \n feat(verify-pr): add Web Shell iOS browser boundaries, local recipe, and path-gated WebKit by @wenshao in #18698 \n feat(web-shell): add model defaults to settings by @callmeYe in #18529 \n feat(generated-ui): let a follow-up card revise an earlier one by @qqqys in #18669 \n fix(hooks): continue the turn when a Stop hook returns additionalContext by @qqqys in #18657 \n fix(web-shell): keep draft tags across a shell-mode history round trip by @yiliang114 in #18672 \n fix(managed-agent): Fence holder requests on release by @doudouOUC in #18720 \n fix(web-shell): keyboard-aware mobile dialogs and iOS Add-to-Home-Screen metadata by @wenshao in #18706 \n test(managed-agent): Mount the Harness work routes in the surface gates by @doudouOUC in #18725 \n feat(core): fix Gemini/Vertex long-stream transport and support native multimodal tool outputs by @HaveAnApplePie in #18522 \n feat(core,cli): support OpenAI Responses multimodal/dialects and auto-select Chat Completions audio encoding by @HaveAnApplePie in #18523 \n fix(managed-agent): Resume original external Workspace provision during drain by @doudouOUC in #18728 \n docs(managed-agent): Design Harness pull for Turn dispatch and live signals (P3) by @doudouOUC in #18722 \n feat(verify-pr): mark merge-ready verdicts with ✅ in the published comment by @wenshao in #18712 \n perf(web-shell): defer code highlighting until near the transcript viewport by @callmeYe in #18483 \n perf(hooks): run PreToolUse concurrently for parallel tools by @callmeYe in #18727 \n refactor(web-shell): drop the redundant worktree marker from session rows by @wenshao in #18718 \n fix(ci): limit incremental cleanup to the changed workspace directory by @yiliang114 in #18755 \n fix(managed-agent): Resolve external file sessions across Broker replicas by @doudouOUC in #18751 \n fix(cli): fail daemon start when the daemon dies during runtime startup by @yiliang114 in #18749 \n feat(managed-agent): make new unbound Sessions owner-only [16023 A/2] by @yiliang114 in #17471 \n feat(cli): Cap the Sessions a Hosted Harness claims (P3.1) by @doudouOUC in #18736 \n fix(ci): run Hosted Java E2E lanes on ECS by @yiliang114 in #18726 \n feat(managed-agent): wire external foreground Shell into Broker and Control Plane [17357 B/2] by @yiliang114 in #17474 \n test(qwen): add headless compatibility e2e tests by @sorrycc in #18746 \n feat(managed-agent): Place new Sessions by Harness claim (P3.2) by @doudouOUC in #18737 \n ci(runners): route write-permission fork PRs and trusted lanes to ECS by @wenshao in #18750 \n fix(ci): publish verify screenshots to the bot assets repository by @yiliang114 in #18778 \n fix(managed-agent): Unblock holder-channel negotiation and queue creates on their Session by @doudouOUC in #18783 \n test(managed-agent): Measure push and pull latency on the same load (P3.0) by @doudouOUC in #18797 \n fix(managed-agent): Run user-message queue transactions at READ COMMITTED by @doudouOUC in #18803 \n test(ci): pin the verify-pr-assets publish call that turned main red ( #18778 regression) by @yiliang114 in #18792 \n feat(managed-agent): execute extensions on external Workspace workers by @yiliang114 in #18114 \n fix(managed-packages): release owned preparations after consumption by @yiliang114 in #18129 \n fix(ci): Use cone checkout for PR safety precheck by @yiliang114 in #18810 \n ci: apply the review fixes #18766 dropped at merge by @yiliang114 in #18780 \n feat(serve): move an idle session to another workspace by @qqqys in #18760 \n docs(managed-agent): Design the zero-Push launch for Harness pull (P5) by @doudouOUC in #18819 \n feat(verify-pr): add java, browser, and full microVM rootfs profiles with auto-selection by @wenshao in #18685 \n feat(managed-agent): read the latest binding for a resolved placement by @yiliang114 in #18813 \n fix(web-shell): align the thinking picker with /effort by @callmeYe in #18715 \n fix(managed-agent): settle historical external bindings by @yiliang114 in #18777 \n test(ci): share the zombie-aware reap probe and pin it ( #18750 follow-up) by @yiliang114 in #18785 \n test(managed-agent): Record where recovery stops after a pull holder stalls or drains (P5.0) by @doudouOUC in #18822 \n feat(managed-agent): Wake pull-holder waits from a 50 ms tick (P3.3) by @doudouOUC in #18808 \n fix(managed-agent): allow package management on files-only external workspaces by @yiliang114 in #18815 \n feat(web-shell): allow customizing turn artifact card actions by @callmeYe in #18756 \n fix(core): resolve context windows for same-provider model overrides by @callmeYe in #18304 \n fix(serve): Let a Hosted status read wait out a finished Turn's cleanup by @doudouOUC in #18816 \n feat(managed-agent): Serve a Harness pool without members through polls (P5.1) by @doudouOUC in #18825 \n fix(web-shell): match session hover popover status icons to the list row dots by @wenshao in #18745 \n test(managed-agent): Run the P5.0 experiment on durable local Runtimes by @doudouOUC in #18828 \n perf(core): load extensions once during configuration startup by @callmeYe in #18806 \n feat(i18n): add Arabic support for CLI and Web Shell with RTL layout by @callmeYe in #17437 \n test(generated-ui): credit the first Add saved when the draft commits by @qqqys in #18814 \n fix(web-shell): run the session menu's autofix in that session, in place by @wenshao in #18711 \n feat(qwen): migrate 0.28 settings to Harness format in QwenSettingsService by @luoxuanzao in #18762 \n feat(core): run subagents on the event-bus kernel by default by @qqqys in #18730 \n feat(web-shell): execute /pr directly without queueing during active turns by @wenshao in #18702 \n feat(web-shell): allow collapsing the mobile composer into a floating trigger by @wenshao in #18767 \n fix(verify-pr): unblock macOS vfkit Phase 3 rounds and non-root guest fallback by @wenshao in #18697 \n fix(verify-pr): fix dual-stack dep-gateway fallback, shallow bundles, and guest /dev/fd by @wenshao in #18824 \n feat(web-shell): replace native table title attributes with shared hoverable overflow tooltips by @callmeYe in #18729 \n test(managed-agent): cover content-only rejection and clarify mode scope by @yiliang114 in #18843 \n feat(web-shell): fold consecutive background rounds and improve shell task identity by @wenshao in #18664 \n feat(managed-agent): Claim Sessions for lifecycle operations in pull-only mode (P5.2) by @doudouOUC in #18845 \n fix(managed-agent): refuse close during an active automation model turn by @yiliang114 in #18834 \n fix(web-shell): defer over-budget text attachments to file reads by @callmeYe in #18848 \n feat(qwen): Translate 0.28 root flags and reject 0.28 tool names by @sorrycc in #18811 \n feat(managed-agent): Report Harness claim demand as gauges (P5.5a) by @doudouOUC in #18837 \n feat(managed-agent): Add an ACP v1 conversation pilot by @doudouOUC in #18849 \n feat(web-shell): show usage figures above collapsible boards by @qqqys in #18757 \n feat(web-shell): support session-required Skills menus by @yiliang114 in #18116 \n ci(managed-agent): Deduplicate Runtime Broker tests in the MySQL job by @doudouOUC in #18861 \n fix(managed-agent): finish broker shutdown after a response is recycled by @yiliang114 in #18860 \n feat(web-shell): move a session to another workspace from the session menu by @qqqys in #18835 \n feat(hooks): run command hooks with args in exec form by @qqqys in #18818 \n ci(verify): finish the cancel with force-cancel, and close the receipt it orphans by @wenshao in #18716 \n feat(managed-agent): Shorten recovery after a pull holder stalls or drains (P5.4) by @doudouOUC in #18839 \n fix(ci): preserve Runtime identity in long-answer failover by @yiliang114 in #18679 \n feat(web-shell): make the streaming status line honest and actionable by @wenshao in #18703 \n feat(web-shell): fill Chinese coverage gaps across the UI by @wenshao in #18709 \n feat(managed-agent): derive channel credentials and route pull-only side queries and client files (P5.3) by @doudouOUC in #18870 \n fix(build): align document export budget with merged main by @yiliang114 in #18893 \n fix(managed-agent): Unblock the MySQL CI unit-test phase by @doudouOUC in #18878 \n docs(verify-pr): add generic database verification recipe covering Managed Agent MySQL 8.4 by @wenshao in #18681 \n test(core): cover last prompt invalidation after turn deletion by @Barzabel in #17765 \n feat(kubernetes): Run the reference chart's Harnesses pull-only (P5.5b) by @doudouOUC in #18886 \n test(managed-agent): Add the P5.6 combined launch gate for zero-member pull by @doudouOUC in #18902 \n test(cli): stabilize process table fanout on busy runners by @Barzabel in #18908 \n ci(verify): raise verify to 260 agent minutes under a 405-minute job cap by @wenshao in #18719 \n fix(desktop): guide Rosetta 2 users to the Apple Silicon build by @luoxuanzao in #18415 \n fix(web-shell): keep attachment remove buttons round in embeds by @callmeYe in #18879 \n fix(managed-agent): Enforce pull claim deadline during runtime preparation and complete P5.6 gate cases by @doudouOUC in #18915 \n feat(daemon): add workspace generation options by @callmeYe in #18827 \n ci(release): retry release branch push on GitHub workflow-check timeout by @wenshao in #18910 \n fix(web-shell): restore secondary color groups and delayed picker by @dreamWB in #18713 \n test(ci): align Hosted MySQL fixtures with journal recovery by @yiliang114 in #18836 \n fix(managed-agent): Recover unbound Session creation after deadlocks by @doudouOUC in #18924 \n fix(cli): Drain async Hooks during Hosted Session deletion by @doudouOUC in #18926 \n fix(managed-agent): fit composite tool execution keys in the ledger by @yiliang114 in #18900 \n feat(web-shell): show exec tool source as highlighted JavaScript by @BigDaddy1337 in #18616 \n docs(harness): Note that external contributions are paused by @sorrycc in #18933 \n fix(managed-agent): handle SSE completion after servlet shutdown by @yiliang114 in #18897 \n ci(docker): forward npm mirror and proxy fallback into sandbox builds by @wenshao in #18901 \n test(cli): deflake the bootstrap-window same-origin exception ( #18113 ) by @qwen-code-dev-bot in #18123 \n feat(review): add Linux bwrap fallback backend and two-phase offline install hardening by @wenshao in #18866 \n chore(harness): Sync the Harness packages to 99c928cf15 by @sorrycc in #18940 \n docs(providers): document Morse under OpenAI-compatible providers by @askmorse in #18790 \n test(managed-agent): cover single-failure scan logging by @dancvv in #18862 \n fix(serve): allow extension activation across workspaces during pinned turns by @chiga0 in #18936 \n feat(managed-agent): Prepare packages in pull-only mode through object links by @doudouOUC in #18930 \n refactor(managed-agent): remove Session-create warm by @doudouOUC in #18942 \n feat(qwen): Send an undeclared -m id as is in headless runs by @sorrycc in #18951 \n perf(managed-agent): Batch Hosted Harness message reads by @doudouOUC in #18934 \n test(web-shell): reset CPU throttle before the history-viewport live assertion by @2SinceJuly in #16693 \n feat(qwen): Authenticate from OPENAI_* alone and reject 0.28 tool names in settings by @sorrycc in #18960 \n fix(managed-agent): Run Turn dispatch leases on database time by @doudouOUC in #18953 \n docs(design): create_sub_session across qwen serve daemons by @qqqys in #18964 \n test(qwen): Skip headless e2e cases for compatibility items that are not planned by @sorrycc in #18967 \n feat(subscription): support account image generation and ASR by @liuxuely0626 in #18947 \n feat(web-shell): list Agent Collaboration runs in the composer chip by @yiliang114 in #18786 \n ci: pin release and verification actions to commit SHAs by @yiliang114 in #18846 \n ci: avoid redundant PR validation work by @yiliang114 in #18962 \n fix(managed-agent): reconcile settled command relay rows by @yiliang114 in #18898 \n test(web-shell): stabilize retention, activity and large-file browser cases by @yiliang114 in #18876 \n test: strengthen external extension lane coverage by @yiliang114 in #18954 \n docs(cli): explain synchronized output in Windows Terminal by @2SinceJuly in #16669 \n chore(harness): Sync the Harness packages to 4c704dca62 by @sorrycc in #18978 \n fix(qwen): Check 0.28 tool names in settings the way the kernel matches them by @sorrycc in #18971 \n test(qwen): Pin resuming sessions written by Qwen Code 0.29.2 by @sorrycc in #18980 \n docs(troubleshooting): add workaround for TUI flicker in web-based terminals by @LelandJin in #8867 \n test(web-shell): verify submitted text after composer edits by @Barzabel in #17768 \n test(cli): pin paragraph splitting next to an inline fence marker by @he-yufeng in #13329 \n test(core): pin the CJK guard and word-like count in the Thai follow-up filter by @spped2000 in #16968 \n docs(tools): add SpecStream to the web search MCP services by @Specstreamai in #17333 \n fix(managed-agent): Release external Runtime placement slots on binding retirement by @doudouOUC in #18972 \n test(managed-agent): synchronize cancellation and publication expiry checks by @yiliang114 in #18882 \n fix(managed-agent): admit external foreground Shell across turns by @yiliang114 in #18872 \n fix(managed-agent): Allow lifecycle v2 neverInitialized on zero-activity dedicated bindings by @doudouOUC in #18994 \n fix(core): normalize side-query Gemini baseUrl and promote bare tool media by @yiliang114 in #18748 \n fix(managed-agent): Adopt all external Runtime bindings across Broker replicas by @doudouOUC in #18981 \n test(serve): cover case-only workspace skill opt-ins by @bluefateludi in #18838 \n fix(cli): keep an unclosed fence whole instead of stalling the split by @yiliang114 in #18996 \n test(web-shell): cover host-supplied Plan in simple menus by @Barzabel in #17767 \n perf(managed-agent): Reduce resident memory in Managed Session authority by @doudouOUC in #18979 \n feat(serve): Allow opt-in HTTP work and Session Store origin for Hosted Harness by @doudouOUC in #19002 \n refactor(managed-agent): declare the loop routing once, as data by @wenshao in #18701 \n test(web-shell): cover artifact library access after workspace reload failure by @Barzabel in #17844 \n feat(managed-agent): Support native TLS on the internal listener by @doudouOUC in #19009 \n ci: align SDK and export gates and avoid duplicate Serve A/B builds by @yiliang114 in #18880 \n feat(web-shell): add workspace welcome task suggestions by @callmeYe in #18928 \n fix(cli): let a cancelled ACP turn's tools stop before the next prompt on the kernel by @qqqys in #18977 \n feat(scheduled-tasks): support multiple Channel delivery targets by @jkxiao in #18855 \n feat(serve): list first-turn create_sub_session launches in the composer chip by @qqqys in #18974 \n fix(web-shell): stop offering retry for a too-large transcript preview by @yiliang114 in #18932 \n docs(providers): document Straitly under OpenAI-compatible providers by @HashimSyedUBC in #18193 \n test(feishu): consolidate inbound-file coverage and pin scoped rollback by @jabrailkhalil in #15518 \n feat(generated-ui): apply the setting to running sessions by @qqqys in #18976 \n feat(managed-agent): Unify Hosted Harness on pull scheduling and remove push mode (P6.1-P6.3) by @doudouOUC in #18948 \n feat(hooks): block the action when a hook with onFailure \"block\" fails by @qqqys in #18975 \n feat(web-shell): reference past sessions with @ by @callmeYe in #18939 \n fix(build): re-baseline the document export budget to the merged tree by @yiliang114 in #19015 \n fix(ci): extend visual capture timeout for self-hosted runners by @wenshao in #18852 \n feat(managed-agent): Share Hosted Harness feature contract across replicas in SQL by @doudouOUC in #19022 \n feat(qwen): add product-layer legacy transcript migration for resume compatibility by @luoxuanzao in #18775 \n fix(ci): unblock the Managed MySQL gate after the unit-test repair by @yiliang114 in #18968 \n fix(web-shell): keep session history visible and retry failed reads by @callmeYe in #18859 \n feat(web-shell): support custom left-sidebar entries and main-area views by @callmeYe in #18950 \n feat(managed-agent): separate multi-replica Helm Deployments over internal HTTPS by @doudouOUC in #19031 \n fix(core): use the loaded settings path in qc-helper by @qqqys in #19029 \n fix(managed-agent): Harden Pull claim checks and locking for mixed Harness versions by @doudouOUC in #19001 \n feat(web-shell): add clickable multi-option follow-up suggestion chips by @chiga0 in #18856 \n fix(managed-agent): skip Runtime warm for unbound text Sessions by @doudouOUC in #19055 \n feat(managed-agent): Make ACP v1 stateless across replicas and harden P0 by @doudouOUC in #18955 \n feat(cli): add semantic statusline colors and live footer preview by @DragonnZhang in #16122 \n fix(managed-agent): harden shared Harness contract overlap, retry, and logging by @doudouOUC in #19059 \n fix(core): use the registered edit tool name in the qc-helper skill by @qqqys in #19021 \n fix(channels): say which limit rotated the session and that a reply is coming by @qqqys in #19014 \n fix(cli): allow collapsing expanded tool details by @DragonnZhang in #11837 \n fix(core): report zero lines when a read reaches EOF by @DragonnZhang in #19048 \n feat(core): run ACP sessions on the event-bus kernel by default by @qqqys in #19012 \n feat(serve): let another daemon start sub-sessions with a link grant by @qqqys in #19017 \n fix(core): flag clipped text in nested tool results by @DragonnZhang in #19045 \n fix(core): flag persisted MCP previews in nested tool results by @DragonnZhang in #19046 \n fix(core): flag images dropped from nested tool results by @DragonnZhang in #19047 \n feat(web-shell): surface GitHub PR attention signals on session badges by @wenshao in #18887 \n feat(managed-agent): forward side-query cancel across replicas via persisted claim by @doudouOUC in #19060 \n fix(managed-agent): harden multi-replica Helm chart TLS guards and tests by @doudouOUC in #19054 \n ci: Parallelize Managed Agent Java validation by @doudouOUC in #19053 \n feat(managed-agent): deduplicate cleanup retry and wake proof scans across replicas by @doudouOUC in #19062 \n fix(serve): Wait for local capabilities before starting Hosted Harness work polls by @doudouOUC in #19064 \n test(cli): run headless unit tests on the shared agent loop by @qqqys in #19061 \n test: prune redundant coverage and partition slow suites by @yiliang114 in #18992 \n fix(core): recover files created during directory watch registration by @yiliang114 in #18885 \n fix(serve): preserve parked results and stop the full takeover batch by @yiliang114 in #18883 \n fix(managed-agent): Run remaining concurrent Session writes at READ COMMITTED and retry deadlock victims by @doudouOUC in #19074 \n feat(cli): polish terminal layout and streaming interactions by @DragonnZhang in #17541 \n fix(ci): assign HostedAcpIT to the Workspace failsafe shard by @qqqys in #19089 \n docs(governance): restrict official provider docs to vetted providers and remove non-Tier-1 relays by @yiliang114 in #19071 \n perf(lint): adopt Oxlint dual-track with ESLint concurrency by @yiliang114 in #18991 \n fix(core): key project memory by an injective path hash by @yiliang114 in #18754 \n docs: drop the unused provider anchor that broke the contributor-guide guard by @yiliang114 in #19092 \n ci(sdk-java): Run Java CI on JDK 21 only by @doudouOUC in #19085 \n fix(managed-agent): support unattached holder event push and evict stale attachment cache by @doudouOUC in #19076 \n feat(managed-agent): run pull-mode Hosted Harness without a TCP listener by @doudouOUC in #19063 \n fix(ci): isolate fork review model credentials by @yiliang114 in #18470 \n feat(web-shell): extend custom rail (panelKey, controlled state, overflow), promote Settings, and fix Home hover preview by @dreamWB in #18969 \n test(serve): Pin Broker observation window and foreground Shell timeout slack by @iterationjia in #19081 \n fix(serve): address hosted observation and verification follow-ups by @yiliang114 in #18884 \n ci(verify): align publish-verify comment layout with local /verify-pr --publish by @wenshao in #18912 \n feat(web-shell,serve): add clickable overload diagnostics, slow-route hotspots, and non-blocking autofix watch scans by @wenshao in #18917 \n feat(web-shell): add idle-guarded bulk delete and workspace select-all to sidebar multiselect by @wenshao in #18922 \n feat(core): add Rust dual-track session directory scanner and watched catalog cache by @wenshao in #19011 \n fix(web-shell): reclaim keyboard-room for the mobile slash menu by @wenshao in #19032 \n perf(managed-agent): reduce redundant SQL locks and Java pinning (batch 1) by @doudouOUC in #19102 \n docs(design): mark Web Shell PR attention signals as implemented by @wenshao in #19066 \n feat(core): register autofix_pr tool on demand when bundled autofix-pr skill activates by @wenshao in #19106 \n fix(core): default Responses tool media to user-turn and honor DashScope proxy dialect by @yiliang114 in #18747 \n fix(ci): harden verify lane env allowlists, /tmp isolation, and proxy staging by @wenshao in #18863 \n chore(cli): remove dead files and enforce eslint allowlist freshness by @wenshao in #19026 \n feat(core): discover Code Mode tools inside exec by @DragonnZhang in #19049 \n feat(code-mode): expose composable, typed tool results by @DragonnZhang in #19023 \n feat(core): encourage plain language for Qwen4 Max by @DragonnZhang in #19084 \n perf(managed-agent): move OSS I/O off DB locks and cut publication/GC contention (batch 2) by @doudouOUC in #19103 \n perf(managed-agent): downgrade read locks to FOR SHARE, defer stream locks, and convert CAS paths (batch 3) by @doudouOUC in #19104 \n docs(managed-agent): clarify proof required to retire a binding by @Barzabel in #19120 \n docs(export): make HTML renderer size verification reproducible by @Barzabel in #19125 \n docs(design): record the overload diagnostics merge commit and its tracking issue by @wenshao in #19111 \n ci(triage): fail the triage job when a successful run leaves no drafts by @wenshao in #18920 \n chore(repo): add TypeScript production file-size ratchet by @wenshao in #19027 \n fix(web-shell): configure turn navigation when requestAnimationFrame is missing by @qqqys in #19073 \n fix: unblock main's unit lanes (duplicate Hosted shard entry, stale Code Mode exposure test) by @yiliang114 in #19128 \n chore(repo): refresh TS file-size ratchet baseline to main 56ec5c0 by @wenshao in #19138 \n docs(design): mark Rust session scanner design as implemented by @wenshao in #19117 \n fix(managed-agent): stop activation lease renewal on Hosted Harness work-poll stall by @doudouOUC in #19139 \n perf(managed-agent): harden lock follow-ups and test coverage by @doudouOUC in #19140 \n fix(managed-agent-server): preserve extension package upload 413/5xx status by @yiliang114 in #19112 \n fix(managed-agent): let a draining placement wait instead of a hard 409 by @yiliang114 in #19124 \n ci: add PR cancel-in-progress and narrow specialized workflow paths by @yiliang114 in #19091 \n fix(managed-agent): fix storage lock order IT and trim over-defensive lock checks by @doudouOUC in #19147 \n fix(managed-agent): harden draining placement retryability and warm retries by @doudouOUC in #19144 \n docs(design): define remote session access for delegated work by @yiliang114 in #19004 \n perf(build): adopt TypeScript 7.0.2 native compiler via dual-track alias by @yiliang114 in #19101 \n feat(tools): add a session-scoped JavaScript REPL mode by @DragonnZhang in #18997 \n feat(web-shell): let embedding hosts filter channel setup choices by type by @jkxiao in #19143 \n fix(core): preserve read metadata for normalized empty results ( #19036 ) by @yiliang114 in #19148 \n feat(managed-agent): confine selected Hosted Workspace Shell by @water-in-stone in #18155 \n fix(managed-agent): bound extension source import by caller deadline by @doudouOUC in #19168 \n ci: restore PR lifecycle automation under the Actions event policy by @yiliang114 in #19154 \n chore(scripts): stop generating unused core git-commit.ts by @zhangbububu in #18084 \n fix(ci): gate the ECS runner update on a downloadable tarball by @yiliang114 in #19153 \n feat(web-shell): clarify PR attention icons with legend tooltips and expanded details by @wenshao in #19158 \n feat(managed-agent): support MCP description and discoveryTimeoutMs in extensions by @doudouOUC in #19178 \n fix(ci): repair Hosted Java and cross-platform main failures by @yiliang114 in #19170 \n feat(serve,web-shell): add read-only Host session inspection by @yiliang114 in #19119 \n refactor(core): remove legacy Git workflow instructions by @DragonnZhang in #19187 \n feat(managed-agent): support extension Skill allowedTools with permission policy by @doudouOUC in #19169 \n feat(core): add Rust dual-track cross-session content search by @wenshao in #19167 \n perf(cli): skip Hosted Harness instance counters while accepting work by @doudouOUC in #19191 \n docs(design): record PR #19167 merge commit and tracking issue #19200 by @wenshao in #19201 \n feat(managed-agent): support policy-gated MCP trust in extension packages by @doudouOUC in #19173 \n feat(kubernetes): expose the Harness resident Session limit in the chart by @doudouOUC in #19196 \n refactor(core): simplify workflow and subagent guidance by @DragonnZhang in #19195 \n perf(managed-agent): serialize work-poll claims and bound lifecycle claim guards by @doudouOUC in #19202 \n perf(core): list deferred tool names by default by @DragonnZhang in #19193 \n refactor(core): retire new-app and legacy prompt constraints by @DragonnZhang in #19190 \n feat(managed-agent): support approvalMode for extension subagents by @doudouOUC in #19176 \n perf(managed-agent): keep the Harness work poll open over claims already loading by @doudouOUC in #19194 \n perf(serve,web-shell): batch autofix-pr watch polling and deduplicate shared clones by @wenshao in #19155 \n fix(build): keep Rust helper sources out of the published package by @yiliang114 in #19206 \n fix(managed-agent-server): register HarnessRules in verification test contexts by @yiliang114 in #19204 \n docs(e2e): move hosted shell guide out of root by @yiliang114 in #19189 \n test(managed-agent): stabilize parked handoff and journal restore gates by @yiliang114 in #19212 \n test(managed-agent): wait for release in all parked handoff fixtures by @yiliang114 in #19219 \n test(ci): cover incremental oxlint lane orchestration and fix AGENTS.md lint comment by @yiliang114 in #19213 \n perf(serve): prune ignored subtrees at glob walk time and batch resolution by @wenshao in #19203 \n perf(ci): parallelize the shellcheck lane with bounded xargs -P by @yiliang114 in #19214 \n test(qqbot): check retained text counts on cron retry exits by @bluefateludi in #19210 \n fix(cli): back off worktree retention retries after capture failures by @yiliang114 in #19215 \n test(managed-agent): isolate MySQL user message queue fixtures by @yiliang114 in #19228 \n feat(providers): add MiniMax-M4 to the MiniMax preset by @SaladDay in #19152 \n fix(managed-agent): Use a writable transaction for skill grants by @doudouOUC in #19242 \n perf(cli): skip expired Hosted Harness requests and back off event ingest by @doudouOUC in #19251 \n fix(web-shell): isolate Arabic thresholds, arbitrate the slow-routes table, and pin the untested arms by @wenshao in #19134 \n perf(core): accelerate transcript indexing with multi-threaded Rust pruner and async prefix hashing by @wenshao in #19163 \n fix(managed-agent): adopt Turn admissions whose 202 reply was lost by @doudouOUC in #19233 \n perf(managed-agent): retire ingest-settled prompts without a status probe by @doudouOUC in #19250 \n fix(core): prevent repeated full-command WASM parses on compound heredocs by @wenshao in #18869 \n perf(managed-agent): start the Harness reply deadline at delivery by @doudouOUC in #19270 \n fix(core,web-shell): preserve PR bindings on malformed snapshots and allow /pr recovery by @wenshao in #19197 \n perf(core): commit Hosted model requests without re-parsing them by @doudouOUC in #19274 \n perf(ci): parallelize helper tests and cache full Prettier scans by @yiliang114 in #19241 \n fix(core): harden sub-agent transcript file permissions by @yiliang114 in #19239 \n fix(release): raise the npm package unpacked-size budget to 161 MiB by @yiliang114 in #19240 \n perf(core): commit a Hosted model request again without reading it back by @doudouOUC in #19287 \n feat(verify-pr): add host-orchestrated bwrap backend for trusted-shared-kernel rounds by @wenshao in #18858 \n feat(release): split vendored native binaries into per-platform optional packages by @wenshao in #19268 \n fix(web-shell): keep the collapsed-composer stop FAB quiet on touch by @wenshao in #19288 \n New Contributors\n @HaveAnApplePie made their first contribution in #18522 \n @luoxuanzao made their first contribution in #18762 \n @askmorse made their first contribution in #18790 \n @dancvv made their first contribution in #18862 \n @LelandJin made their first contribution in #8867 \n @Specstreamai made their first contribution in #17333 \n @HashimSyedUBC made their first contribution in #18193 \n @iterationjia made their first contribution in #19081 \n @zhangbububu made their first contribution in #18084 \n @SaladDay made their first contribution in #19152 \n Full Changelog : desktop-v0.29.1...desktop-v0.29.5",
+      "four_elements": {
+        "pain_point": "① 这是 Qwen Code 桌面端从 v0.29.1 到 v0.29.5 的自动生成 PR 合集，属于纯软件工程发布记录，而非机器学习研究论文。该周期集中处理了托管代理（Managed Agent）多副本调度冲突与死锁、大型会话目录与转录检索卡顿、多模态工具返回适配、以及 PR 验证与本地运行的沙箱隔离等工程痛点。",
+        "mechanism": "② 从数百条 PR 标题可归类为五条工程主线：一是托管调度架构迁移，分阶段（P1.2 至 P6.3）移除推送模式并统一为纯拉取（Pull）调度、基于数据库时间的租约、50ms 轮询唤醒与无状态 ACP v1（#18684、#18808、#18948、#18955），并批量削减 MySQL 锁争用与 Java 虚拟线程固定（#19102-#19104）；二是运行时与工具能力，子智能体与 ACP 默认切换至 event-bus 内核（#18730、#19012），新增会话级 JavaScript REPL 工具（#18997）、并发 PreToolUse 钩子（#18727）以及 Gemini/Vertex 与 OpenAI Responses 原生多模态工具输出支持（#18522、#18523）；三是性能与构建加速，引入 Rust 双轨会话目录扫描、跨会话内容检索与多线程转录裁剪（#19011、#19163、#19167），并采用 TypeScript 7.0.2 原生编译器双轨构建（#19101）；四是安全与沙箱，加入分层沙箱、Linux bwrap 隔离与微虚拟机（microVM）验证环境（#18355、#18685、#18858、#18866）；五是桌面端与 Web Shell 交互优化（RTL 阿拉伯语支持、PR 状态徽章、原生二进制按平台拆分打包等）。",
+        "experiments_summary": "③ 原文为逐条 PR 标题列表，未附带任何定量基准分数、吞吐/延迟实测曲线或模型评测数据。尽管列表中包含用于对比推拉延迟的测试 PR（#18797）和故障恢复实验 PR（#18822、#18828），但所给材料未单列任何具体测量数值、硬件规格、模型规模或随机种子。",
+        "repro_and_reference": "④ 仅作为 Qwen Code 桌面端用户的升级参考和工程变更索引，不含学术可复现的方法论或实验脚本。注意 #18933 提及 harness 仓库暂停外部贡献，#19240 将 npm 解包体积预算上调至 161 MiB；所给材料未提供仓库源码链接或安装包地址，工程排查需按 PR 编号回溯原仓库。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（PR 标题提及适配 Qwen4 Max 提示词 #19084 及新增 MiniMax-M4 预设 #19152，均未列参数量）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "桌面端工程迭代汇总",
+        "verdict_reason": "该条目是跨四个小版本（desktop-v0.29.1 至 v0.29.5）的纯 GitHub PR 标题流水账，没有任何算法创新或可核查的定量实验数据；仅适合 Qwen Code 桌面端使用者或运维人员查阅变更，算法研究者无需精读。",
+        "critique_points": [
+          "本周期一次性叠加了推送转纯拉取调度（P1.2–P6.3）、事件总线内核默认化（#18730、#19012）以及 bwrap/microVM 沙箱加固（#18685、#18858）等底层大改，同时日志中频繁出现死锁恢复、租约停续与主干回归修复（#18792、#18924、#19139）；在跨平台非 Linux 宿主机（无 bwrap）或混合版本滚动升级条件下，其边界稳定性无法仅凭 PR 标题验证。",
+          "尽管 #18797 专门设立了同负载推拉延迟测试（P3.0），且多条 perf PR 宣称通过 Rust 并行扫描/检索/裁剪（#19011、#19163、#19167）与 TypeScript 7.0.2 原生编译（#19101）提速，但日志全程未公开任何优化前后的延迟、内存占用或构建耗时数字，反而出现 npm 解包体积预算扩至 161 MiB（#19240），缺少可核验的量化收益成本对比。",
+          "日志将基础设施重构、界面修补、多模态工具接口（#18522、#18523）、会话级 JS REPL（#18997）及系统提示词调整（#19084、#19190、#19195）混杂在同一发版周期内，没有任何受控消融实验；若研究者想验证 JS REPL、并发钩子或多模态工具返回对智能体任务完成率的独立增益，必须在固定模型与统一基准上自行设计对照实验。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.35
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-46",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "阿里通义 TypeScript SDK v0.1.46 发布",
+      "title_en": "SDK TypeScript Release v0.1.46",
+      "one_line_takeaway": "通义TypeScript软件开发工具包例行版本发布，仅同步捆绑最新命令行工具。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.46",
+      "published_date": "2026-12-06",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-openai-perplexity-shows-a-trend-break-but",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "困惑度趋势断裂与智能体能力基准背离的成因分析",
+      "title_en": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
+      "one_line_takeaway": "分析困惑度趋势断裂与智能体能力指标背离的原因，指出模型多输出令牌利用差异。",
+      "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+      "published_date": "2026-12-05",
+      "venue_or_source": "METR",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-fine-tuning-trl-supports-sft-dpo-grpo-and",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "TRL 框架新增支持新架构 SFT 与 GRPO 等微调",
+      "title_en": "Fine-tuning : TRL supports SFT, DPO, GRPO and distillation for the new architecture ( TRL )",
+      "one_line_takeaway": "微调框架已率先支持新架构的监督微调、直接偏好优化、群组相对策略优化与蒸馏。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=14",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-a-linked-alibaba-qwen-announcement-claims",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B-A3B 性能声称超越更大规模稠密模型",
+      "title_en": "A linked Alibaba Qwen announcement claims Qwen4-35B-A3B   outperforms dense Qwen3",
+      "one_line_takeaway": "官方声称新混合专家模型以约三分之一参数规模超越或持平更大规模的稠密基线。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=90",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-toward-a-science-of-rl-dynamics",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Toward a science of RL dynamics",
+      "title_en": "Toward a science of RL dynamics",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Alignment Forum）",
+      "url": "https://www.alignmentforum.org/posts/TEZthBYD3Qimmb6SK/toward-a-science-of-rl-dynamics",
+      "published_date": "2026-12-03",
+      "venue_or_source": "Alignment Forum",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-molmo-3-just-landed-in-transformers-v5-26",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Molmo 3 just landed in 🤗 Transformers v5.26.0.",
+      "title_en": "Molmo 3 just landed in 🤗 Transformers v5.26.0.",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Bluesky AI Researchers）",
+      "url": "https://bsky.app/profile/ai2.bsky.social/post/3n3u6cyudka2o",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Bluesky AI Researchers",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-introducing-molmo-3-a-vision-language-mod",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Introducing Molmo 3: a vision-language model family that adds 3D perception…",
+      "title_en": "Introducing Molmo 3: a vision-language model family that adds 3D perception & grounding to…",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Bluesky AI Researchers）",
+      "url": "https://bsky.app/profile/ai2.bsky.social/post/3n3rojzcmuq2y",
+      "published_date": "2026-12-03",
+      "venue_or_source": "Bluesky AI Researchers",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-joint-statement-from-anthropic-and-openai-on",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Anthropic与OpenAI关于密码学新进展的联合声明",
+      "title_en": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+      "one_line_takeaway": "两家机构联合披露未发布模型测得的密码学弱点并呼吁加速向后量子密码体系迁移。",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Anthropic",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-containing-ai-agents-with-honeytokens",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "利用蜜罐令牌与推理钩子限制AI智能体越权",
+      "title_en": "Containing AI agents with honeytokens",
+      "one_line_takeaway": "结合蜜罐令牌与推理钩子实时检测并阻断智能体越权或沙箱逃逸，具安全参考价值。",
+      "url": "https://www.anthropic.com/research/honeytokens",
+      "published_date": "2026-12-03",
+      "venue_or_source": "Anthropic",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-joint-statement-on-transition-to-post-quantu",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "多方联合呼吁加速向后量子密码标准过渡",
+      "title_en": "Joint statement on transition to post-quantum cryptography",
+      "one_line_takeaway": "多家科技巨头联合声明支持美国加速推进后量子密码标准，与智能体研究相关性低。",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Anthropic",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-artificial-analysis-ranks-qwen4-35b-a3b-b",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Artificial Analysis 榜单中的 Qwen4-35B-A3B 排名",
+      "title_en": "Artificial Analysis Ranks Qwen4-35B-A3B Between Much Larger Models (Activity: 556): The image is",
+      "one_line_takeaway": "第三方评测榜单将新开源混合专家模型排在更大规模闭源与开源模型之间，可供参考。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=94",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-compute-market",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "算力租赁市场动态与键值缓存交换技术简报",
+      "title_en": "Compute market",
+      "one_line_takeaway": "简述算力租赁价格环比回落及键值缓存交换趋势，属行业供应链动态简报。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=69",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-12-gb-variant",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vLLM 新增新模型 12GB 显存量化版本",
+      "title_en": "12 GB variant",
+      "one_line_takeaway": "简讯提及推理引擎已支持新模型的12GB显存量化版本，信息量较为有限。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=16",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-measuring-model-capabilities-for-pacing-the",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "以模型能力指标衡量前沿AI训练节奏",
+      "title_en": "Measuring model capabilities for pacing the frontier",
+      "one_line_takeaway": "探讨预训练损失曲线在衡量前沿模型能力扩展节奏上的优势与实际评估局限。",
+      "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Anthropic",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-finding-logic-bugs-without-general-purpose-b",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "无通用错误预言机条件下的大模型逻辑漏洞挖掘",
+      "title_en": "Finding logic bugs without general-purpose bug oracles",
+      "one_line_takeaway": "实测大模型在不依赖通用错误预言机时寻找代码逻辑漏洞的能力，简单方法反而更优。",
+      "url": "https://www.anthropic.com/research/finding-logic-bugs",
+      "published_date": "2026-12-02",
+      "venue_or_source": "Anthropic",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-a-technical-comparison-was-raised-between",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "社区讨论 Qwen4-35B-A3B 与 Claude 轻量级模型对比",
+      "title_en": "A technical comparison was raised between Qwen4-35B-A3B and Claude Haiku/Sonnet-tier models ",
+      "one_line_takeaway": "社区针对新开源模型与闭源轻量级模型的跑分对比展开讨论，缺乏统一基准实测。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=95",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-04123",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Variable-size Discovery and Representation of Atomic Propositions",
+      "title_en": "Variable-size Discovery and Representation of Atomic Propositions",
+      "one_line_takeaway": "属「GUI 在线/离线 RL / 可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.04123",
+      "published_date": "2026-12-02",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.04123"
+    },
+    {
+      "slug": "fold-gui-rl-2612-02329",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation",
+      "title_en": "PhysGenHOI: Physics-Conditioned Hand-Object Interaction Video Generation",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.02329",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.02329"
+    },
+    {
+      "slug": "fold-gui-rl-2612-05210",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft…",
+      "title_en": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.05210",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.05210"
+    },
+    {
+      "slug": "fold-vlm-infra-ukgovernmentbeis-inspect-ai-v0-3-295",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "inspect_ai v0.3.295 评估框架版本更新",
+      "title_en": "UKGovernmentBEIS/inspect_ai v0.3.295",
+      "one_line_takeaway": "评估框架例行小版本更新，在重试机制中拦截含请求头凭据的日志并引入破坏性变更。",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/releases/tag/0.3.295",
+      "published_date": "2026-12-04",
+      "venue_or_source": "GitHub Release (0.3.295)",
+      "arxiv_id": ""
+    }
+  ]
+}

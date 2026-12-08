@@ -1,0 +1,431 @@
+{
+  "date": "2026-12-08",
+  "weekday_zh": "周二",
+  "generated_at_cst": "2026-12-08 09:21:24 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 1 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 0 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[GUI-RL] 自信地犯错：审计GUI定位验证器的合理性偏差与难负样本重训。"
+  ],
+  "highlights_top3": [
+    "• [GUI-RL] 哈工大深圳 / 浙大：自信地犯错：审计GUI定位验证器的合理性偏差与难负样本重训（AUROC 0.870→0.904）"
+  ],
+  "special_conference_banner": {
+    "slug": "neurips-2026",
+    "name": "NeurIPS 2026",
+    "ccf_grade": "A",
+    "headline": "🎯 NeurIPS 2026 开会与论文集上线窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/neurips-2026.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "gui-rl-2612-07265",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-verifier"
+      ],
+      "lab_tags": [
+        "lab-hitsz-zju"
+      ],
+      "institution_tags": [
+        "哈工大深圳 / 浙大",
+        "Harbin Institute of Technology, Shenzhen, China",
+        "International Research Institute for Artificial Intelligence, Harbin Institute of Technology, Shenzhen, China"
+      ],
+      "title_zh": "自信地犯错：审计GUI定位验证器的合理性偏差与难负样本重训",
+      "title_en": "Confidently Wrong: Auditing Plausibility Bias in GUI Grounding Verifiers",
+      "one_line_pain": "针对GUI定位验证器在相似图标上只看合理性不辨对错的毛病，改用次高注意力峰与跨模型误判做难负样本重训并加门控纠错",
+      "metric_badges": [
+        {
+          "text": "AUROC 0.870→0.904",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "ScreenSpot-Pro +1.83pt",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Muhammad Rashid",
+        "Ilkin Masimov",
+        "Bin Kang"
+      ],
+      "published_date": "2026-12-04",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.07265",
+      "url_pdf": "https://arxiv.org/pdf/2612.07265",
+      "url_arxiv_html": "https://arxiv.org/html/2612.07265",
+      "url_github": "https://github.com/rashid0002/confidently-wrong.",
+      "url_hf": "",
+      "arxiv_id": "2612.07265",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "GUI grounding models map instructions to on-screen coordinates, letting agents operate software directly from pixels. Because an incorrect click can be irreversible, a learned verifier that screens a predicted location before the agent acts has become a common safeguard. We audit this safeguard and find it rests on a flawed assumption: existing grounding verifiers judge plausibility, not correctness. On ScreenSpot-Pro an off-the-shelf verifier accepts 64.7% of plausible-but-incorrect predictions, and for four of five grounders it rejects fewer than half of all wrong clicks. A probe that holds correctness fixed while varying visual plausibility localizes the failure: the verifier separates a correct target from the grounder's own second choice by 15.2 points on text elements but by only 0.9 points on icons. The safeguard fails wherever the right and wrong elements look alike, which is the defining condition of professional software. The defect is installed by supervision, and we remove it: training the same 2B model against plausible-yet-wrong negatives raises held-out AUROC from 0.770 to 0.801 on GUI-AIMA and from 0.870 to 0.904 pooled over five grounders under a leakage-free protocol, recovers the confident errors self-referential signals miss (0.765 against 0.567), and yields +1.83 points through a correctness-gated correction layer. We release code, per-fold splits, and probing protocols at https://github.com/Rashid0002/confidently-wrong.\n[Comment: 16 pages, 8 figures. Accepted to WACV 2027. Code and probing protocols: https://github.com/Rashid0002/confidently-wrong]",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：在专业高分辨率软件界面中，按钮与图标密集且外观高度相似，一次误点往往不可逆。当前主流做法是外挂一个独立验证器（Verifier）在点击前把关，但作者通过控制变量探针发现，现成验证器其实是在判断“像不像一个可点元素（合理性）”而非“点得对不对（正确性）”。在ScreenSpot-Pro上，现成验证器放行了64.7%“看起来合理但实际错误”的预测，在5个定位器中有4个连一半的错点都拦不住；尤其在图标上，正确目标与定位器次高候选的接受率差距坍缩到仅0.9个百分点（文本元素为15.2个百分点），且定位器自身高置信度犯错时，基于自身不确定性的自检信号（如缩放一致性）几乎失效。",
+        "mechanism": "② 具体方法机制：作者指出偏差源于常规训练负样本过于简单（随机点或明显无关区域，导致“错”与“不合理”强绑定），因此不改模型结构与2B参数规模，分三步重构监督与决策链路：（1）似是而非的对抗难负样本挖掘：取真实框中心作正样本，专门收集两类高困惑错点作负样本——定位器自身注意力图的次高局部峰值（最难负样本），以及跨不同定位器产生的误判点（打破单一模型偏置），同时剔除原验证器本就能拒识约一半的邻域扰动样本；（2）同渲染混合训练：负样本与正样本采用完全相同的标记、裁剪与提示词格式，与分层基础数据混合训练，切断“视觉合理性”作为分类捷径的通道；（3）正确性门控纠错层：测试时仅当验证器否决基础定位器的原预测、且明确认可某个替代候选时才执行覆写，将判别精度转化为实际点击准确率。",
+        "experiments_summary": "③ 实验基准数字与对比口径：模型固定为2B参数架构（具体基座家族名称所给材料未单列），采用按截图级别划分的防数据泄漏评测协议（因单张截图对应多个候选点）。核心实测结果包括：（1）GUI-AIMA留出集AUROC从0.770提升至0.801（+0.031）；（2）5个定位器汇总的留出集AUROC从0.870提升至0.904（+0.034）；（3）在定位器最自信的一半预测子集上，本文验证器AUROC达0.765，显著高于已发表的自参考缩放一致性信号的0.567（+0.198）；（4）接入正确性门控纠错层后，在ScreenSpot-Pro上带来+1.83点的绝对准确率提升。原文未在所给片段中单列具体GPU型号、训练耗时、总训练对数（正文片段中该数值缺失）、单定位器拆分明细及随机种子方差。（⚠️ 原文待核数字：0.031、5、0.034、0.198）",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：作者已公开GitHub仓库（Rashid0002/confidently-wrong），声明包含代码、按折划分的数据切分（per-fold splits）及诊断探针协议，论文被WACV 2027接收。由于方法核心是数据构造与2B级小模型重训，不涉及超大模型训练或新架构定制，单机常规消费级/单张高端GPU理论上即可完成2B微调与推理复现；主要复现成本在于需要运行多个基础GUI定位器生成跨模型误判及提取次高注意力峰来构建难负样本集，所给材料未给出端到端数据挖掘与训练的具体卡时开销。",
+        "experiment_rows": [
+          {
+            "benchmark": "ScreenSpot-Pro（诊断探针）",
+            "metric": "似是而非错误预测接受率",
+            "value": "64.7%",
+            "baseline_delta": "",
+            "setup_note": "现成验证器审计结果；5个定位器中有4个的错点拒绝率低于50%，具体样本分母未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "5",
+              "50%"
+            ]
+          },
+          {
+            "benchmark": "ScreenSpot-Pro（控制变量探针）",
+            "metric": "正确目标与次选候选接受率差",
+            "value": "文本 15.2 pt / 图标 0.9 pt",
+            "baseline_delta": "",
+            "setup_note": "固定正确性、改变视觉合理性，对比正确目标与定位器自身第二选择；分母样本数未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "GUI-AIMA",
+            "metric": "Held-out AUROC",
+            "value": "0.801",
+            "baseline_delta": "+0.031 (vs 0.770)",
+            "setup_note": "固定2B同架构重训，防截图泄漏划分；样本分母、算力与种子波动未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.031"
+            ]
+          },
+          {
+            "benchmark": "5个定位器汇总（Pooled）",
+            "metric": "Held-out AUROC",
+            "value": "0.904",
+            "baseline_delta": "+0.034 (vs 0.870)",
+            "setup_note": "5个定位器汇总、按截图级防泄漏划分；各定位器权重占比及总样本分母未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.034",
+              "5"
+            ]
+          },
+          {
+            "benchmark": "高置信度预测子集（最自信的50%）",
+            "metric": "AUROC",
+            "value": "0.765",
+            "baseline_delta": "+0.198 (vs 0.567)",
+            "setup_note": "对比已发表的缩放一致性自参考信号；具体来源基准与样本量所给材料未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.198"
+            ]
+          },
+          {
+            "benchmark": "ScreenSpot-Pro（纠错层）",
+            "metric": "定位准确率增益",
+            "value": "+1.83 points",
+            "baseline_delta": "+1.83 points",
+            "setup_note": "正确性门控策略覆写基础预测；未单列基础准确率绝对值、任务/点击分母及推理耗时",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "2B参数量级验证器架构（具体基座模型名称原文所给片段未单列）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料提及公开按折划分（per-fold splits），但具体折数、随机种子数及方差波动所给材料未单列",
+        "verdict_label": "诊断精准且修补务实",
+        "verdict_reason": "用控制变量探针精准定位了GUI验证器在相似图标上从15.2点坍缩至0.9点的合理性捷径缺陷，并在不扩参前提下通过难负样本重训将5模型汇总AUROC从0.870提至0.904、高置信错点检测从0.567提至0.765，对做GUI验证器与奖励模型的研究者具有直接参考价值。",
+        "critique_points": [
+          "核心假设失效边界与泛化证据：该方法依赖“次高注意力峰”和“跨定位器误判”覆盖真实难负样本，但在面对未见过的专业软件视觉风格、新型定位器架构的未知偏置，或指令本身存在语义歧义而非视觉相似时，现有难负样本分布未必能泛化；此外训练中直接排除了邻域微扰负样本（理由是基线已拒识约半数），这在密集小图标场景下可能遗留另一半高危微扰漏洞，需补充跨软件域与微扰鲁棒性评测。",
+          "基线公平性与实验口径隐患：虽然论文在固定2B架构与截图级防泄漏划分下做了对照，但所给材料缺失总训练对数、多定位器挖掘难负样本的额外算力预算、折数与随机种子方差；ScreenSpot-Pro端到端+1.83点的绝对增益幅度较温和，在未公开基线绝对值、门控阈值调参成本及5个定位器在汇总AUROC（0.904）中各自样本占比的情况下，难以完全排除阈值敏感性或单一模型主导分母的影响。",
+          "控制变量后的新意独立识别：零样本对照与“同数据+常规负样本”对照较好地证明了问题出在监督信号而非参数量，但所给材料未呈现“次高注意力峰”与“跨定位器误判”两类难负样本的独立消融，也未在严格等量训练对数下区分“总数据量增加”与“负样本难度提升”的各自贡献，仍需补充等预算消融实验确认门控层及各负样本源的净收益。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 10.1
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-gui-rl-2612-07418",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PACE：面向GUI智能体KV缓存压缩的动作关键证据预测",
+      "title_en": "PACE: Predicting Action-Critical Evidence for KV Cache Compression in GUI Agents",
+      "one_line_takeaway": "针对GUI智能体高分辨率截图长历史痛点，预测动作关键视觉证据实现KV缓存压缩。",
+      "url": "https://arxiv.org/abs/2612.07418",
+      "published_date": "2026-12-04",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.07418"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-07247",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "基于场景图推理的神经符号分布外检测",
+      "title_en": "Neuro-Symbolic Out-of-Distribution Detection via Scene Graph Reasoning",
+      "one_line_takeaway": "结合场景图推理构建神经符号OOD检测器，提升开放世界异常判别的可解释性。",
+      "url": "https://arxiv.org/abs/2612.07247",
+      "published_date": "2026-12-04",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.07247"
+    },
+    {
+      "slug": "fold-gui-rl-2612-07780",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "当AI智能体失效：面向非视觉交互的计算机使用智能体评估",
+      "title_en": "When AI Agents Fall Short: Evaluating Computer-Use Agents for Nonvisual Interaction",
+      "one_line_takeaway": "聚焦无障碍非视觉交互场景，指出当前计算机智能体评测忽视可访问性短板。",
+      "url": "https://arxiv.org/abs/2612.07780",
+      "published_date": "2026-12-04",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.07780"
+    },
+    {
+      "slug": "fold-gui-rl-2612-07560",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "基于反事实轨迹回放学习独立的智能体修复器",
+      "title_en": "Learning an Independent Repair Agent from Counterfactual Rollouts",
+      "one_line_takeaway": "利用反事实轨迹训练独立修复智能体，解耦长程任务执行与错误恢复以抑制级联失误。",
+      "url": "https://arxiv.org/abs/2612.07560",
+      "published_date": "2026-12-04",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.07560"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-05783",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
+      "title_en": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
+      "one_line_takeaway": "属「RL 训练与并发调度框架 / 多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.05783",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.05783"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-07271",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents",
+      "title_en": "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 69.1%, 46.7%）",
+      "url": "https://arxiv.org/abs/2612.07271",
+      "published_date": "2026-12-04",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.07271"
+    },
+    {
+      "slug": "fold-vlm-infra-langbot-app-langbot-production-grade-plat",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "langbot-app/LangBot: Production-grade platform for building agentic IM bots…",
+      "title_en": "langbot-app/LangBot: Production-grade platform for building agentic IM bots - 生产级多平台智能机器人开发平台/ Agent、知识库编排、插件",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/langbot-app/LangBot",
+      "published_date": "2026-12-08",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-microsoft-graphrag-a-modular-graph-based-ret",
+      "section": "opensource",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "microsoft/graphrag: A modular graph-based Retrieval-Augmented Generation…",
+      "title_en": "microsoft/graphrag: A modular graph-based Retrieval-Augmented Generation (RAG) system",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/microsoft/graphrag",
+      "published_date": "2026-12-08",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-06392",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "title_en": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.06392",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.06392"
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-a3b-is-released-activity-1436-t",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B-A3B正式发布：3B激活参数与1M上下文MoE",
+      "title_en": "Qwen4 35B-A3B is released! (Activity: 1436): The image is a promotional technical infographic fo",
+      "one_line_takeaway": "重要开源MoE版本发布，仅3B激活参数支持1M上下文并宣称18GB内存即可本地运行。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=112",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-molmo-3-is-now-on-papers-with-code",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Molmo 3 is now on Papers with Code.",
+      "title_en": "Molmo 3 is now on Papers with Code.",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Bluesky AI Researchers）",
+      "url": "https://bsky.app/profile/ai2.bsky.social/post/3n43qi7hn6s25",
+      "published_date": "2026-12-07",
+      "venue_or_source": "Bluesky AI Researchers",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-07395",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at…",
+      "title_en": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.07395",
+      "published_date": "2026-12-04",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.07395"
+    },
+    {
+      "slug": "fold-vlm-infra-the-same-user-reported-long-context-and-b",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "RTX 3090本地Strata后端运行Qwen4-35B-A3B长上下文细节",
+      "title_en": "The same user reported long-context and backend implementation details for running Qwen4-35B-A3B",
+      "one_line_takeaway": "实测3090常驻6816/10240专家跑262K上下文，解码达111-186 tok/s，具部署参考价值。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=93",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-06252",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code…",
+      "title_en": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 34.5%, 98.0%）",
+      "url": "https://arxiv.org/abs/2612.06252",
+      "published_date": "2026-12-03",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.06252"
+    },
+    {
+      "slug": "fold-gui-rl-2612-06945",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended…",
+      "title_en": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+      "one_line_takeaway": "属「可验证环境与轨迹合成 / GUI 攻防与控制安全」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 21%, 75%）",
+      "url": "https://arxiv.org/abs/2612.06945",
+      "published_date": "2026-12-04",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.06945"
+    },
+    {
+      "slug": "fold-gui-rl-2612-07628",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "title_en": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "one_line_takeaway": "属「GUI 在线/离线 RL / 可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 31%, 91%）",
+      "url": "https://arxiv.org/abs/2612.07628",
+      "published_date": "2026-12-04",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.07628"
+    },
+    {
+      "slug": "fold-vlm-infra-ascend-serving",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "华为昇腾950DT单芯推理吞吐达1589 tok/s对标GB300",
+      "title_en": "Ascend serving",
+      "one_line_takeaway": "MiniMax披露昇腾950DT在低HBM与算力条件下推理速率比肩GB300，具备重要异构算力信号。",
+      "url": "https://x.com/kimmonismus/status/2128509154583015544",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-the-llm-cli-tool-with-reasoning-openai-en",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "LLM CLI工具更新：支持推理模型与Datasette集成",
+      "title_en": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+      "one_line_takeaway": "介绍个人CLI工具适配推理模型及OpenAI端点与Datasette生态集成，属轻量工程工具分享。",
+      "url": "https://simonwillison.net/2026/Dec/7/llm/",
+      "published_date": "2026-12-07",
+      "venue_or_source": "Simon Willison",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-another-technically-substantive-thread-ch",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "技术解析Strata/Engram如何让56.4B总参数Qwen4低显存运行",
+      "title_en": "Another technically substantive thread challenges the common assumption that Qwen4-35B-A3B requi",
+      "one_line_takeaway": "拆解20.5B Engram表与Strata机制，阐明破除传统24GB+显存门槛的底层推理原理。",
+      "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/?ainews_item=114",
+      "published_date": "2026-12-05",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-non-nvidia-inference",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "AMD 8×MI355X定制解码核运行DeepSeek-V4.1-Flash达1252 tok/s",
+      "title_en": "Non-Nvidia inference",
+      "one_line_takeaway": "Hedra借助定制算子在MI355X实现单请求翻倍于OpenRouter的解码吞吐，非Nvidia生态突破。",
+      "url": "https://x.com/kimmonismus/status/2128567119960764662",
+      "published_date": "2026-12-04",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

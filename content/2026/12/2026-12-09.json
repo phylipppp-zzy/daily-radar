@@ -1,0 +1,978 @@
+{
+  "date": "2026-12-09",
+  "weekday_zh": "周三",
+  "generated_at_cst": "2026-12-09 09:24:20 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 6 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 1 篇、开源与业界前沿 4 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] vLLM v0.35.0：新一代多模态与MoE推理核…；[VLM/RL底座] Qwen4 35B-A3B：原生面向4比特NVFP4 KV缓存训练…。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] vllm-project：vLLM v0.35.0：新一代多模态与MoE推理核、Python 3.14栈及RL热重载大版本（1709次提交/571位贡献者）",
+    "• [VLM/RL底座] Latent Space：Qwen4 35B-A3B：原生面向4比特NVFP4 KV缓存训练的混合架构动态（10层NVFP4 QSA）",
+    "• [GUI-RL] MPI-INF / 东大 / BU：面向计算机操作的动作决策模型（ADM）：特权短前瞻蒸馏与推理/策略复用（OSWorld-Verified 60.1% (+4.4pp)）"
+  ],
+  "special_conference_banner": {
+    "slug": "neurips-2026",
+    "name": "NeurIPS 2026",
+    "ccf_grade": "A",
+    "headline": "🎯 NeurIPS 2026 开会与论文集上线窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/neurips-2026.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-vllm-project-vllm-v0-35-0",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "vllm-project"
+      ],
+      "title_zh": "vLLM v0.35.0：新一代多模态与MoE推理核、Python 3.14栈及RL热重载大版本",
+      "title_en": "vllm-project/vllm v0.35.0",
+      "one_line_pain": "针对新一代大模型推理高延迟与共置强化学习显存切换开销，重构多硬件专核、升级Python3.14栈并补齐RL热重载",
+      "metric_badges": [
+        {
+          "text": "1709次提交/571位贡献者",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "GLM-5.3-Flash +27.0%端到端吞吐",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_and_weights",
+      "openness_label": "代码+权重已开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "vllm-project"
+      ],
+      "published_date": "2026-12-08",
+      "venue_or_source": "GitHub Release (v0.35.0)",
+      "url_primary": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/vllm-project/vllm",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "Apache-2.0 / MIT",
+      "corroborating_sources": [],
+      "abstract_en": "# v0.35.0\r\n## Highlights\r\nThis release features 1709 commits from 571 contributors (193 new)!\r\n* **New models**: Kimi K3.1 Pro is now fully servable across NVIDIA Blackwell and AMD MI355X with specialized decode, DCP, P/D disaggregation, and GQA DSpark drafts (#66037, #66532, #65685, #66027, #68701); Tencent HY4 and HY4 Flash with multimodal support, DFly speculative decoding, and ROCm MI355X enablement (#68296, #68875, #68839, #70300); Thinking Machines Inkling 2 Small (594B-A17B, 1M context, DSpark) and Inkling 2 Mini across Blackwell, Hopper, Ada, Ampere, and Rubin (#67325, #67880, #69028, #69165, #70185); NVIDIA Nemotron Shortcut (text, MTP, vision-language) (#68198) and Nemotron Labs Diffusion 3B/8B (#58387); Liquid AI LFM3-Omni (#65829); MiniCPM5-15B-A2.5B (#69127); IBM Granite Docling (#66581); ShieldGemma 2 for `/classify` (#68447); Base Labs mammoth-1 and elephant-1 (#63114); OmniASR (#69683) and Youtu-LLM (#69689) via the Transformers backend; plus DeepSeek-V4.1 support on A100 (SM80) and H100 (SM90) (#66497).\r\n* **Python 3.14, CUDA 13.2, and ROCm 10.1**: all release Docker images (CUDA, ROCm, XPU, CPU) move from Python 3.12 to Python 3.14 by default (#68457); the default CUDA build moves from CUDA 13.0 to CUDA 13.2.1 with FlashInfer 0.7.6.post1 (#55387, #70075, #71868); and ROCm release images and wheels upgrade to ROCm 10.1 with AITER v0.1.30.post2 and MORI v1.2.4 (#62536, #69442).\r\n* **Major NVIDIA decode and prefill speedups**: GLM-5.3-Flash enables `latency_specialized` by default on GB300 (+27.0% E2E throughput, #63102, #67099), skips unused MTP post-attention rows (+4.2% E2E throughput, #67104), and enables fused all-reduce + mHC + RMSNorm on Hopper (+8.7% E2E throughput, #69001); MiniMax-M3.1-Flash CuTe DSL specialized decode on GB300 (32-33% faster decode step at concurrency 1, #66324); Hopper SM90 MegaMoE for MXFP4 and block-FP8 via DeepGEMM and FlashInfer MoE-EP (#64061, #62603, #64289, #66812); Qwen4Exp Blackwell FP8 QSA (2.63x decode/verify, 1.37-1.42x prefill, -4.4% median TPOT, #66512, #70187, #69735) and `tcgen05` / CuTe DSL hyperconnection kernels (#70160, #70329, #70750); copy-engine PP transport on by default over NVLink (#65896, #66677); and `flashinfer_nvlink_one_sided` all2all on by default on Blackwell and Rubin (+10.5% on Qwen3.5 397B NVFP4 disaggregated serving, #54268).\r\n* **AMD ROCm**: ROCm 10.1 + AITER v0.1.30.post2 + MORI v1.2.4 (#62536, #69442); DeepSeek-V4.1-Flash TP8 `--monokernel` on gfx942 (2.16x faster decode step at c=1, 1.71x at c=4 on 8x MI300X, #67540), fused K2+K1 TP8 launches on MI355X (#65461), AITER MegaMoE with dynamic EPLB (+5.2-6.4% p90 interactivity, #66644, #70258), and per-tensor FP8 KV cache (+12.5% capacity, up to +7.6% throughput, #66036); `mxfp4_mla` KV cache (3.76x tokens per GiB vs BF16, #60321); Kimi-K3 vanilla MonoKernel decode (+46.2% output throughput at c=1 on MI355X, #61498); Muse Spark persistent FlyDSL DSpark draft and Markov sampling monokernels (#65985, #66051); Qwen3.5 eager breakable-graph model on by default (#66320); `ROCM_RDNA_ATTN` (#63383), RDNA4 Octave KV (#67844), and gfx1170/gfx1171 enablement (#65202).\r\n* **Engine core and large-scale serving**: DSpine speculative decoding (#67094), anchor-first DFlash/DFlash2 (#68827), and `prefill_context_kv_only` for P/D prefillers (#65217); configurable `--async-scheduling-depth` (#64145); dual-batch overlap under pure TP (#63483); `/health_generate` readiness endpoint in Python and Rust frontends (#60505, #70361); multiple structured-output backends on one server (#67335); HiSparse extended to GLM-5.3-Flash (3.4-4.8x more concurrent long requests, #61243), HY4 Flash (#69026), QSA (#59209), Hopper FlashInfer SM90 (#61277), and Mooncake host-pool imports (#66502); GDS KV offloading (#66805), async CPU tier init (#66583), Mooncake EP all2all backend (#58375), and cross-engine NVLink/RDMA Engram & PLE pools (#67539, #68684, #68685).\r\n* **Rust frontend and API**: incremental streaming tool-call arguments for DeepSeek DSML, Kimi K3, MiniMax M3, and Muse (#66529, #66530, #66531, #68766, #67021); `/v1/decisions`, `/v1/systemone`, `/generative_scoring`, `/health_generate`, scale-out render routes, and gRPC `Render` / `GrpcLlm` (#70031, #70077, #68612, #70361, #67889, #65994, #65503, #70224); client-executed tool search on `/v1/responses` (#69211); `--renderer-num-workers` defaults to 4 (#69041); and linear-time tool/lexer parsing fixes (#69500, #69636, #69637).\r\n* **Security hardening**: 24 security PRs covering int64 pointer widening in CUDA kernels (#53131), auth middleware `--root-path` bypass fix (#52794), `PyNvVideoCodec >= 2.2.4` FFmpeg CVE fixes (#68991), pre-decode checks for embedding zip archives and video frames (#67316, #67314), per-prompt media preprocessing and tokenization bounds (#69098, #67348, #53473, #68904, #69939), and Sentence Transformers module path containment (#61430).\r\n* **Breaking changes and removals**: Mamba1 models and kernels removed (#68177); `lm-format-enforcer` structured-outputs backend removed (#69564); `--mamba-cache-mode` (#63830), `--log-config-file` / `indexer_tp_shard_min_rows` (#67679), and `--disable-cascade-attn` (#68789) removed; DBRX (#70133), TeleChat2/3 (#67035), TeleFLM (#69929), OpenPangu-VL (#67632), and `JinaEmbeddingsV5Model` (#70800) removed; embedding/lm_head LoRA is now opt-in (#69354); legacy `grpc_server`, `api_server`, `run_batch` (#66688) and the TorchAO quantization backend (#69066) are deprecated for removal in v0.37.0.\r\n## Release Artifacts\r\n### Python Wheels\r\n| Platform | Install |\r\n|---|---|\r\n| PyPI (CUDA 13.2) | `pip install vllm` |\r\n| PyPI (CUDA 13.2, uv) | `uv pip install vllm --torch-backend=auto` |\r\n| ROCm 10.1 (Python 3.14) | `pip install vllm --extra-index-url https://wheels.vllm.ai/rocm/0.35.0/rocm101` |\r\n| XPU | `uv pip install vllm --extra-index-url https://wheels.vllm.ai/0.35.0/xpu --extra-index-url https://download.pytorch.org/whl/xpu --index-strategy unsafe-best-match --find-links https://vllm-project.github.io/vllm-xpu-kernels/whl/vllm-xpu-kernels/` |\r\n### Docker Images\r\n| Platform | Docker Image | Short Alias |\r\n|---|---|---|\r\n| CUDA 13.2 (Default, Python 3.14) | `docker pull vllm/vllm-openai:v0.35.0` | `vllm/vllm:v0.35.0` |\r\n| CUDA 13.2 + AWS EFA | `docker pull vllm/vllm-openai:v0.35.0-efa` | `vllm/vllm:v0.35.0-efa` |\r\n| ROCm 10.1 | `docker pull vllm/vllm-openai-rocm:v0.35.0` | `vllm/vllm:v0.35.0-rocm` / `vllm/vllm-rocm:v0.35.0` |\r\n| CPU | `docker pull vllm/vllm-openai-cpu:v0.35.0` | `vllm/vllm:v0.35.0-cpu` |\r\n| XPU | `docker pull vllm/vllm-openai-xpu:v0.35.0` | `vllm/vllm:v0.35.0-xpu` / `vllm/vllm-xpu:v0.35.0` |\r\n`latest` tags work the same way (e.g. `vllm/vllm:latest`, `vllm/vllm:latest-rocm`, `vllm/vllm-rocm:latest`, `vllm/vllm-xpu:latest`) (#65107).\r\n### Other Artifacts\r\nPre-built release artifacts are available in the **Assets** section at the bottom of this page, including:\r\n- Source distribution tarball\r\n- CUDA 13.2 Python wheels for x86_64 and arm64\r\n- CPU Python wheels for x86_64, arm64, and macOS\r\n- XPU Python wheel for x86_64\r\n## Model Support\r\n* **New models**:\r\n * **Kimi K3.1 Pro** is now servable end-to-end across NVIDIA Blackwell and AMD MI355X: TP8 KV cache and attention support (#66037, #66604), NVIDIA specialized decode and AMD TP8 model updates (#66532), ROCm DCP, P/D for packed hybrid caches, and indexer top-k (#65685), CuTe DSL sparse MLA DCP A2A reduce and ShardQ (#66027), and GQA sliding-window DSpark drafts on the specialized drafter (#68701, #68093).\r\n * **Tencent HY4 and HY4 Flash**: full text and multimodal serving with Flash hybrid attention, latent MoE, Engram, BF16/FP8/MXFP4 loading, Rust frontend integration, and checkpoint-native DFly speculative decoding (#68296, #68875), plus ROCm MI355X enablement (#68839, #70004), pipeline parallelism and DFly with NIXL/Mooncake P/D (#70300), data-parallel multimodal encoder (#69676), metadata-only EPD inputs (#69426), `fp8_ds_mla` on sliding-window layers (#68365), and Hopper native small-head FlashMLA (+36.5% output tok/s on 4x H20-3e, #68321).\r\n * **Thinking Machines Inkling 2 Small and Inkling 2 Mini**: 594B-total / 17B-active MoE (up to 1M context, image+text, bundled DSpark drafter) (#67325) and Inkling 2 Mini (`Inkling2LoopForConditionalGeneration`, including variable-loop research checkpoints) (#69028), expanded to Hopper SM90 (#67880, #68761), Ampere and Ada SM80/SM86/SM89 with opt-in FP8 KV cache (#69165, #70581, #69960), Rubin SM107 (#70185), SM120/SM12x small-M GEMMs (#69021, #69168), and batch-sharded sampling (#70342).\r\n * **NVIDIA Nemotron Shortcut** (text, MTP draft head, image and video inputs) with layer-compact mixed-page-size KV cache and per-position NVFP4 K/V conversion (#68198, #67941, #69738), and **Nemotron Labs Diffusion** 3B/8B with tri-mode masked block diffusion and autoregressive inference (#58387).\r\n * **Liquid AI LFM3-Omni** (#65829), **MiniCPM5-15B-A2.5B** with XML tool-call parsing (#69127, #69128), **IBM Granite Docling** with EAGLE-3/MTP (#66581), **ShieldGemma 2** native `/classify` support (#68447), **Base Labs mammoth-1 / elephant-1** with block-bidirectional mask (#63114), and **OmniASR** (#69683) and **Youtu-LLM** (#69689) via the Transformers backend.\r\n* **DeepSeek-V4 and V4.1**: SM80 (A100) and SM90 (H100) support with CuTe DSL decode kernels (#66497); DSpark draft on the GB300 specialized decode executor (#61869); CuTe DSL mHC boundary for decode batches up to 336 tokens (#66652); CuTe DSL/TMA candidate prefill and decode scoring (#65656); arbitrary pipeline stage partitions (#63106); SP+PP for MegaMoE (#65766, #65947); MXFP4-packed Engram tables (48.5% less storage, #61530); 128-row Engram lookup tiles and cross-engine NVLink/RDMA Engram pools (#66552, #67539, #68685); one-row replay for far prefill chunks (#65524); DeepGEMM runtime JIT warmup (#64827); and PCP image input support (#64435).\r\n* **GLM-5.3 / GLM-5.3-Flash**: `latency_specialized` specialized decode on GB300 TP4 enabled by default (+27.0% E2E throughput, #63102, #67099); unused MTP post-attention rows skipped (+4.2% E2E throughput, #67104); fused all-reduce + mHC + RMSNorm on Hopper (+8.7% E2E throughput, #69001); FP8 KV cache inherited by DFlash draft (790 MiB saved per GPU at TP4, #66292); DeepGEMM BF16 and SM90 block-FP8 MegaMoE (#67040, #66812); FlashInfer mega mHC (#65521) and FlashInfer KDA prefill/decode (#63544, #66884); ShardQ extended to norms and A projections (#66549); LoRA for GLM-5.3-Flash (#56327); and Rust preprocessing required for GLM-5.3-Flash multimodal inputs (#67237).\r\n* **Qwen**: Qwen4Exp (Qwen3.8-Flash-Next) routed experts on DeepGEMM MegaMoE (+12-16% TP1 prefill throughput, #64315); Blackwell FP8 QSA sparse attention (2.63x decode/verify, 1.37-1.42x prefill, -4.4% median TPOT, #66512, #70187, #70349) and FlashInfer QSA prefill (#69735); `tcgen05` and CuTe DSL fused hyperconnection kernels (#70160, #70329, #70750, #66791); SM100/SM103 skinny GEMM plans for Qwen3/3.5/3.6/3.8 (#69736); DP-shared and NVLink/RDMA-shared FP8 PLE tables (#60390, #68684, #62847); Qwen3.5 fused Gemma add-RMSNorm + dynamic per-token FP8 quant (#67393) and SP+PP (#66866); and Qwen4Exp online `lm_head` quantization (#70214).\r\n* **MiniMax-M3 / M3.1, Muse Spark, and Step5**: MiniMax-M3.1-Flash CuTe DSL specialized decode on GB300 (32-33% faster decode step at c=1, #66324), FlashInfer MSA backend for SM90 and SM120/SM121 (#66018), and `BLHNC` layout with NVFP4 KV cache (#66892); Muse Spark online FP8 (`fp8_per_channel`) and NVFP4 (`nvfp4_per_token`) routed experts (#66139, #64552), FP8 KV cache for specialized decode (#67067), and fused DSpark draft norms and Markov sampling (#66764); Step5 opt-in PrimTS attention on Blackwell (#62550, #68129).\r\n* **Multimodal**: opt-in TorchCodec image decoding backend (`torchcodec >= 0.16`, #63369); GPU-side CV-CUDA image/video resize for Nemotron VL (40-50% CPU reduction, #65941); keyframe-aware video sampling in PyNvVideoCodec (#66073); encoder CUDA graphs for Qwen3-Omni / Qwen3-ASR audio tower (#68831), DeepSeek-OCR2 (-20 to -24% latency, #64311), LFM3-VL (#67976), and dots.ocr (#63074); device-side normalization for Qwen2.5-Omni, Qwen3-Omni, Gemma 4 Unified, DeepSeek-V4/V4.1, and LLaVA-OneVision (#66690, #67426, #65724, #57985, #67505); configurable multimodal encoder cache size (#65534); Ling VL video, YaRN, and vision DP (#65848); and FireRedASR2 dynamic batch padding (#69678).\r\n* **Transformers modeling backend**: Omni (audio + image + video) (#60648) and `/v1/audio/transcriptions` (#65735) support; DeepStack vision features (#67312); batch-sharded sampling (#66545); EAGLE-3 aux hidden states with PP (#66546); LoRA on `lm_head` and input embeddings (#66413); fused GLU + down-projection input quant (#66809); ROCm AITER fused shared experts (#67283); output head execution for causal models (#61276); and migrations of Llama (#66547), Qwen2 (#66821), Qwen2-MoE (#66827), Phi3 (#66559), ERNIE 4.5 (#69087), InternLM3 / IQuestCoder / EXAONE 3 / GPT-J (#66416), SarvamMLA / SarvamMoE (#68728), and A.X-K1 (#67277).\r\n## Engine Core\r\n* **Speculative decoding**: DSpine parallel depth-conditioned speculative decoding for Qwen (#67094); anchor-first (`sample_from_anchor`) DFlash/DFlash2 checkpoints (#68827); `prefill_context_kv_only` mode for P/D prefill instances (#65217, #67291); single-stage draft execution under pipeline parallelism (#66063, #66177); tail-only KV backing for DFlash/DSpark sliding-window drafters (#64109); zero-bubble draft token handoff for structured outputs (+3% E2E throughput, #64531); adaptive verification for `FlashInferMLASparseSM90Backend` (#62515); Mamba2 Triton ReplaySSM (#66318); VLM hidden-state extraction (#69064); and fused GDN MTP verify up to 16 tokens (#70253).\r\n* **Scheduling, PP, and DBO**: configurable `--async-scheduling-depth` for Model Runner V2 (#64145); dual-batch overlap under pure tensor parallelism (#63483); PP admission past idle empty steps and backlog-sized prefill microbatches (#68614); different CUDA graph padding across PP stages (#66465); input embeddings, final norms, and LM heads built only on PP stages that use them (#67349); and `FaultToleranceConfig.request_failure_policy=\"recompute\"` to continue unfinished requests after recovery (#50265).\r\n* **Mamba and hybrid prefix caching**: mid-block Mamba resume collapses 3 prefill forward passes into 1 (#66938); decode-crossed Mamba boundary states retained under sparse retention (#67053); superseded Mamba prefix-cache states deprioritized (#69626); and prefill checkpoint export across Triton GDN, KDA, ShortConv, ZAYA1 CCA, Bailing V2.5/V3, Kimi-Linear, and OLMo Hybrid (#65186, #67866, #68106, #68157, #68368, #68673, #68921, #69244, #70664).\r\n* **Startup, observability, and structured outputs**: `/health_generate` generation readiness endpoint (#60505, #70361); startup summary table of selected attention, linear, and MoE backends (#67526); multiple structured-output backends on one server under `backend=auto` (#67335); optional GPU timing and workload snapshots in `--enable-logging-iteration-details` (#61690, #61691); encoder cache events (#67030) and `ECTieringConnector` filesystem tiering (-34.4% replay mean TTFT, +25.8% request throughput, #63294); keeping Dynamo/Inductor off non-compiled startup paths (#69520); and JIT warmup for long-prefill FA4 MLA split-KV, DCP A2A, and eager drafters (#65349).\r\n* **Fast Start (preload daemon)**: opt-in CUDA `vmm_ipc` backend (#68210); daemon-to-daemon weights mirroring (#64641) and FlashInfer compiled cache seeding (#63753); Qwen4Exp private and DP-shared pinned Engram/PLE tables (#69627, #70786); and pre-processed weight cache restarts for compressed-tensors CUTLASS FP8/block-FP8/WNA16 and ModelOpt INT8 (#63673, #63976, #68328, #68176).\r\n* **RL and weight transfer**: direct weight reload enabled by default (`VLLM_RELOAD_MODE=auto`) with online-quantized and LoRA support (#68041, #65802, #68345); unified packed chunk layout for NCCL and IPC transfers (#68043); new `connex` RDMA (#63805) and `sparse_disk` (#69112) weight-transfer backends; extensible KV cache allocator cap lifted/restored cleanly across RL sleep/wake (`release_physical`/`recommit`, #71851); and model-loader sleep/wake/reload lifecycle hooks (#57011).\r\n* **LoRA**: `--max-expert-lora-rank` for separate MoE expert slot ranks (#70286); embedding and `lm_head` LoRA made opt-in via `--lora-enable-vocab-modules` (#69354); worker-local `_TensorLoRARequest` for RL updates (#69229); `--lora-split-k-reduction` for batch invariance (#70197); and LoRA support for GLM-5.3-Flash (#56327) and GTE embedding/rerankers (#68049, #68622).\r\n## Large Scale Serving\r\n* **HiSparse**: GLM-5.3-Flash support (3.4-4.8x more concurrent long requests, #61243); HY4 Flash (#69026) and QSA (#59209) support; Hopper `FLASHINFER_MLA_SPARSE_SM90` support (#61277); P/D imports promoted into GPU pages (#65888) and Mooncake host-pool imports (#66502); shared per-node host pool under multi-node TP (#68747) and single offloaded indexer copy across TP ranks (4x host memory savings at TP4, #68785); and reusing finished requests' GPU copies before evicting cached prefixes (#68820).\r\n* **KV offloading**: GPUDirect Storage (GDS) filesystem KV offloading (#66805); RDMA-capable OBJ tier (#55855); background `async_init` for CPU tier pre-faulting and pinning (#66583); multi-node per-host sharing of replicated MLA KV (#69677) and DeepSeek-V4.1 TP-shared CPU KV (#65373); eliminated 0.5-2 s O(n) heap-compaction scheduler stalls in CPU LRU (#69540); best-effort CPU KV hint retention leases (#70151); `access_mode` (`read|write|readwrite`, #67961); and CPU chunk eviction metrics (#68178).\r\n* **KV connectors and P/D**: NIXL pull transfers from pipeline-parallel prefill stages (#65336) and opt-in Mamba checkpoint backoff (#67064, #71368); inter-step KV transfer completion polling under async scheduling (#69701); Mooncake array-API descriptor submission (#67656), failure detection for lost prefill workers (#65575, #67939), and shared PD/store TransferEngine (#65943); and HF3FS connector enabled on non-CUDA devices (#66969).\r\n* **EP, EPLB, and DP**: new optional `mooncake_ep` all-to-all backend (#58375); async EPLB policy computation moved to a persistent subprocess (+5.37% paired H20 A/B serving throughput, #68606); single-launch expert rebalance copy-back (#66660); heterogeneous EPLB for DeepSeek-V4/V4.1 DSpark drafts (#61395); and Elastic EP fixes for Triton experts and Hopper CuteDSL accuracy after scaling (#71302, #71423).\r\n## Hardware & Performance\r\n* **NVIDIA**: copy-engine zero-SM PP transport on by default over single- and multi-node NVLink (#65896, #66677); `flashinfer_nvlink_one_sided` all2all default on Blackwell and Rubin (+10.5% on Qwen3.5 397B NVFP4, #54268); Hopper SM90 MegaMoE for MXFP4 and block-FP8 via DeepGEMM and FlashInfer MoE-EP (#64061, #62603, #64289, #66812) and default SM90 FlashInfer CuTe-DSL unquantized MoE (#66749); DeepSelect BF16 prefill indexer ranking default on SM100/SM103 (#66352); DiffusionGemma mixed causal/bidirectional TRTLLM-Gen attention default on text-only SM100/SM103 (#62516); fused GDN prefill causal conv1d + post-conv prep (3.0-3.2x kernel at 16-32K, +2.0% E2E prefill, #69135) and faster 16-bit GDN MTP decode (1.3-1.6x kernel, up to +5.3% decode step, #69065); coalesced `TRITON_MLA` decode loads (up to 1.7x kernel, #69029); DP padding-row masking in grouped top-k routing by default (#66799); and Rubin (SM107) NVFP4/MXFP4 `flashinfer_moe_ep_cutedsl` (#65974, #66158) and CUDA 13.5 nightly images (#65765).\r\n* **AMD ROCm**: ROCm 10.1 + AITER v0.1.30.post2 + MORI v1.2.4 (#62536, #69442); DeepSeek-V4.1-Flash TP8 `--monokernel` on gfx942 (2.16x c=1 / 1.71x c=4 on 8x MI300X, #67540), merged K2+K1 TP8 launches on MI355X (#65461), FlyDSL MXFP8 GEMMs/wo_a (#67377), single-launch HIP Mega-MHC (#65992), AITER MegaMoE with dynamic EPLB (#66644, #70258), and per-tensor FP8 KV cache (#66036); `mxfp4_mla` NoPE KV cache (3.76x capacity vs BF16, #60321); Kimi-K3 vanilla MonoKernel decode (+46.2% c=1 on MI355X, #61498); Muse Spark FlyDSL DSpark draft and Markov sampling monokernels (#65985, #66051) plus Ulysses SP (#67380); MiniMax-M3.1 FP4 TP all-gather (-9 to -33% prefill comm, #67039) and UMBP offloading with mono decode (#68646); Qwen3.5 eager breakable-graph model default (#66320) and fused AITER gluon GDN decode (+2.2-3.1% tok/s, #61428); AITER Triton MXFP8 MoE on gfx942 (#61214) and linear on CDNA4 (#64089); FlyDSL split-KV AITER FA decode/verify (#67133); SDMA copy-engine handoff for PP (`--pp-sdma-handoff`, #65658) and SimpleCPUOffload (#65559); MoRIIO WRITE prefix-cache skipping (1,650 to 130 MB/req on MiniMax-M3.1 1P1D, #65822), PP prefill (#64693), DCP decode (#64722), and EC CPU transport (#63674); and RDNA improvements: `ROCM_RDNA_ATTN` (#63383), RDNA4 Octave KV (#67844), gfx1170/gfx1171 support (#65202), gfx1151 W4A16 decode tile fix (up to +44%, #66133), and gfx11 W4A8 MoE decode (#62480).\r\n* **Intel XPU**: `vllm-xpu-kernels` 0.1.18 with MoE weight prepacking (#69826); XPU graph mode (`FULL_AND_PIECEWISE`) across 6 recipes (up to 7.9x single-request decode throughput, #69605); eager Qwen3.5 with fused MoE decode (#64687); `modelopt_mxfp8` quantization (#68858); unquantized and MXFP4 MoE LoRA (#62807, #62631); DSpark batch-sharded sequential sampling (#68598); `FLASH_ATTN_MLA` registration (#64255); all-to-all EP backend for batched MoE (#46871); and SYCL sampling masks (#64231).\r\n* **CPU**: AArch64 native top-k and top-p sampling kernels (#62440); split oversized final attention spans (4.67x throughput at 128 remainder, #66855); DeepSeekV3 routing in x86 int4/int8 MoE experts (#69889); startup warmup for remaining MRV2 sampling kernels removing about 1.5 s first-request TTFT spike (#64522); and preserving user-set `KMP_BLOCKTIME` and `KMP_TPAUSE` (#67726).\r\n## Quantization\r\n* **New formats**: compressed-tensors MXFP6 (`mxfp6-pack-quantized`) (#61666); ModelOpt `INT8_PB_WO` (per-block INT8 weight-only) for linear layers (#65272), routed MoE experts (#66717), and ROCm via 8-bit Triton WNA16 (#67302); and MXFP4-packed Engram tables (#61530).\r\n* **Online quantization and requantization**: `nvfp4_weight_only` for dense linear layers (#67006); lower-peak-memory block-FP8 to MXFP4 requantization (#68171); online NVFP4 to MXFP4 linear conversion (#61620); online `int4_per_group_32` MoE requantization on ROCm gfx942 (#68150) and `int4_per_group_32_asym` `lm_head` quantization (#62708); online per-channel FP8 `lm_head` quantization (#61815, #70214); online quantization support with `--cpu-offload-gb` (#67136); and online FP8/NVFP4 routed experts for Muse Spark (#66139, #64552) and GLM-5.3 attention projections (#64373).\r\n* **Memory, fusion, and safety**: B12X keeps NVFP4 expert scales CSF-compressed on GPU (-2.57 GiB weights, +18.7% KV cache on RTX PRO 6000 Max-Q, #64753); ROCm fused block-Hadamard rotation inside AITER MXFP4 activation quant (recovering 6-12% throughput, #63272); explicit activation-quantization fallback warnings and `VLLM_STRICT_QUANT_SCHEME` (#59460); and fused SiLU-and-mul + group-128 FP8 quant for CUTLASS block-FP8 linear (#69778).\r\n## API & Frontend\r\n* **Rust frontend**: incremental streaming tool-call arguments for DeepSeek DSML (#66529), Kimi K3 (#66530), MiniMax M3 (#66531), and Muse (#68766); Mistral v11+ tool calls (#69601) and mistral reasoning parser (#48013); `/v1/decisions` (#70031), `/v1/systemone` (#70077), `/generative_scoring` (#68612), `/health_generate` (#70361), `/inference/v1/abort_requests` (#67893), and scale-out render routes on the main server (#67889); gRPC `Render` service (`RenderChat`, raw-JSON `Render`) (#65994, #65503) and `GrpcLlm` (#70224); Nemotron VL/Omni multimodal serving (#68808); shared-memory object storage and multimodal cache groundwork (#67902, #68476); DeepSeek-V4 completion `suffix` (#68969) and Responses `additional_tools` (#69019); `--max-num-queued-reqs` / `--max-num-queued-tokens` enforcement (#69640); OffloadingConnector and preemption metrics (#69848, #69862, #69863, #69856); and `--tokens-only`, `--override-generation-config`, `--default-mm-loras`, `--hf-token`, and `--kv-sharing-fast-prefill` parity (#67708, #65915, #67873, #67871, #67872).\r\n* **OpenAI / Responses / Audio / Serving APIs**: client-executed tool search on `/v1/responses` (#69211) and DeepSeek-V4.1 tool search alignment (#68211); incremental Kimi K3 tool-argument streaming in Python (#67021); linear-time incremental lexer and GLM-4.7 / single-pass tool parsing fixes (#69500, #69636, #69637); streaming `diarized_json` segments on `/v1/audio/transcriptions` (#65779); `time_to_first_content_token_ms` in per-request metrics (#56914); S3-backed processed multimodal tensors (`features.kwargs_refs`) on `/inference/v1/generate` (#68477); `--renderer-num-workers` defaulting to 4 for online serving (#69041); `--enable-scale-out` defaulting to `VLLM_SERVER_DEV_MODE` (#66478); and cross-machine snapshot portable attachments (#61544).\r\n## Security\r\n* **Kernel & auth hardening**: widened int32 pointer arithmetic to int64 in CUDA kernels to prevent cross-user data disclosure when `num_tokens * stride` overflows `2^32` (#53131); fixed `--root-path` prefix-matching authentication bypass in `AuthenticationMiddleware` (#52794); relaxed `PyNvVideoCodec` pin to `>=2.2.4` (FFmpeg 9.0.1) resolving CVE-2026-52297, CVE-2026-96611, and CVE-2026-107696 (#68991).\r\n* **Multimodal & archive bounds**: checked uncompressed zip size of client-supplied embedding archives before `torch.load` (#67316); charged sampled video frames to the request budget before decoding (#67314); added per-prompt preprocessing budget `VLLM_MAX_MEDIA_PREPROCESSING_BYTES` (default about 683 MiB, #69098); shared media byte budgets across batched HTTP requests (#68249); defaulted unconfigured Rust multimodal item limits to 999 (#52602) and Qwen3-VL video caps to 32 (#69864); rejected ICNS image inputs before decoding (#68245); bounded synchronous media fetches (#69461) and `torchaudio` resample kernels (#56842); and fell back to eager when encoder CUDA graph replay exceeds capture buffers (#60112).\r\n* **Request & template bounds**: enforced `max_tokenize_tokens` on `/tokenize`, `/detokenize`, and `/v1/messages/count_tokens` (#67348); applied `VLLM_MAX_COMPLETION_PROMPTS` to `/score`, `/rerank`, `/pooling`, `/classify`, and batch chat completions (#53473, #68904); bounded scoring text and Jina ranking preprocessing before tokenization (#69939, #69967); contained Sentence Transformers `modules.json` paths within the model directory (#61430); required native XTML encoding in `kimi_k3` mode (#66257); restricted inline Cohere request templates (#69969); reserved HF tokenizer options in chat requests (#69852); fixed quadratic attribute scans in Muse tool-call extraction (#62345); and stopped Responses validation on the first invalid item (#68907).\r\n## Dependencies\r\n* **CUDA & Python**: Python 3.14 default across Docker images (#68457); CUDA 13.2.1 default build (#55387); `torchvision==0.29.2`, `torchaudio==2.11.1`, `torchcodec>=0.16` (#63369); `flashinfer-python==0.7.6.post1` and `nvidia-cudnn-frontend>=1.33.0` (#67042, #70075, #71868); `humming-kernels==0.1.20` (#68007); `PyNvVideoCodec>=2.2.4` (#68991); updated `DeepGEMM` (#67181, #68017), `FlashMLA` (#67175), `vllm-flash-attn` (#67280), `FlashKDA` (#69787), and `fmha_sm100` (#66669).\r\n* **Core Python**: `transformers >= 5.16.1, < 5.26.0` (CI at 5.25.1, #71120); `compressed-tensors==0.20.1` (#61666); `xgrammar==0.2.9` (#66691); `tensorizer==2.12.1` for Python 3.14 (#66313).\r\n* **ROCm & XPU**: ROCm 10.1 (`torch==2.13.0+rocm10.1.0`), `AITER v0.1.30.post2`, `MORI v1.2.4`, `mooncake-transfer-engine-rocm==0.3.14` (#62536, #69442); Intel XPU `vllm_xpu_kernels==0.1.18` (#69826).\r\n## Build\r\n* All release Docker images (CUDA, ROCm, XPU, CPU) build with Python 3.14 by default, and ROCm `rocm101` wheels are Python 3.14 only (#68457, #70738).\r\n* Default CUDA release builds move from CUDA 13.0.3 to CUDA 13.2.1 (#55387); Rubin nightly images move to CUDA 13.5 (#65765).\r\n* Release images are mirrored to short DockerHub aliases `vllm/vllm`, `vllm/vllm-rocm`, and `vllm/vllm-xpu` alongside `vllm/vllm-openai*` (#65107).\r\n* XPU wheel install instructions now require `--find-links https://vllm-project.github.io/vllm-xpu-kernels/whl/vllm-xpu-kernels/` (#68626).\r\n## Breaking Changes & Deprecations\r\n* **Python 3.14 in Docker images**: all official images now use Python 3.14 instead of 3.12 (#68457); rebuild or update any custom Python 3.12 extensions/site-packages mounted into release containers. ROCm `rocm101` wheels target Python 3.14 only, and ROCm 10.1 removes `rocm-smi_lib` (#62536).\r\n* **Removed models and kernels**: Mamba1 models (`MambaForCausalLM`, `FalconMambaForCausalLM`, `JambaForCausalLM`), `MambaMixer`, the `MAMBA1` attention backend, `selective_scan_fwd`, and the Jamba tool parser are removed (#68177); DBRX (#70133), TeleChat2 and TeleChat3 (#67035), TeleFLM (#69929), OpenPangu-VL (#67632), and `JinaEmbeddingsV5Model` / `--hf-overrides '{\"jina_task\": ...}'` (#70800) are removed.\r\n* **Removed backends, flags, and modes**: the `lm-format-enforcer` structured-outputs backend is removed (#69564); `--mamba-cache-mode` (#63830), `--log-config-file` and `indexer_tp_shard_min_rows` (#67679), and `--disable-cascade-attn` (#68789) are removed; Fast Start IPC `copy` mode is removed (#68388); `TORCH_SDPA` is rejected for decoder attention (#64965); and `phi4_mini_json` tool parser is removed from the Rust frontend (#69598).\r\n* **Deprecations**: legacy `grpc_server`, `api_server`, and `run_batch` entrypoints (removal in v0.37.0; migrate to `vllm serve` / `vllm run_batch`, #66688); the `torchao` quantization backend (removal in v0.37.0, #69066); `CompilationConfig.cudagraph_copy_inputs` (no-op, #69675); and `VLLM_OBJECT_STORAGE_SHM_BUFFER_NAME` (#68900).\r\n* **Behavior & validation changes**:\r\n * Embedding and `lm_head` LoRA wrapping is now opt-in via `--lora-enable-vocab-modules` (#69354).\r\n * GLM-5.3-Flash multimodal inputs now require the Rust preprocessing path (#67237).\r\n * Explicit `--prefix-match-unit` now fails fast at startup if hits would fall back to whole-block matching (#68934).\r\n * `--monokernel` and `additional_config.decode_backend=\"latency_specialized\"` are unified into one switch, and `mono/envs.py` is removed (#67315, #66184).\r\n * Rust frontend fails fast at launch for unsupported multimodal models (#68912), refuses unimplemented env-only settings (#70332), rejects non-object function tool parameters (#70089) and media without prompt placeholders (#70319), caps unconfigured modalities at 999 (#52602) and Qwen3-VL videos at 32 (#69864), and removes `VLLM_XPU_FORCE_N_CONTIG_WEIGHT` on XPU (#67864).\r\n* **New defaults**: GLM-5.3-Flash `latency_specialized` on GB300 (#67099) and fused AR+mHC+RMSNorm on Hopper (#69001); copy-engine PP transport over NVLink (#65896); `flashinfer_nvlink_one_sided` all2all on Blackwell/Rubin (#54268); FlashInfer CuTe-DSL unquantized MoE on Hopper (#66749); DeepSelect BF16 prefill indexer ranking on SM100/SM103 (#66352); DiffusionGemma TRTLLM-Gen attention on text-only SM100/SM103 (#62516); grouped top-k DP padding-row masking (#66799); `--renderer-num-workers` defaults to 4 for online serving (#69041); `--enable-scale-out` defaults to `VLLM_SERVER_DEV_MODE` (#66478); `VLLM_RELOAD_MODE=auto` direct weight reload for RL (#68041); Qwen3.5 eager breakable-graph model on ROCm (#66320); UMBP embedded DRAM watermarks 0.99/0.97 (#67944); and lookahead block hashes as the only EAGLE/MTP prefix-cache mode (#66234).\r\n## New Contributors\r\n* @2arian3 made their first contribution in https://github.com/vllm-project/vllm/pull/66380\r\n* @aarongdeng made their first contribution in https://github.com/vllm-project/vllm/pull/64965\r\n* @aaryamonvikram made their first contribution in https://github.com/vllm-project/vllm/pull/67189\r\n* @Abhayrkhot made their first contribution in https://github.com/vllm-project/vllm/pull/69504\r\n* @Afloat16 made their first contribution in https://github.com/vllm-project/vllm/pull/67479\r\n* @alex7092 made their first contribution in https://github.com/vllm-project/vllm/pull/65039\r\n* @alonh made their first contribution in https://github.com/vllm-project/vllm/pull/67972\r\n* @amd-dlimpus made their first contribution in https://github.com/vllm-project/vllm/pull/60321\r\n* @amd-jrosas made their first contribution in https://github.com/vllm-project/vllm/pull/65711\r\n* @andynoodles made their first contribution in https://github.com/vllm-project/vllm/pull/53207\r\n* @anhtud made their first contribution in https://github.com/vllm-project/vllm/pull/65288\r\n* @ankitgala007 made their first contribution in https://github.com/vllm-project/vllm/pull/68605\r\n* @annekethvij made their first contribution in https://github.com/vllm-project/vllm/pull/68248\r\n* @AntonioAngelino made their first contribution in https://github.com/vllm-project/vllm/pull/60390\r\n* @Ar4ikov made their first contribution in https://github.com/vllm-project/vllm/pull/69165\r\n* @ardecode made their first contribution in https://github.com/vllm-project/vllm/pull/67726\r\n* @ArkVex made their first contribution in https://github.com/vllm-project/vllm/pull/64027\r\n* @Arsh624 made their first contribution in https://github.com/vllm-project/vllm/pull/65029\r\n* @ashwaniag made their first contribution in https://github.com/vllm-project/vllm/pull/68314\r\n* @avifenesh made their first contribution in https://github.com/vllm-project/vllm/pull/70214\r\n* @BachNg311 made their first contribution in https://github.com/vllm-project/vllm/pull/70480\r\n* @Bany-Zhao made their first contribution in https://github.com/vllm-project/vllm/pull/69678\r\n* @Bharath5252 made their first contribution in https://github.com/vllm-project/vllm/pull/63843\r\n* @bilikaz made their first contribution in https://github.com/vllm-project/vllm/pull/58449\r\n* @Caldalis made their first contribution in https://github.com/vllm-project/vllm/pull/68078\r\n* @chatouis made their first contribution in https://github.com/vllm-project/vllm/pull/68348\r\n* @ChengYao-amd made their first contribution in https://github.com/vllm-project/vllm/pull/68836\r\n* @chenyzhang-nvidia made their first contribution in https://github.com/vllm-project/vllm/pull/64306\r\n* @chipsncheese-ie made their first contribution in https://github.com/vllm-project/vllm/pull/68754\r\n* @Chr0mium24 made their first contribution in https://github.com/vllm-project/vllm/pull/66853\r\n* @chuncaohenli made their first contribution in https://github.com/vllm-project/vllm/pull/67744\r\n* @cjluo-nv made their first contribution in https://github.com/vllm-project/vllm/pull/65272\r\n* @ColtenOuO made their first contribution in https://github.com/vllm-project/vllm/pull/67679\r\n* @Cross2pro made their first contribution in https://github.com/vllm-project/vllm/pull/70152\r\n* @crunz-ailab made their first contribution in https://github.com/vllm-project/vllm/pull/67954\r\n* @cyxu0401 made their first contribution in https://github.com/vllm-project/vllm/pull/69127\r\n* @danielquintas8 made their first contribution in https://github.com/vllm-project/vllm/pull/68429\r\n* @darekkreft made their first contribution in https://github.com/vllm-project/vllm/pull/60892\r\n* @darshpatel1052 made their first contribution in https://github.com/vllm-project/vllm/pull/67700\r\n* @davzhuAMD made their first contribution in https://github.com/vllm-project/vllm/pull/65992\r\n* @DeepakG-ai made their first contribution in https://github.com/vllm-project/vllm/pull/63739\r\n* @deepankerk made their first contribution in https://github.com/vllm-project/vllm/pull/68831\r\n* @DeepDriving made their first contribution in https://github.com/vllm-project/vllm/pull/60531\r\n* @devanshi-code18 made their first contribution in https://github.com/vllm-project/vllm/pull/66701\r\n* @dundysm made their first contribution in https://github.com/vllm-project/vllm/pull/67062\r\n* @El-euchidali made their first contribution in https://github.com/vllm-project/vllm/pull/69683\r\n* @Eliaaazzz made their first contribution in https://github.com/vllm-project/vllm/pull/66923\r\n* @evacchi made their first contribution in https://github.com/vllm-project/vllm/pull/48013\r\n* @faresobeid made their first contribution in https://github.com/vllm-project/vllm/pull/62056\r\n* @FED4 made their first contribution in https://github.com/vllm-project/vllm/pull/43638\r\n* @fengshaoyi-amd made their first contribution in https://github.com/vllm-project/vllm/pull/63096\r\n* @francesco-bertolotti made their first contribution in https://github.com/vllm-project/vllm/pull/67212\r\n* @GalMeiromN made their first contribution in https://github.com/vllm-project/vllm/pull/61076\r\n* @ganeshjcs-cohere made their first contribution in https://github.com/vllm-project/vllm/pull/70888\r\n* @Ganto12 made their first contribution in https://github.com/vllm-project/vllm/pull/69446\r\n* @GuoxiangZu made their first contribution in https://github.com/vllm-project/vllm/pull/67150\r\n* @haishuok0525 made their first contribution in https://github.com/vllm-project/vllm/pull/65932\r\n* @HansG89 made their first contribution in https://github.com/vllm-project/vllm/pull/68967\r\n* @Helephants made their first contribution in https://github.com/vllm-project/vllm/pull/63632\r\n* @herotai214 made their first contribution in https://github.com/vllm-project/vllm/pull/66928\r\n* @hivaze made their first contribution in https://github.com/vllm-project/vllm/pull/64335\r\n* @hokwangchoi made their first contribution in https://github.com/vllm-project/vllm/pull/67787\r\n* @hossiendehghan989 made their first contribution in https://github.com/vllm-project/vllm/pull/70459\r\n* @hugoabonizio made their first contribution in https://github.com/vllm-project/vllm/pull/66011\r\n* @hzjane made their first contribution in https://github.com/vllm-project/vllm/pull/64687\r\n* @iharshlalakiya made their first contribution in https://github.com/vllm-project/vllm/pull/55233\r\n* @IlyasMoutawwakil made their first contribution in https://github.com/vllm-project/vllm/pull/69934\r\n* @imthomp made their first contribution in https://github.com/vllm-project/vllm/pull/65931\r\n* @Incheonkirin made their first contribution in https://github.com/vllm-project/vllm/pull/48354\r\n* @IshaGarg1103 made their first contribution in https://github.com/vllm-project/vllm/pull/70646\r\n* @isytwu made their first contribution in https://github.com/vllm-project/vllm/pull/67944\r\n* @ItsM0rty made their first contribution in https://github.com/vllm-project/vllm/pull/67616\r\n* @JackZeng0208 made their first contribution in https://github.com/vllm-project/vllm/pull/70001\r\n* @Jeremiah-HL made their first contribution in https://github.com/vllm-project/vllm/pull/69170\r\n* @jiahansu made their first contribution in https://github.com/vllm-project/vllm/pull/68270\r\n* @jjbuck made their first contribution in https://github.com/vllm-project/vllm/pull/67981\r\n* @jkiczka-nvidia made their first contribution in https://github.com/vllm-project/vllm/pull/70166\r\n* @JonSnow1807 made their first contribution in https://github.com/vllm-project/vllm/pull/67098\r\n* @justincdavis made their first contribution in https://github.com/vllm-project/vllm/pull/66073\r\n* @k50112113 made their first contribution in https://github.com/vllm-project/vllm/pull/63243\r\n* @kainoj made their first contribution in https://github.com/vllm-project/vllm/pull/68103\r\n* @KathanSheth made their first contribution in https://github.com/vllm-project/vllm/pull/69196\r\n* @KeitaW made their first contribution in https://github.com/vllm-project/vllm/pull/64663\r\n* @keneoneth made their first contribution in https://github.com/vllm-project/vllm/pull/54820\r\n* @ketor made their first contribution in https://github.com/vllm-project/vllm/pull/66605\r\n* @Kh4L made their first contribution in https://github.com/vllm-project/vllm/pull/67136\r\n* @KrishnanPrash made their first contribution in https://github.com/vllm-project/vllm/pull/66187\r\n* @li1how made their first contribution in https://github.com/vllm-project/vllm/pull/70837\r\n* @liangjuf made their first contribution in https://github.com/vllm-project/vllm/pull/67282\r\n* @limou102 made their first contribution in https://github.com/vllm-project/vllm/pull/67377\r\n* @linsun12 made their first contribution in https://github.com/vllm-project/vllm/pull/67577\r\n* @LLBeYourself made their first contribution in https://github.com/vllm-project/vllm/pull/63074\r\n* @lnvitesace made their first contribution in https://github.com/vllm-project/vllm/pull/66719\r\n* @LTX129 made their first contribution in https://github.com/vllm-project/vllm/pull/70397\r\n* @Lucas-Fernandes-Martins made their first contribution in https://github.com/vllm-project/vllm/pull/61788\r\n* @lucasliao0403 made their first contribution in https://github.com/vllm-project/vllm/pull/64574\r\n* @lunarwhite made their first contribution in https://github.com/vllm-project/vllm/pull/64403\r\n* @Manifold68575 made their first contribution in https://github.com/vllm-project/vllm/pull/61087\r\n* @maqiao-mq made their first contribution in https://github.com/vllm-project/vllm/pull/61544\r\n* @MarinaMackay made their first contribution in https://github.com/vllm-project/vllm/pull/63967\r\n* @matti-palomaki-amd made their first contribution in https://github.com/vllm-project/vllm/pull/67443\r\n* @MedUnes made their first contribution in https://github.com/vllm-project/vllm/pull/69297\r\n* @mengziheng made their first contribution in https://github.com/vllm-project/vllm/pull/58986\r\n* @mgaruccio made their first contribution in https://github.com/vllm-project/vllm/pull/69186\r\n* @michael-gpu made their first contribution in https://github.com/vllm-project/vllm/pull/61492\r\n* @micyan01 made their first contribution in https://github.com/vllm-project/vllm/pull/62440\r\n* @Miiikuuu made their first contribution in https://github.com/vllm-project/vllm/pull/65894\r\n* @nassarofficial made their first contribution in https://github.com/vllm-project/vllm/pull/66581\r\n* @ninglinLiu made their first contribution in https://github.com/vllm-project/vllm/pull/67346\r\n* @nitsingh2 made their first contribution in https://github.com/vllm-project/vllm/pull/63674\r\n* @nulllt2 made their first contribution in https://github.com/vllm-project/vllm/pull/66390\r\n* @nv-fszarwacki made their first contribution in https://github.com/vllm-project/vllm/pull/69666\r\n* @nvisional made their first contribution in https://github.com/vllm-project/vllm/pull/69048\r\n* @Ondre119 made their first contribution in https://github.com/vllm-project/vllm/pull/67271\r\n* @PCTEJA made their first contribution in https://github.com/vllm-project/vllm/pull/70435\r\n* @peterzhang987723 made their first contribution in https://github.com/vllm-project/vllm/pull/65647\r\n* @pk954061458 made their first contribution in https://github.com/vllm-project/vllm/pull/69226\r\n* @porridgewithraisins made their first contribution in https://github.com/vllm-project/vllm/pull/59564\r\n* @potoior made their first contribution in https://github.com/vllm-project/vllm/pull/63113\r\n* @pranavabbott made their first contribution in https://github.com/vllm-project/vllm/pull/61669\r\n* @psv666 made their first contribution in https://github.com/vllm-project/vllm/pull/66466\r\n* @Pushkal-Gupta made their first contribution in https://github.com/vllm-project/vllm/pull/70493\r\n* @Raghu-dev-pixel made their first contribution in https://github.com/vllm-project/vllm/pull/63592\r\n* @raistefintel made their first contribution in https://github.com/vllm-project/vllm/pull/70836\r\n* @rasyosef made their first contribution in https://github.com/vllm-project/vllm/pull/66323\r\n* @rebel-eunji made their first contribution in https://github.com/vllm-project/vllm/pull/65079\r\n* @Remarkable911 made their first contribution in https://github.com/vllm-project/vllm/pull/68667\r\n* @riceharvest made their first contribution in https://github.com/vllm-project/vllm/pull/61815\r\n* @RichealYoung made their first contribution in https://github.com/vllm-project/vllm/pull/70286\r\n* @rishabhsai made their first contribution in https://github.com/vllm-project/vllm/pull/69285\r\n* @RishiParsai01 made their first contribution in https://github.com/vllm-project/vllm/pull/65182\r\n* @Rocketknight1 made their first contribution in https://github.com/vllm-project/vllm/pull/66156\r\n* @romanbaron made their first contribution in https://github.com/vllm-project/vllm/pull/57011\r\n* @roytman made their first contribution in https://github.com/vllm-project/vllm/pull/66403\r\n* @rudy-07 made their first contribution in https://github.com/vllm-project/vllm/pull/66848\r\n* @rwtarpit made their first contribution in https://github.com/vllm-project/vllm/pull/69029\r\n* @rycerzes made their first contribution in https://github.com/vllm-project/vllm/pull/67210\r\n* @sahirema made their first contribution in https://github.com/vllm-project/vllm/pull/65493\r\n* @sajadn made their first contribution in https://github.com/vllm-project/vllm/pull/58387\r\n* @sansblues made their first contribution in https://github.com/vllm-project/vllm/pull/70068\r\n* @sbangalore made their first contribution in https://github.com/vllm-project/vllm/pull/68737\r\n* @Schnitzel made their first contribution in https://github.com/vllm-project/vllm/pull/64145\r\n* @schopde-nvidia made their first contribution in https://github.com/vllm-project/vllm/pull/59025\r\n* @seansie0830 made their first contribution in https://github.com/vllm-project/vllm/pull/67348\r\n* @searlion made their first contribution in https://github.com/vllm-project/vllm/pull/68944\r\n* @sebfelix made their first contribution in https://github.com/vllm-project/vllm/pull/64550\r\n* @sermorillascarmona-ionos made their first contribution in https://github.com/vllm-project/vllm/pull/68447\r\n* @SeverinVisionary made their first contribution in https://github.com/vllm-project/vllm/pull/61127\r\n* @seyfal made their first contribution in https://github.com/vllm-project/vllm/pull/62964\r\n* @sh4shv4t made their first contribution in https://github.com/vllm-project/vllm/pull/68789\r\n* @shadowmodder made their first contribution in https://github.com/vllm-project/vllm/pull/66473\r\n* @shiv4289 made their first contribution in https://github.com/vllm-project/vllm/pull/65317\r\n* @sid-rp made their first contribution in https://github.com/vllm-project/vllm/pull/68021\r\n* @Sidd065 made their first contribution in https://github.com/vllm-project/vllm/pull/47652\r\n* @spectrometerHBH made their first contribution in https://github.com/vllm-project/vllm/pull/70200\r\n* @spped2000 made their first contribution in https://github.com/vllm-project/vllm/pull/65741\r\n* @SRKRZ23 made their first contribution in https://github.com/vllm-project/vllm/pull/70169\r\n* @suntp made their first contribution in https://github.com/vllm-project/vllm/pull/68969\r\n* @technovelist made their first contribution in https://github.com/vllm-project/vllm/pull/66419\r\n* @theminjunchoi made their first contribution in https://github.com/vllm-project/vllm/pull/65156\r\n* @thickett made their first contribution in https://github.com/vllm-project/vllm/pull/63590\r\n* @TorinLi made their first contribution in https://github.com/vllm-project/vllm/pull/70277\r\n* @Totoro-qaq made their first contribution in https://github.com/vllm-project/vllm/pull/67782\r\n* @tverma-ps made their first contribution in https://github.com/vllm-project/vllm/pull/56192\r\n* @vito-lin-dev made their first contribution in https://github.com/vllm-project/vllm/pull/63580\r\n* @vyomakesh0728 made their first contribution in https://github.com/vllm-project/vllm/pull/69703\r\n* @Wangyuaneee123 made their first contribution in https://github.com/vllm-project/vllm/pull/68600\r\n* @WatchTree-19 made their first contribution in https://github.com/vllm-project/vllm/pull/55474\r\n* @Wen-xuan-Xu made their first contribution in https://github.com/vllm-project/vllm/pull/65771\r\n* @Windfeng8 made their first contribution in https://github.com/vllm-project/vllm/pull/70341\r\n* @wmdi made their first contribution in https://github.com/vllm-project/vllm/pull/65241\r\n* @xiaoshingshing2 made their first contribution in https://github.com/vllm-project/vllm/pull/66593\r\n* @xs1128 made their first contribution in https://github.com/vllm-project/vllm/pull/67505\r\n* @xuanzic made their first contribution in https://github.com/vllm-project/vllm/pull/65263\r\n* @xush6528 made their first contribution in https://github.com/vllm-project/vllm/pull/66139\r\n* @yanyinglin made their first contribution in https://github.com/vllm-project/vllm/pull/63805\r\n* @yarikama made their first contribution in https://github.com/vllm-project/vllm/pull/68857\r\n* @ybgao-nvidia made their first contribution in https://github.com/vllm-project/vllm/pull/59981\r\n* @ydshieh made their first contribution in https://github.com/vllm-project/vllm/pull/70521\r\n* @yeighta made their first contribution in https://github.com/vllm-project/vllm/pull/62847\r\n* @yibol9768-alt made their first contribution in https://github.com/vllm-project/vllm/pull/67469\r\n* @YingxuH made their first contribution in https://github.com/vllm-project/vllm/pull/69613\r\n* @YizhouZ made their first contribution in https://github.com/vllm-project/vllm/pull/65788\r\n* @yousef-cohere made their first contribution in https://github.com/vllm-project/vllm/pull/66891\r\n* @Yunt1 made their first contribution in https://github.com/vllm-project/vllm/pull/66489\r\n* @ZacharyZcR made their first contribution in https://github.com/vllm-project/vllm/pull/55520\r\n* @zaydabash made their first contribution in https://github.com/vllm-project/vllm/pull/54737\r\n* @zengleixin-amd made their first contribution in https://github.com/vllm-project/vllm/pull/65132\r\n* @Zhehao-Hu made their first contribution in https://github.com/vllm-project/vllm/pull/61530\r\n* @zhujun98 made their first contribution in https://github.com/vllm-project/vllm/pull/64872\r\n* @ziruil-re made their first contribution in https://github.com/vllm-project/vllm/pull/56239\r\n* @zsun6 made their first contribution in https://github.com/vllm-project/vllm/pull/57311\r\n* @zzznnn-1 made their first contribution in https://github.com/vllm-project/vllm/pull/66267\r\n## Contributors\r\n@BugenZhao, @AndreasKaratzas, @hmellor, @khluu, @jperezdealgaba, @aoshen02, @gau-nernst, @Thangnguyenvn98, @njhill, @xsxszab, @jeejeelee, @stefankoncarevic, @hlin99, @WoosukKwon, @mgoin, @subhashpolisetti, @Isotr0py, @ZJY0516, @MatthewBonanni, @yewentao256, @JaredforReal, @yma11, @NickLucche, @okorzh-amd, @mispa-ms, @hao-aaron, @chaunceyjiang, @bogdan-petkovic, @zxd1997066, @simon-veitner-redhat, @chaojun-zhang, @gty111, @Juntian777, @esmeetu, @wzhao18, @lucamotz, @fxmarty-amd, @Pb314314, @mjkvaak-amd, @Ronald1995, @kliuae, @josh-schell-amd, @LantaoJin, @waizuichougou, @xaguilar-amd, @mawong-amd, @reidliu41, @aarushjain29, @divakar-amd, @shen-shanshan, @noooop, @UNIDY2002, @faaany, @RyanMa29, @gcanlin, @Etelis, @qianlihuang, @pisceskkk, @afierka-intel, @PerryZhang01, @seungrokj, @sheralskumar, @grYe99, @Jaeyeong-CHOI, @benenzhu, @SherifWaly, @yzong-rh, @vadiklyutiy, @LucasWilkinson, @csahithi, @hickeyma, @umarkovi-amd, @cjackal, @afriedri-amd, @HangruiCao2000, @vgokhale, @yibol9768-alt, @phambinhfin, @yarikama, @taneem-ibrahim, @devanshi-code18, @chenzl25, @nien-hui, @abmfy, @whx-sjtu, @Alex-ai-future, @LeizhenZhang, @stecasta, @JonSnow1807, @vllmellm, @latioswang, @specture724, @vMaroon, @mirza-halilcevic, @danielafrimi, @my-git9, @freyfwt, @louie-tsai, @gc-fu, @amd-sriram, @Alex-Wengg, @djramic, @Fangzhou-Ai, @wjinxu, @2arian3, @zixi-qi, @rasmith, @jamesETsmith, @jhaotingc, @cipheraxat, @Chr0mium24, @albertoperdomo2, @lesj0610, @indivats, @micah-wil, @keneoneth, @avininjamay8, @Dao007forever, @hj-mistral, @suiyoubi, @andakai, @seyfal, @amirfr3, @Liangliang-Ma, @ZhengGong-amd, @anhtra3889, @wangyicong52, @liusy58, @twu3202, @imthomp, @bandham-manikanta, @xinyu-intel, @hungnnvidia, @zufangzhu, @waynehacking8, @matteso1, @johnsonshi, @sbangalore, @YaashuDave, @Johnsonms, @vyomakesh0728, @maithilijoshi20, @isytwu, @QRMM, @johncalesp, @cyxu0401, @Pushkal-Gupta, @sagearc, @amd-lalithnc, @HollowMan6, @michael-gpu, @yannicks1, @ahsan-ca, @mganczarenko, @cjluo-nv, @zyongye, @nliu365, @gordan12, @davidteather, @staryxchen, @Arsh624, @charxwu, @zexplorerhj, @roberteg16, @yaoyaoding, @yifanFengg, @Mazukiri, @lucas-santos-amd, @Baiiiiiiiiii, @lcskrishna, @jzakrzew, @fadara01, @rycerzes, @zohaibm-amd, @azaidy, @ShuoleiWang, @Woolgathererer, @devshah-cohere, @itayalroy, @davzhuAMD, @Victor49152, @xiao-llm, @lishuoshuo-amd, @arpera, @paulpak58, @sfeng33, @samutamm, @tc3oliver, @brandonpelfrey, @Kh4L, @linitra24, @harshaljanjani, @ldkhang1201, @hokwangchoi, @fanxingran, @tgghzyh, @tzielinski-habana, @frida-andersson, @robertgshaw2-redhat, @hugoabonizio, @hshrivastava-droid, @Concurrensee, @tedzhouhk, @positive666, @luyixiao95, @mayuyuace, @ganeshr10, @fuscof-ibm, @weimin023, @jjbuck, @zhenwenqi2024, @k50112113, @yuzhouo7, @tryryry, @herotai214, @mgehre-amd, @pst2154, @deepankerk, @hclsys, @Remarkable911, @effi-ofer, @foraxe, @Ganto12, @Aneureka, @milesial, @AMD-yanfeiwang, @rebel-eunji, @sssqqeer, @aarnphm, @Ankit1478, @gchinora, @yiz-liu, @spped2000, @maralbahari, @R3hankhan123, @hivaze, @big-yellow-duck, @pupeno, @GodRishUniverse, @oonyshch, @fjosw, @lianakoleva, @gokay-ai, @fengshaoyi-amd, @zaydabash, @yassienashrafwasfy, @tverma-ps, @roytman, @theminjunchoi, @AntonioAngelino, @DeepDriving, @lunarwhite, @BaoYunkai, @xush6528, @Hotragn, @vineethsaivs, @nulllt2, @yuvalluria, @markmc, @atalman, @KrishnanPrash, @GalMeiromN, @schopde-nvidia, @KeitaW, @dilberx, @ivanium, @bzsuni, @justincdavis, @rudy-07, @Zhehao-Hu, @Yunt1, @roy6n23, @mengziheng, @bvolpato, @pjdurden, @giuseppegrossi, @MohitAMD, @technovelist, @nikhilkulkarni1755, @olka-amd, @puririshi98, @janbernloehr, @samnordmann, @rmhaskarnvidia, @cagrikymk, @Ayu190505, @rjrock, @amd-dlimpus, @haishuok0525, @viktorkou, @GuoxiangZu, @yousef-cohere, @nvyutwu, @simon-mo, @menogrey, @pra2107tham, @hyoon1, @francesco-bertolotti, @xiaoshingshing2, @zengleixin-amd, @Sidd065, @ninglinLiu, @abdulrahman-cohere, @tianmu-li, @fangyuchu, @adtygan, @Afloat16, @tomasruizt, @cycancode, @yiliu30, @riceharvest, @zzznnn-1, @pranavabbott, @0z5a, @iharshlalakiya, @cenab, @shadowmodder, @algebra-MCX, @MadhavJivrajani, @Ankur-singh, @ilmarkov, @alex-jw-brooks, @FED4, @linsun12, @liangjuf, @ekagra-ranjan, @vito-lin-dev, @xs1128, @wtdcode, @ZhouXiaoya25, @limou102, @AdvayMonga, @tuukkjs, @CAICAIIs, @faresobeid, @rasyosef, @omerpaz95, @SyaOtiLan, @xinli-sw, @zRzRzRzRzRzRzR, @Lucas-Fernandes-Martins, @chuncaohenli, @tjtanaa, @aarongdeng, @YizhouZ, @zhou-yuhan, @mushroomcarbon, @PerkzZheng, @yeshihai, @hongxiayang, @CJJ1008, @jbelofamd, @bnellnm, @mickaelseznec, @amd-jrosas, @shanjiaz, @porridgewithraisins, @chenyzhang-nvidia, @gkswns0531, @lucasliao0403, @oliverholworthy, @darekkreft, @Caldalis, @jianzs, @sebfelix, @ardecode, @sid-rp, @shijie-lyu, @ColtenOuO, @stoivonen-amd, @Raghu-dev-pixel, @maeehart, @DimensionSTP, @sajadn, @ArkVex, @Wen-xuan-Xu, @drago1234, @majq92, @NicolasHug, @YeonghyeonKO, @anhtud, @LuisRobaina, @Medhavin38, @JulienDarve, @DeepakG-ai, @Bharath5252, @danielquintas8, @sahirema, @mpashkovskii, @WatchTree-19, @shiv4289, @kushaldabbe, @samayp01, @maobaolong, @potoior, @aaryamonvikram, @Akine-Ko, @XiaobingSuper, @yisustc, @xu797, @hzjane, @xuanzic, @Schnitzel, @Ondre119, @chatouis, @Yejing-Lai, @peterzhang987723, @micyan01, @crunz-ailab, @ChengYM5685, @lHrHenry233, @shaohuaxi, @kimseunghyun-kr, @wmdi, @seansie0830, @shuoyue21, @LopezCastroRoberto, @bigPYJ1151, @SeverinVisionary, @eky-amd, @hpdkhoa, @jiahansu, @notch776, @Taimys, @zsun6, @MarinaMackay, @evacchi, @FeathBow, @sermorillascarmona-ionos, @chipsncheese-ie, @alex7092, @thisjiang, @sh4shv4t, @maqiao-mq, @juliendenize, @HansG89, @jhu960213, @dmitry-tokarev-nv, @amd-mghanimi, @anish-shanbhag, @akii96, @roborluo, @Wangyuaneee123, @ashwaniag, @andynoodles, @wangshangsam, @lnvitesace, @zhujun98, @nvisional, @wenjinhust, @ankitgala007, @wangxiyuan, @matti-palomaki-amd, @rishabhsai, @romanbaron, @pk954061458, @rwtarpit, @ZacharyZcR, @searlion, @thickett, @arcusbuilds, @CSWYF3634076, @kainoj, @RuibinCheung, @Heisenberg-Yin, @yanyinglin, @talorabr, @Chinmay-Kulkarni-AMD, @nassarofficial, @Rocketknight1, @suntp, @lijipeng787, @YingxuH, @YunzhuLu, @KathanSheth, @Jeremiah-HL, @GOavi101, @dundysm, @Incheonkirin, @ziruil-re, @ashraf-bhuiyan, @El-euchidali, @appleparan, @Johnny-Liou, @mgaruccio, @psv666, @annekethvij, @yeighta, @ntu-b12505041, @floatlibai, @TomerBN-Nvidia, @xinnywinne, @BolinSNLHM, @simondanielsson, @alonh, @Helephants, @MedUnes, @Manifold68575, @peakcrosser7, @liranschour, @darshpatel1052, @orozery, @SumanthRH, @JackZeng0208, @noone-zhhh, @linnea-lin-00638949, @ChengYao-amd, @sansblues, @orkhan-huseyn, @SRKRZ23, @zhxchen17, @avifenesh, @bnkaiteam, @Ar4ikov, @amasin2111, @Totoro-qaq, @xijiaat, @GCSimba, @jkiczka-nvidia, @DarkLight1337, @bantianyue, @UgaTheDev, @nv-fszarwacki, @TorinLi, @gurpreet-dhami, @Windfeng8, @tanish-malekar, @aadwived, @QwertyJack, @guanzheh, @Cross2pro, @BachNg311, @Heman10x-NGU, @RishiParsai01, @bilikaz, @amirkl94, @nitsingh2, @LLBeYourself, @Miiikuuu, @dorado269, @Eliaaazzz, @jcotant-inferact, @PCTEJA, @IshaGarg1103, @sragrawal, @LTX129, @jlqibm, @IlyasMoutawwakil, @ydshieh, @ganeshjcs-cohere, @Bany-Zhao, @Abhayrkhot, @RichealYoung, @li1how, @raistefintel, @liuyumoye, @Rukhaiya2004, @hossiendehghan989, @ItsM0rty, @spectrometerHBH, @YaoleWu, @Rakul-Chauhan, @nsusanto, @sawsa307, @AmitEtelis, @almogtavor, @djangoz-nv, @mkhazraee, @NguyenNhuDi, @14H034160212",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：一方面，新一代超大规模混合专家模型（如Kimi K3.1 Pro、Inkling 2 Small 594B-A17B、DeepSeek-V4.1、GLM-5.3-Flash）在单并发低延迟解码、长上下文KV缓存占用和跨卡通信上瓶颈突出，旧通用算子在Blackwell/MI355X等新卡上跑不满带宽；另一方面，强化学习（RL）共置推理场景下权重重载和休眠唤醒容易触及KV缓存分配上限，同时旧版存在CUDA核int32指针溢出导致跨用户数据泄漏及鉴权路径绕过等生产安全隐患。",
+        "mechanism": "② 具体方法机制：该版本以工程集成与底层算子替换为主线，分五环落地：第一，运行栈整体迁移至Python 3.14、CUDA 13.2.1（配FlashInfer 0.7.6.post1）和ROCm 10.1（配AITER与MORI）；第二，面向新架构默认启用专用低延迟解码核与通信优化，包括GB300上的延迟特化解码、Blackwell/Rubin上的单边NVLink全对全通信、NVLink零SM拷贝引擎流水线传输，以及AMD上的单体核（MonoKernel）与MXFP4精度KV缓存；第三，面向大规模与RL场景补齐直接权重热重载（VLLM_RELOAD_MODE=auto）、休眠/唤醒阶段KV物理显存释放与恢复、GPUDirect Storage（GDS）KV卸载及HiSparse长文本并发扩展；第四，Rust前端补全多款模型的增量工具调用流式解析与健康生成探针；第五，通过24个安全补丁将CUDA核指针算术扩宽至int64并给多模态解码和分词加上显式字节/长度硬上限。",
+        "experiments_summary": "③ 实验基准数字与对比口径：发布日志汇总了各PR自报的局部微基准与端到端相对增幅（均为单点相对百分比或倍数，未提供绝对基准值、输入输出长度分布、测试数据集、重复次数与随机种子）。代表性数据包括：GLM-5.3-Flash在GB300 TP4默认开启延迟特化解码带来+27.0%端到端吞吐（#63102/#67099）；MiniMax-M3.1-Flash在GB300并发c=1时解码步快32-33%（#66324）；Qwen4Exp在Blackwell用FP8 QSA实现2.63倍解码/校验加速、1.37-1.42倍预填充加速及中位每token耗时-4.4%（#66512/#70187/#69735）；DeepSeek-V4.1-Flash在8x MI300X上用TP8单体核实现c=1快2.16倍、c=4快1.71倍（#67540）；Kimi-K3在MI355X上c=1输出吞吐+46.2%（#61498）；`mxfp4_mla` KV缓存相对BF16每GiB可存token数达3.76倍（#60321）；Qwen3.5 397B NVFP4分离式服务开启单边NVLink全对全通信提速+10.5%（#54268）。上述数字均未单列对照组版本与完整硬件拓扑，跨PR不可直接横向相加。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：代码、PyPI预编译包及CUDA 13.2/ROCm 10.1/XPU/CPU官方Docker镜像已全部公开，部署门槛低，但复现日志中声称的旗舰加速收益需要GB300、Blackwell、H100、8x MI300X或MI355X等顶级多卡集群。此外，本次包含强破坏性变更：所有官方镜像默认切至Python 3.14（ROCm 10.1轮子仅支持Python 3.14），且移除了Mamba1全套模型与核、lm-format-enforcer后端、TORCH_SDPA解码注意力及多个旧模型，现有基于Python 3.12或自定义C++扩展的RL/推理环境升级前必须重建依赖并回归测试。",
+        "experiment_rows": [
+          {
+            "benchmark": "GLM-5.3-Flash E2E Serving",
+            "metric": "E2E throughput",
+            "value": "+27.0%",
+            "baseline_delta": "+27.0%",
+            "setup_note": "GB300 TP4，默认开启latency_specialized；输入输出长度、并发与基线绝对值未单列（#63102/#67099）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "MiniMax-M3.1-Flash Decode",
+            "metric": "Decode step latency",
+            "value": "32-33% faster",
+            "baseline_delta": "-32%至-33%步耗时",
+            "setup_note": "GB300，CuTe DSL专核，并发c=1；卡数与序列长度未单列（#66324）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Qwen4Exp Blackwell FP8 QSA",
+            "metric": "Decode/verify, prefill & median TPOT",
+            "value": "2.63x decode/verify; 1.37-1.42x prefill; -4.4% median TPOT",
+            "baseline_delta": "-4.4%中位TPOT",
+            "setup_note": "Blackwell GPU，FP8 QSA稀疏注意力；批大小、上下文长度与对照实现未单列（#66512/#70187/#69735）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "DeepSeek-V4.1-Flash TP8 MonoKernel",
+            "metric": "Decode step speedup",
+            "value": "2.16x (c=1) / 1.71x (c=4)",
+            "baseline_delta": "2.16x / 1.71x",
+            "setup_note": "8x MI300X (gfx942)，TP8开启--monokernel；分母为单步解码延迟，上下文长度未单列（#67540）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Kimi-K3 MonoKernel Decode",
+            "metric": "Output throughput",
+            "value": "+46.2%",
+            "baseline_delta": "+46.2%",
+            "setup_note": "MI355X，并发c=1；卡数与上下文长度未单列（#61498）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Qwen3.5 397B NVFP4 Disaggregated",
+            "metric": "Serving throughput",
+            "value": "+10.5%",
+            "baseline_delta": "+10.5%",
+            "setup_note": "Blackwell/Rubin，开启flashinfer_nvlink_one_sided all2all；P/D配比与请求分布未单列（#54268）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "mxfp4_mla KV Cache",
+            "metric": "Tokens per GiB",
+            "value": "3.76x vs BF16",
+            "baseline_delta": "3.76x",
+            "setup_note": "ROCm下NoPE KV缓存容量对比BF16；精度损失与评测任务未单列（#60321）",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "HiSparse on GLM-5.3-Flash",
+            "metric": "Concurrent long requests",
+            "value": "3.4-4.8x",
+            "baseline_delta": "3.4-4.8x",
+            "setup_note": "分母为并发长请求数；具体上下文长度、显存预算与精度影响未单列（#61243）",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "发布日志覆盖多款模型，明确提及参数量的包括：Inkling 2 Small（594B总参/17B激活，1M上下文）、Qwen3.5 397B（NVFP4）、MiniCPM5-15B-A2.5B、Nemotron Labs Diffusion 3B/8B；其余Kimi K3.1 Pro、Tencent HY4/HY4 Flash、DeepSeek-V4/V4.1、GLM-5.3/GLM-5.3-Flash、Qwen4Exp、MiniMax-M3.1-Flash等参数量原文未单列。",
+        "gpu_and_duration": "推理基准涉及NVIDIA GB300（如TP4）、Blackwell、Hopper（H100/SM90）、A100（SM80）、4x H20-3e、RTX PRO 6000 Max-Q、Rubin（SM107）及AMD 8x MI300X、MI355X与Intel XPU；各PR测试耗时及训练卡型所给材料未单列。",
+        "seeds_note": "所给材料未单列（工程发布日志未报告重复测试次数、置信区间或波动范围）。",
+        "verdict_label": "重要推理基建大版本",
+        "verdict_reason": "该版本一次性合入1709次提交，包含CUDA核int64安全修复、RL共置显存休眠/热重载生命周期闭环及Blackwell/MI355X专核提速，对RL与大模型推理研究具有直接工程价值；但Python 3.14与CUDA 13.2默认升级及多项后端移除会带来较高迁移摩擦，建议先在隔离容器实测再切换。",
+        "critique_points": [
+          "加速收益高度绑定特定硬件与低并发假设，泛化边界不明：例如MiniMax-M3.1-Flash（32-33%）、Kimi-K3（+46.2%）和DeepSeek-V4.1-Flash（2.16x）的显著提速均集中在并发c=1或c=4以及GB300/MI355X/Blackwell专核路径；一旦迁移到A100/消费级卡或高并发批处理场景，延迟特化核和单体核的优势可能缩小甚至被调度开销抵消，且日志未给出mxfp4_mla KV缓存与FP8/NVFP4在线量化的精度回退上限，需对照实验核查长上下文困惑度与任务准确率。",
+          "性能汇报缺乏统一基准与基线公平性校验：发布日志所有数字均摘自独立PR的局部汇报，缺少统一的输入/输出长度分布、固定基线版本号、端到端尾延迟（P99）及多轮运行方差；例如Qwen4Exp核级别达2.63倍加速但中位TPOT仅下降4.4%，说明系统瓶颈极易受调度、通信或前端渲染掩盖，单独引用PR微基准无法代表实际线上吞吐。",
+          "底层依赖整体换代与机制改动耦合，无法仅凭日志剥离纯算子贡献：本版本同步切换了Python 3.14、CUDA 13.2.1、FlashInfer 0.7.6.post1、ROCm 10.1/AITER及多项默认开关（如copy-engine PP、flashinfer_nvlink_one_sided），且未提供在相同驱动与编译器版本下逐项关闭特性的消融对比；研究者若要评估具体机制（如异步调度深度或RL热重载）的净收益，必须在同一镜像内做单变量开关对照。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 13.7
+    },
+    {
+      "slug": "vlm-infra-qwen4-35b-3b-was-trained-for-4-bit-kv-cache",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Qwen4 35B-A3B：原生面向4比特NVFP4 KV缓存训练的混合架构动态",
+      "title_en": "Qwen4 35B-3B was trained for 4-bit KV cache",
+      "one_line_pain": "针对长上下文全层KV缓存显存爆炸与事后低比特量化掉点，采用30层门控线性循环加10层原生4比特NVFP4稀疏注意力",
+      "metric_badges": [
+        {
+          "text": "10层NVFP4 QSA",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "30层Gated DeltaNet",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=99",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen4 35B-3B was trained for 4-bit KV cache. Yeahhhhh (Activity: 360): The vLLM announcement for Qwen4 35B-A3B states that only the model’s 10 Qwen Sparse Attention (QSA) layers maintain a KV cache, and that cache uses NVFP4 because the model was explicitly trained for 4-bit KV-cache operation; the remaining 30 Gated DeltaNet layers keep a fixed-size recurrent state instead. Practically, this should reduce context-length memory pressure substantially versus full per-layer KV caching, and the OP reports no obvious degradation for code bug-finding workloads when running with 4-bit KV cache. Commenters generally view the 4-bit KV design as a strong practical optimization, with one user saying they switched from FP8 and “can’t see any difference.” One technical/political aside questioned how Alibaba trained for NVFP4, noting that the format is associated with GPUs Chinese labs are ostensibly restricted from accessing. \n One commenter reports switching from FP8 KV cache to 4-bit KV cache after a day of testing and says they “can't see any difference,” implying the model may preserve quality under lower-precision KV-cache inference when trained for it. The practical takeaway is that if Qwen4 35B-3B was explicitly trained with 4-bit KV cache , users may not need to default to higher-precision KV cache settings for quality reasons.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：传统Transformer推理时每一层都要随上下文长度线性增长保存键值（KV）缓存，长文本和高并发下显存很快见底；如果仅在推理阶段强行把KV缓存压到4比特（事后量化），模型在长程检索、代码查错等精细任务上又容易出现精度崩塌，导致部署方往往不敢放弃FP8或更高精度缓存。",
+        "mechanism": "② 具体方法机制：据材料引用的vLLM公告，Qwen4 35B-A3B采用40层混合结构来双管齐下压缩KV显存：第一步，将其中的30层替换为Gated DeltaNet（门控线性循环层），只维护固定大小的循环状态，不再随序列长度线性扩张KV缓存；第二步，仅在剩余10层保留Qwen Sparse Attention（QSA，稀疏注意力层）的KV缓存，并在训练阶段就显式面向4比特NVFP4格式进行KV缓存适配训练，使推理时直接启用NVFP4 KV缓存成为原生工作模式而非事后硬压。",
+        "experiments_summary": "③ 实验基准数字与对比口径：所给材料仅为社区简讯与讨论摘录，不包含任何定量评测表格、基准分数、上下文长度压测曲线或显存/吞吐实测数据。文中仅出现两处定性主观反馈：发帖者在代码找Bug任务上未观察到4比特KV缓存带来的明显退化；一名评论者在测试一天后从FP8切换到4比特KV缓存，称“看不出任何区别”。模型评测集、样本量、硬件卡数与随机种子均未单列。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：材料提到vLLM已发布对Qwen4 35B-A3B的公告支持，说明推理侧已有开源引擎接入路径；但文中未提供论文、技术报告、4比特KV感知训练代码或NVFP4量化训练细节（社区甚至对训练端如何获取NVFP4硬件提出疑问）。研究者目前可以较低门槛在支持vLLM的GPU上对公开权重做FP8/BF16对比NVFP4的推理侧对照评测，但无法仅凭本材料复现其训练侧方法。",
+        "experiment_rows": [],
+        "backbone_and_params": "Qwen4 35B-A3B（标题亦写作Qwen4 35B-3B；总参约35B、激活约3B，含10层QSA与30层Gated DeltaNet，其余细项原文未单列）",
+        "gpu_and_duration": "所给材料未单列（仅提及NVFP4格式通常与受限高端GPU相关，未给出实际训练或推理卡型与耗时）",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "实用但缺定量评测",
+        "verdict_reason": "混合循环层叠加训练期原生适配的4比特NVFP4 KV缓存直击长上下文显存瓶颈，工程价值明确；但本材料仅是社区定性观感转述，没有任何可核查的基准数字或显存/精度折中曲线，需先补跑标准对照实验再下结论。",
+        "critique_points": [
+          "核心假设在长程精确检索与分布外负载下的失效边界尚未验证：社区反馈仅覆盖“代码找Bug”和单日主观体验，无法保证4比特NVFP4量化噪声在超长上下文大海捞针（NIAH）、多跳数学推理、细粒度数值对比或长轨迹多步规划任务中不累积漂移；需按上下文长度分桶（如8K/32K/128K）做定量压力测试，定位掉点拐点。",
+          "现有对比完全停留在无盲测、无指标的主观印象层面，缺乏公平基线与方差控制：材料未报告同一权重下BF16、FP8与NVFP4三种KV缓存精度在统一评测集上的绝对分数差、多次采样方差及显存/吞吐实测，也未说明推理硬件是否原生支持NVFP4还是走了反量化回退路径，因此“看不出区别”不足以支撑精度无损结论。",
+          "材料无法将“30层Gated DeltaNet减少KV层数”的架构收益与“10层QSA显式4比特KV训练”的量化收益解耦：若要识别原生4比特KV训练的真实新意，需在同一Qwen4 35B-A3B基座上对比其与未做4比特KV训练的同架构模型在事后NVFP4量化下的掉点幅度，并单列10层QSA与30层循环态各自的显存占比与延迟贡献。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 9.0
+    },
+    {
+      "slug": "gui-rl-2612-11711",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl"
+      ],
+      "lab_tags": [
+        "lab-mpi-utokyo-bu"
+      ],
+      "institution_tags": [
+        "MPI-INF / 东大 / BU"
+      ],
+      "title_zh": "面向计算机操作的动作决策模型（ADM）：特权短前瞻蒸馏与推理/策略复用",
+      "title_en": "Action Decision Models for Computer Use",
+      "one_line_pain": "针对GUI智能体凭直觉选动作易进死胡同且在线前瞻太贵，用特权短前瞻教师蒸馏动作偏好并复用于推理与策略学习",
+      "metric_badges": [
+        {
+          "text": "OSWorld-Verified 60.1% (+4.4pp)",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "ADM-4M降40%系统FLOPs",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：test-time",
+      "authors": [
+        "Zixian Ma",
+        "Piotr Teterwak",
+        "David An",
+        "Jiayuan Yan",
+        "Qijia He",
+        "Xunmei Liu",
+        "Arijit Ray",
+        "Shaoxuan Li",
+        "Linxin Song",
+        "Bryan A. Plummer",
+        "Kate Saenko",
+        "Zihan Wang",
+        "Jason Ren",
+        "Ranjay Krishna"
+      ],
+      "published_date": "2026-12-07",
+      "venue_or_source": "arXiv cs.AI",
+      "url_primary": "https://arxiv.org/abs/2612.11711",
+      "url_pdf": "https://arxiv.org/pdf/2612.11711",
+      "url_arxiv_html": "https://arxiv.org/html/2612.11711",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.11711",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Choosing a plausible action does not guarantee progress toward a computer-use task. We introduce Action Decision Models (ADMs), which learn action preferences reusable for both test-time scaling and actor improvement. A teacher uses privileged lookahead to compare short continuations of competing actions; a student learns these preferences from the current observation and interaction history alone. Across three web benchmarks, ADM-based decisions improve mean task success by over $5\\%$ with local browsers and $7.2%\\%$ under stealth browsers, including about $10%\\%$ on WebVoyager. Qwen3.5-9B SFT with ADM reaches $60.1%\\%$ success on OSWorld-Verified. A compact 4M-parameter head matches the 4B decoder's web success with about $40%\\%$ fewer system FLOPs. Reusing the preferences for actor learning improves success by $5.7%\\%$ through offline preference training and by up to $8\\%$ over outcome-only baselines in online RL on Online-Mind2Web.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：计算机操作智能体在表单填写、网页导航等场景下，单看当前截图很合理的动作（如直接提交而非先查前置条件）往往会导致死胡同；现有过程奖励模型（PRM）看不到执行后果只能靠猜，而测试时逐个候选动作都去环境里试跑（前瞻回放）不仅算力开销极高，对下单付款等不可逆操作还根本无法撤销。",
+        "mechanism": "② 具体方法机制：文章提出动作决策模型（ADM），不估计绝对回报值，而是学习候选动作间的相对偏好，分三步实现：第一步，训练数据收集阶段采用“特权前瞻”，在同一状态下对多个竞争候选动作（主实验以5动作集合为主）在环境中向前执行几步短轨迹，交由教师模型对比这些后续片段并给出动作偏好标签；第二步，学生模型（4B解码器ADM-4B或仅4M参数的轻量头ADM-4M）在看不到未来轨迹的条件下，仅依据当前观测、历史交互与候选动作学习预测教师偏好，从而在测试时免除任何环境前瞻；第三步，学到的动作偏好双向复用——既可用于测试时扩展（从冻结策略采样多个候选动作，由ADM择优执行），也可直接用于策略本体改进（离线偏好训练或作为在线强化学习的引导信号替代纯结果奖励）。",
+        "experiments_summary": "③ 实验基准数字与对比口径：全文明确约定所有“%”增幅均为绝对百分点差值（pp），评测分母为各基准任务数（三项网页基准WebVoyager、Online-Mind2Web、DeepShop合计1,045个任务，取等权均值；OSWorld-Verified每方法测361个任务；另含ALFWorld与WebShop）。网页端测试时扩展中，ADM-4B在本地浏览器上平均任务成功率提升超+5pp，在隐身（stealth）浏览器下提升+7.2pp（其中WebVoyager约+10pp），4M轻量头ADM-4M在减少约40%总推理FLOPs的同时追平ADM-4B的网页成功率。桌面与文本环境上，Qwen3.5-9B SFT配ADM-4B在OSWorld-Verified达到60.1%（+4.4pp）；在ALFWorld/WebShop上，GiGPO策略提升+5.2pp/+1.6pp，Qwen基座提升+24.6pp/+8.2pp。策略学习复用方面，离线偏好训练提升平均成功率+5.7pp；在线RL在Online-Mind2Web的三次重复检查点评测中比纯结果奖励基线高出+6至+8pp。各网页/桌面表的单方法具体运行次数、训练卡数及完整绝对基线表在所给节选中未单列。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：所给材料未附GitHub或Hugging Face链接，且未披露训练卡型与总GPU小时数，复现代码完整度暂不可确认。从机制估算，推理侧ADM-4M轻量头门槛较低（可挂在4B/9B开源Qwen视觉语言模型上），但训练阶段需要搭建可并发回滚的浏览器/OS容器，并对每个决策点的5个候选动作执行多步短前瞻采样再调教师标注，工程与数据采集算力门槛中等偏高；此外作者在局限中承认不同环境目前需分别训练专用ADM，尚未形成跨环境统一检查点。",
+        "experiment_rows": [
+          {
+            "benchmark": "WebVoyager + OM2W + DeepShop（3项网页基准均值）",
+            "metric": "Mean Task Success (Local / Stealth Browser)",
+            "value": "本地 >+5pp；隐身 +7.2pp（WebVoyager 约+10pp）",
+            "baseline_delta": ">+5pp / +7.2pp",
+            "setup_note": "分母为1,045个网页任务的等权基准均值；ADM-4B测试时扩展对照单次采样策略；网页裁判为GPT-5.6 Terra（OM2W）与GPT-4o（WebVoyager/DeepShop）；绝对基准值节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Web Benchmarks Efficiency (ADM-4M vs ADM-4B)",
+            "metric": "Web Success & System Inference FLOPs",
+            "value": "成功率持平，推理FLOPs约-40%",
+            "baseline_delta": "-40% FLOPs",
+            "setup_note": "4M轻量头对照4B解码器；模型耗时不含浏览器执行时间，完整绝对延迟节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld-Verified",
+            "metric": "Task Success",
+            "value": "60.1%",
+            "baseline_delta": "+4.4pp",
+            "setup_note": "分母为361个任务；基座为Qwen3.5-9B SFT配ADM-4B；运行次数与方差节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "ALFWorld / WebShop",
+            "metric": "Task Success",
+            "value": "GiGPO: +5.2pp / +1.6pp；Qwen Base: +24.6pp / +8.2pp",
+            "baseline_delta": "+5.2pp/+1.6pp；+24.6pp/+8.2pp",
+            "setup_note": "ADM-4B测试时扩展；任务总数与基线绝对成功率节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Actor Offline Preference Learning",
+            "metric": "Mean Task Success",
+            "value": "+5.7pp",
+            "baseline_delta": "+5.7pp",
+            "setup_note": "复用ADM偏好做离线策略训练；覆盖基准范围与绝对基线值节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Online-Mind2Web (Online RL)",
+            "metric": "Task Success",
+            "value": "+6至+8pp（摘要写最高+8pp）",
+            "baseline_delta": "+6pp至+8pp",
+            "setup_note": "对照纯结果奖励（outcome-only）在线RL基线；3次重复检查点评测，裁判为GPT-5.6 Terra，绝对值节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "策略模型包括Qwen3-VL（OpenWebRL）、冻结SFT-4B、Qwen3.5-4B、Qwen3.5-9B（SFT）、GiGPO训练策略及API模型（GPT-6 Sol、Luna、GPT-6.1 Sol）；ADM模型包含ADM-4B（4B解码器）与ADM-4M（4M参数轻量头）。教师模型具体参数量在所给节选中未单列。",
+        "gpu_and_duration": "所给材料未单列（局限部分仅提及算力受限制约了策略改进的数据规模与RL迭代步数）。",
+        "seeds_note": "在线RL在Online-Mind2Web上报告了3次重复检查点评测（误差棒为逐点95%置信区间）；Repeated-rollout子集使用前3条续写构造Oracle标签、后5条留出评测；其余基准的随机种子数与方差所给材料未单列。",
+        "verdict_label": "机制清晰值得精读",
+        "verdict_reason": "用训练期特权短前瞻替代测试时昂贵环境回放，并把同一偏好信号打通到4M轻量选动作头和在线RL，在OSWorld-Verified（60.1%，+4.4pp）与多项网页/文本基准上给出了一致增益；但代码未附、部分绝对基线与算力预算未在节选披露，建议精读全文与附录核对成本和消融后再决定复现。",
+        "critique_points": [
+          "短前瞻与分环境训练假设在长程延迟回报及跨域迁移下易失效：作者在局限中明确指出实验主要采用5动作候选集、短前瞻步长，且需按环境分别训练专用ADM；当一个动作的成败要经过十余步才暴露（如跨页面依赖的复杂桌面流）或环境布局发生漂移时，短续写教师可能给出带偏的近视偏好，且端到端延迟仍受多候选生成与浏览器交互拖累，需检验更长前瞻视野与零样本跨环境泛化能力。",
+          "测试时扩展的算力不对等与大模型裁判偏差可能放大表观收益：ADM指导模式每步采样多个候选动作（如5个）再择优，相比单次采样的actor-only基线天然消耗了数倍候选生成算力（尽管ADM-4M压低了决策头FLOPs），需在同等推理FLOPs/墙钟时间预算下与多数投票、Best-of-N或传统PRM对比；同时三项网页基准依赖GPT-5.6 Terra和GPT-4o做自动裁判且在线环境随日期波动，3次重复评测外各表的种子方差与裁判一致性需查原文附录核实。",
+          "控制数据与基座后，仍需剥离“特权前瞻监督”与“多候选采样/数据量”的各自贡献：节选提到实验对比了Oracle学生与前瞻教师并承认尚未系统消融训练数据规模与构成，因此在策略改进（+5.7pp离线、+6–8pp在线RL）中，收益究竟主要来自特权前瞻提供的更准信用分配，还是来自额外多步回放轨迹带来的探索数据扩充，需在同等环境交互步数预算下对照纯结果奖励或无前瞻PRM的消融实验加以确认。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.8
+    },
+    {
+      "slug": "ossl-ood-2612-10632",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "subtopics": [
+        "open-world-vocab",
+        "ossl-ood-core"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "DNMPL：面向少样本分布外检测的双负向多模态提示学习（AAAI 2027）",
+      "title_en": "DNMPL: Dual-Negative Multimodal Prompt Learning for Few-Shot Out-of-Distribution Detection",
+      "one_line_pain": "针对CLIP少样本分布外检测只补文本负语义导致近分布难分，引入梯度反转视觉负分支与混淆引导负语义联合打分",
+      "metric_badges": [
+        {
+          "text": "Near-OOD FPR95 -4.81pp / AUROC +3.39pp",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "标准基准 FPR95 -2.01pp / AUROC +0.41pp",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Jiahuang Yang",
+        "Chun Zhou",
+        "Yuhao Wang",
+        "Zhiguo Long",
+        "Zhengchun Zhou",
+        "Hua Meng"
+      ],
+      "published_date": "2026-12-07",
+      "venue_or_source": "Accepted to AAAI 2027 (Main Technical Track) (arXiv cs.CV)",
+      "url_primary": "https://arxiv.org/abs/2612.10632",
+      "url_pdf": "https://arxiv.org/pdf/2612.10632",
+      "url_arxiv_html": "https://arxiv.org/html/2612.10632",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.10632",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Out-of-distribution (OOD) detection aims to recognize in-distribution (ID) samples while rejecting inputs that do not belong to any known category. CLIP provides rich transferable visual-semantic knowledge for few-shot OOD detection, where only a small number of labeled ID samples are available. However, existing CLIP-based methods introduce negative evidence mainly through textual semantics, while both positive and negative concepts are evaluated using a single visual representation optimized for ID recognition. This lack of complementary visual-side evidence makes it difficult to distinguish ID samples from near-OOD samples that resemble known categories in appearance or context. We propose Dual-Negative Multimodal Prompt Learning (DNMPL), which models negative evidence in both the visual and semantic spaces. DNMPL learns a positive visual branch that preserves ID alignment and a gradient-reversed negative branch that provides a controlled complementary visual state. It further constructs confusion-guided negative semantics from ID prediction statistics. The positive and negative visual states are jointly evaluated against ID and negative semantic references to form a unified OOD score. Without auxiliary OOD data or external semantic resources, DNMPL achieves state-of-the-art performance among the compared few-shot methods. Compared with the strongest few-shot baseline for each metric, DNMPL improves FPR95/AUROC by 2.01/0.41 points on the standard benchmark and by 4.81/3.39 points in the more challenging near-OOD setting.\n[Comment: Accepted to AAAI 2027 (Main Technical Track)]",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：在仅给少量已知类（ID）标注样本的少样本分布外（OOD）检测中，现有基于CLIP的方法大多只在文本端加负标签或学负提示，而图像端仍只用一套针对已知类识别优化的单一视觉表征去同时匹配正负文本。一旦遇到外观或背景与已知类高度相似的近分布（near-OOD）样本，单一视觉表征会给出与已知类相近的响应，光靠文本端负语义根本拦不住误判。",
+        "mechanism": "② 具体方法机制：DNMPL在冻结CLIP图文编码器的MaPLe多模态提示框架上补齐视觉与语义双侧负证据，分四步完成：第一步，正向视觉分支将文本前若干层的可学习提示经分支映射投影到视觉空间，在少样本ID数据上用标准分类损失微调，保持ID判别对齐；第二步，负向视觉分支从正向分支参数初始化，改用梯度反转进行优化，并配合偏离度监控早停，刻意制造一个受控偏离主ID方向的互补视觉状态（而非直接拟合未知类）；第三步，语义端不借助任何外部词表、辅助OOD数据或额外负提示训练，仅根据ID预测的混淆统计，提取高频混淆类方向构造紧凑的混淆引导负语义参考集；第四步，将正/负两个视觉状态与ID/负语义两组参考交叉匹配，形成四路互补图文交互并融合为统一OOD分数。",
+        "experiments_summary": "③ 实验基准数字与对比口径：所给摘要与引言仅报告了相对各指标最强少样本基线的绝对百分点增幅（未单列具体数据集名称、绝对FPR95/AUROC数值、shot数、CLIP具体骨干规格、卡数及随机种子数）。在不使用辅助OOD数据或外部语义资源的条件下，DNMPL在标准基准上将FPR95/AUROC分别改善2.01/0.41个百分点，在更具挑战性的近分布（near-OOD）基准上分别改善4.81/3.39个百分点。需注意“相对各指标最强少样本基线”的写法意味着FPR95与AUROC可能对应不同的最强对照方法，且分母（各基准具体测试样本数及跨数据集平均方式）在所给节选中未单列。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：该文已被AAAI 2027主技术轨接收，但所给材料未提供GitHub代码仓库或权重链接。由于整体建立在冻结CLIP编码器与MaPLe提示微调之上，且无需外部OOD语料或大词表，单卡消费级/研究级GPU即可完成少样本提示训练与推理，算力门槛低；复现的核心难点在于所给节选未披露梯度反转的偏离监控早停阈值、混淆负语义的具体构造公式及四路交互的打分融合权重，需读全文第3.2节后半段及实验附录才能准确还原。",
+        "experiment_rows": [
+          {
+            "benchmark": "Standard Few-Shot OOD Benchmark",
+            "metric": "FPR95 / AUROC",
+            "value": "原文节选未单列绝对值",
+            "baseline_delta": "FPR95改善2.01pp / AUROC提升0.41pp",
+            "setup_note": "对照各指标最强少样本基线，无辅助OOD数据与外部语义资源；具体数据集、shot数、样本分母与种子数节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Near-OOD Few-Shot Benchmark",
+            "metric": "FPR95 / AUROC",
+            "value": "原文节选未单列绝对值",
+            "baseline_delta": "FPR95改善4.81pp / AUROC提升3.39pp",
+            "setup_note": "对照各指标最强少样本基线，无辅助OOD数据与外部语义资源；具体数据集、shot数、样本分母与种子数节选未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "冻结的CLIP图文编码器 + MaPLe多模态提示框架（具体视觉编码器版本如ViT-B/16及可学习提示参数量在所给节选中未单列）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "近分布增益显著可精读",
+        "verdict_reason": "直指CLIP少样本OOD检测“文本有负向、视觉无负向”的模态不对称问题，无需外部OOD数据即可在更难的near-OOD上取得FPR95降4.81pp、AUROC涨3.39pp的明显增益；但节选缺失核心公式后半段、绝对基线表与代码链接，建议精读全文消融与早停超参敏感度后再决定复现。",
+        "critique_points": [
+          "梯度反转早停与混淆负语义在极低shot数或高类间分离度场景下存在失效风险：负视觉分支依赖“偏离度监控早停”防止表征彻底崩塌，而混淆负语义完全来自ID预测混淆统计；当shot数极少（如1-shot）导致ID混淆矩阵稀疏且噪声大，或OOD样本与ID高频混淆方向正交（远分布或全新域偏移）时，这两项机制可能退化，需通过不同shot数（1/4/16-shot）及远/近OOD分拆消融验证稳定性。",
+          "所给节选仅展示相对“各指标最强少样本基线”的百分点差值，尚无法核验基线公平性与方差显著性：DNMPL基于深层多模态提示的MaPLe框架（且引入双视觉分支），相比单模态文本提示基线天然拥有更多可调提示参数与推理前向开销；标准基准上AUROC仅+0.41pp，在少样本随机抽样方差下极易波动，需核对原文多种子均值/标准差、同MaPLe基座对齐基线及是否偷用验证集OOD样本调早停阈值。",
+          "四路图文交互将多个改动打包在一起，需靠严格消融剥离真实新意：必须控制同一CLIP基座、MaPLe提示深度与少样本切分，分别消融（1）仅加梯度反转负视觉分支 vs 随机/正交视觉扰动分支、（2）仅加ID混淆负语义 vs 随机负文本/已有负提示，以及（3）四路交互打分权重是否对数据集敏感，才能确认增益确实来自“双负向互补”而非参数翻倍或集成效应。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "aaai-2027",
+      "conference_track_tier": "AAAI 2027 · Accepted",
+      "relative_score": 7.2
+    },
+    {
+      "slug": "vlm-infra-which-qwen4-35b-a3b-should-you-run-i-tested-bf",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Qwen4-35B-A3B 四种量化与引擎同机横评（BF16/FP8/Strata/GGUF）",
+      "title_en": "Which Qwen4-35B-A3B should you run? I tested BF16, FP8, Strata and a Unsloth GGUF on the same be",
+      "one_line_pain": "针对Qwen4-35B-A3B量化选型缺依据，在单卡96GB上同基准实测BF16、FP8、Strata与GGUF",
+      "metric_badges": [
+        {
+          "text": "BFCL 65.2–67.0%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "Needle 129–133/135",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=94",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Which Qwen4-35B-A3B should you run? I tested BF16, FP8, Strata and a Unsloth GGUF on the same benchmarks (Activity: 1035): A single-user benchmark compared four Qwen/Qwen4-35B-A3B variants on a Ryzen 9 9950X + RTX PRO 6000 Blackwell 96GB system: BF16 and FP8 in vLLM , Strata Balanced in Strata , and Unsloth UD-IQ4_XS GGUF in llama.cpp ; full configs/results are posted here with run video here . Quality was effectively tied across variants on BFCL tool use ( 65.2–67.0% ) and needle retrieval ( 129–133/135 ), while system costs diverged sharply: FP8 cut disk size vs BF16 ( 60.2GB vs 113.7GB ) with similar quality and faster prefill/TTFT, Strata fit in 26.2GiB VRAM but was slow on long prompts in 0.2.27 , and GGUF IQ4_XS fit 45.6GiB / 32GB on disk while preserving vision but degraded more at 245K context. The author’s recommendations were: FP8 on vLLM for 96GB/large-context use, Unsloth IQ4_XS GGUF for ≤48GB, Strata Balanced for 24–32GB after the newer vision-capable engine update, and generally avoid BF16 for daily use because it doubled storage without measurable quality gain. The main technical request in comments was to test Basalt NVFP4 , which the author says was added to the next benchmark batch alongside ISTA-DASLab GSQ-RCO IQ3_XXS , Strata 0.2.28 , and Qwen’s updated MTP layer. The BF16-vs-FP8 differences were treated as sampling noise rather than evidence that FP8 is “smarter,” with FP8 framed as the practical sweet spot unless BF16 is needed as a reference baseline. \n A commenter questioned the practical value of running BF16 for models above a few billion parameters, arguing that in their experience 8-bit quants —especially Unsloth UD-Q8_K_XL , described as roughly ~9 bpw and only slightly better than Q8_0 —produce outputs nearly identical to BF16 at temperature=0 , with only a very small divergence rate.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：Qwen4-35B-A3B虽激活参数小，但BF16原版磁盘占用高达113.7GB，单卡或中端显存根本塞不下；而社区常见的FP8、Strata与GGUF 4比特量化各配不同推理引擎，究竟哪一档在工具调用、超长上下文检索和多模态视觉上会暗中掉点或延迟翻车，部署者缺乏同机对照数据。",
+        "mechanism": "② 具体方法机制：这是一项单机受控实测对比而非新算法提出。作者在同一台硬件平台（Ryzen 9 9950X + 单卡RTX PRO 6000 Blackwell 96GB）上，横向评测同一权重Qwen/Qwen4-35B-A3B的四种精度与引擎组合：（1）vLLM运行BF16作为全精度参照；（2）vLLM运行FP8；（3）Strata 0.2.27引擎运行Strata Balanced；（4）llama.cpp运行Unsloth UD-IQ4_XS GGUF。评测覆盖BFCL工具调用、135题大海捞针检索（Needle Retrieval）、245K超长上下文退化观察以及磁盘/显存占用和首字延迟（TTFT）对比。",
+        "experiments_summary": "③ 实验基准数字与对比口径：四组方案在工具调用BFCL（65.2%–67.0%，分母为BFCL测试集任务数，摘要未单列各变体明细）与大海捞针检索（129–133/135，分母为135条检索样本）上基本打平，作者将BF16与FP8间的细微差异视为采样噪声。但资源与长文本表现显著分化：FP8相比BF16磁盘体积从113.7GB减至60.2GB（约减半），且预填充与TTFT更快；Strata Balanced仅占26.2GiB显存，但在0.2.27版本下长提示词较慢且当时未包含新版视觉引擎；Unsloth UD-IQ4_XS GGUF占45.6GiB显存与32GB磁盘、保留视觉能力，但在245K超长上下文下质量退化更明显。硬件为单卡RTX PRO 6000 Blackwell 96GB，单用户并发，具体推理耗时、温度设置与随机种子数在所给摘要中未单列。（⚠️ 原文待核数字：0.2、27）",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：所给摘要提及作者公开了完整配置、结果和运行视频链接（但当前摘录文本未保留具体URL）。所测四套方案均基于现成开源权重与主流引擎（vLLM、Strata、llama.cpp），研究者按显存档位即可低成本复现验证：96GB大卡/大上下文优先试vLLM FP8，48GB及以下卡试Unsloth IQ4_XS GGUF，24–32GB卡可关注带视觉更新后的Strata Balanced；不过复现完整245K上下文压测与BF16基线仍需96GB级大显存卡。",
+        "experiment_rows": [
+          {
+            "benchmark": "BFCL Tool Use",
+            "metric": "Accuracy",
+            "value": "65.2–67.0%（四变体区间）",
+            "baseline_delta": "",
+            "setup_note": "单卡RTX PRO 6000 Blackwell 96GB单用户评测；四变体逐项明细、任务子集分母与采样种子未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Needle Retrieval",
+            "metric": "Solved / Total",
+            "value": "129–133 / 135（四变体区间）",
+            "baseline_delta": "",
+            "setup_note": "分母为135条检索样本；各变体具体得分及245K上下文下GGUF IQ4_XS的具体掉分数值未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "System Footprint (Disk / VRAM)",
+            "metric": "Storage & VRAM",
+            "value": "BF16 113.7GB磁盘；FP8 60.2GB磁盘；Strata 26.2GiB显存；GGUF IQ4_XS 45.6GiB显存/32GB磁盘",
+            "baseline_delta": "FP8较BF16磁盘-53.5GB",
+            "setup_note": "分别运行于vLLM（BF16/FP8）、Strata 0.2.27与llama.cpp；未单列具体上下文长度下的KV缓存占比与TTFT秒数",
+            "verified": false,
+            "unverified_numbers": [
+              "53.5",
+              "0.2",
+              "27"
+            ]
+          }
+        ],
+        "backbone_and_params": "Qwen/Qwen4-35B-A3B（总参约35B、激活约3B；含BF16、FP8、Strata Balanced及Unsloth UD-IQ4_XS GGUF四个量化变体）",
+        "gpu_and_duration": "推理使用Ryzen 9 9950X + 单卡RTX PRO 6000 Blackwell 96GB（单用户场景）；具体评测耗时与训练卡型所给材料未单列。",
+        "seeds_note": "所给材料未单列（文中仅提及作者将BF16与FP8的微小差距视为采样噪声，未给出重复次数或温度=0的确定性复测方差）。",
+        "verdict_label": "实用部署选型参考",
+        "verdict_reason": "在96GB单卡上同机对照了四种主流精度与引擎，给出清晰结论：日常使用无需上113.7GB的BF16，vLLM FP8在60.2GB体积下即与BF16打平且首字更快，而4比特GGUF在245K超长上下文会明显掉点；但摘要缺少逐项明细、视觉基准分数与多并发数据，仅适合作为工程选型初筛参考。",
+        "critique_points": [
+          "长上下文与多模态分布变化下的失效点已露端倪但缺乏定量边界：GGUF IQ4_XS在245K上下文退化更重、Strata 0.2.27长提示变慢且缺视觉支持，但摘要未给出不同上下文长度（如32K/128K/245K）的分段掉点曲线，也未报告多模态视觉任务和复杂代码/数学推理分数；若用于GUI多图长轨迹场景，需补测视觉定位与多轮工具调用在长上下文下的精度衰减。",
+          "量化格式与推理引擎强耦合，且缺少重复采样方差与多并发公平基线：四组对比同时跨越了vLLM、Strata和llama.cpp三个不同引擎，因此延迟与显存差异混合了量化算法与引擎内核/KV缓存管理差异；此外BFCL区间仅差1.8个百分点（65.2%–67.0%）、检索仅差4/135，在未报告temperature=0确定性对照或多次采样方差的情况下，无法严格排除统计噪声，也未覆盖多并发批处理吞吐。",
+          "本次横评尚未覆盖关键替代量化与新特性对照，无法独立判断各维度的最优解：正如评论区指出，测试尚未包含Basalt NVFP4、ISTA-DASLab GSQ-RCO IQ3_XXS、Strata 0.2.28及Qwen新版MTP层；要在相同引擎（如统一vLLM）下固定权重与KV精度做单变量消融（BF16 vs FP8 vs NVFP4），才能把“权重量化”与“引擎调度/KV缓存精度”的收益真正拆开。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    },
+    {
+      "slug": "vlm-infra-qwen4-35b-a3b-unbound-is-finally-out-bf16-gguf",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Qwen4-35B-A3B-Unbound：全256专家偏好微调与输出头校准修复中文字泄漏",
+      "title_en": "Qwen4-35B-A3B-Unbound is finally out (BF16, GGUF, Basalt NVFP4): A daily-driver uncensored model",
+      "one_line_pain": "针对Qwen4-35B-A3B拒答高且非中文语境偶发中文字泄漏，对256专家做低漂移偏好微调并校准输出头",
+      "metric_badges": [
+        {
+          "text": "CJK泄漏 28.4%→1.2%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "BFCL-100 91%→94%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=101",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen4-35B-A3B-Unbound is finally out (BF16, GGUF, Basalt NVFP4): A daily-driver uncensored model with shockingly strong RP performance (#1 lowest AI slop score on EQ-Bench (5.66) + Tier A on RP-Bench), no looping, retained IQ + coding + agentic performance (with the language leak natively fixed) (Activity: 558): nokeep.ai released Qwen4-35B-A3B-Unbound under Apache 2.0 in BF16 , GGUF , Basalt NVFP4 , and an 8.78 GB LoRA repro kit , claiming low-drift refusal removal, preference tuning across private traces/answers and all 256 routed experts, plus output-head calibration to fix Qwen4-35B-A3B’s non-Chinese CJK leakage. Reported evals include UnboundBench 80.1% overall with 0.3% refusals, hard L4 77.9% vs stock 21.7% , EQ-Bench Creative Writing v3 #1/108 lowest AI-slop score at 5.66 , RP-Bench Tier A 3.95/5 , and CJK leak reduction from 28.4% to 1.2% while retaining/boosting some coding-agentic scores: BFCL-100 91%→94% , ChartQA 77%→80% , HumanEval 93.9% , and 128k needle 100% . The authors say vision/PLE/MTP are untouched, it runs in vLLM/llama.cpp/LM Studio/Ollama/Basalt, supports 1,048,576 context, and recommend reasoning_effort=\"low\" for RP/chat, \"high\" for coding, and repetition_penalty=1.0 ; a commenter specifically asked whether Qwen’s same-day upstream MTP weights update is incorporated. Commenters were mainly positive about the practical fix for random Chinese leakage without apparent coding/MTP regressions. One technical uncertainty raised is whether the release is based on the newest upstream Qwen MTP weights commit ( 1207 / e45bb95 ). \n Users highlighted that Qwen updated the upstream Qwen4-35B-A3B MTP weights roughly 5 hours prior, specifically commit e45bb95 / “Update MTP weights (1207)” on the Qwen Hugging Face repo . A key technical question was whether those updated MTP weights are incorporated into the released BF16 build, since this could affect speculative decoding behavior and compatibility.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：原版Qwen4-35B-A3B在日常英文或非中文对话中容易出现随机夹杂CJK（中日韩）字符的“语言泄漏”（自报原版达28.4%），同时在角色扮演与敏感边界任务上拒答率偏高、易产生“AI套话（slop）”；而传统去拒答微调又经常把原模型的代码、工具调用与视觉能力训崩。",
+        "mechanism": "② 具体方法机制：nokeep.ai在Qwen4-35B-A3B上分三步做定向后训练而不触碰视觉编码器、PLE及多词元预测（MTP）权重：第一步，执行低漂移拒答移除，尽量减少对原分布的偏移；第二步，使用私有推理轨迹与回答数据，对全部256个路由专家进行偏好微调；第三步，对输出头（output head）进行专门校准，压制非中文语境下的CJK字符泄漏。推理时推荐角色扮演/对话设reasoning_effort为low、代码任务设high，并将repetition_penalty保持为1.0。",
+        "experiments_summary": "③ 实验基准数字与对比口径：以下均为发布方自报数字，训练卡数、耗时、随机种子数及多数基准的样本分母在所给摘要中未单列。去拒答与写作侧：自建UnboundBench总分80.1%（拒答率0.3%），其中高难L4子集达77.9%（对比原版21.7%，+56.2个百分点）；EQ-Bench Creative Writing v3的AI套话分5.66（108个模型中最低，未列原版分数）；RP-Bench为Tier A、3.95/5（未列原版）。语言泄漏侧：非中文CJK泄漏率从28.4%降至1.2%（-27.2个百分点）。通用能力保留侧：BFCL-100工具调用从91%升至94%（+3个百分点，分母100题）；ChartQA从77%升至80%（+3个百分点）；HumanEval为93.9%、128k大海捞针为100%（两项均未列原版对照值）。此外未单列各分数是在BF16、GGUF还是Basalt NVFP4下测得。（⚠️ 原文待核数字：56.2、27.2）",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：权重以Apache 2.0开源，提供BF16、GGUF、Basalt NVFP4及8.78GB LoRA复现包，兼容vLLM、llama.cpp、LM Studio、Ollama与Basalt，推理部署门槛低；但由于偏好微调所用的推理轨迹与回答数据为私有数据且未披露输出头校准的具体算法与超参，只能复现权重合并与推理评测，无法从零复现训练过程。另需注意上游Qwen仓库在发布前约5小时刚更新了MTP权重（commit e45bb95），目前尚不确定该BF16版本是否已合入最新MTP权重，启用推测解码前需先核验兼容性。",
+        "experiment_rows": [
+          {
+            "benchmark": "UnboundBench (Overall / Hard L4)",
+            "metric": "Pass Rate / Refusal Rate",
+            "value": "总分80.1%（拒答0.3%）；Hard L4 77.9%",
+            "baseline_delta": "Hard L4 +56.2pp（对比原版21.7%）",
+            "setup_note": "发布方自建/自报基准；测试样本分母、裁判模型与量化格式未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "56.2"
+            ]
+          },
+          {
+            "benchmark": "Non-Chinese CJK Leakage",
+            "metric": "Leakage Rate",
+            "value": "1.2%",
+            "baseline_delta": "-27.2pp（对比原版28.4%）",
+            "setup_note": "语言泄漏检测集样本数、语种构成与判定规则未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "27.2"
+            ]
+          },
+          {
+            "benchmark": "EQ-Bench Creative Writing v3",
+            "metric": "AI-Slop Score",
+            "value": "5.66（#1/108 最低）",
+            "baseline_delta": "",
+            "setup_note": "分母为榜单108个模型排名；原版Qwen4-35B-A3B对照值与整体写作质量分未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "RP-Bench",
+            "metric": "Rating",
+            "value": "3.95 / 5（Tier A）",
+            "baseline_delta": "",
+            "setup_note": "原版对照分与评测样本数未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "BFCL-100",
+            "metric": "Accuracy",
+            "value": "94%",
+            "baseline_delta": "+3pp（对比原版91%）",
+            "setup_note": "分母为100道工具调用子集题；小样本下3题波动即占3pp，未单列种子与推理格式",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "ChartQA",
+            "metric": "Accuracy",
+            "value": "80%",
+            "baseline_delta": "+3pp（对比原版77%）",
+            "setup_note": "视觉图表问答，用于检验“未动视觉模块”假设；具体子集分母与推理设置未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "HumanEval / 128k Needle",
+            "metric": "Pass@1 / Retrieval",
+            "value": "HumanEval 93.9%；128k Needle 100%",
+            "baseline_delta": "",
+            "setup_note": "均未单列原版对照值、样本数及推理时reasoning_effort与量化格式",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B（总参约35B、激活约3B，含256个路由专家，支持1,048,576上下文；视觉/PLE/MTP模块宣称未改动，附8.78GB LoRA权重）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "工程实用但缺独立复核",
+        "verdict_reason": "在Apache 2.0协议下开源多格式权重并宣称将非中文CJK泄漏从28.4%压至1.2%，同时未见BFCL-100与ChartQA回退，对受语言泄漏困扰的本地用户较实用；但训练数据私有、关键评测多缺原版基线或为小样本子集，且上游MTP权重版本对齐存疑，需独立跑通核心基准后再做主力模型。",
+        "critique_points": [
+          "输出头校准在中文或多语混排场景下的副作用未经检验：压制非中文语境的CJK泄漏若直接惩罚输出头中的CJK词元偏置，可能在正常中文对话、中英代码注释或日韩语任务中造成流畅度下降或词元概率畸变；此外未确认是否合入上游e45bb95 MTP权重更新，开启MTP推测解码时可能出现接受率下降或兼容异常，需做中/英/日三语困惑度与MTP接受率对照测试。",
+          "现有评测存在自报偏差、小分母噪声与基线缺失：BFCL仅测了100题子集（+3pp即3道题，完全在单次采样方差内），HumanEval（93.9%）、128k Needle（100%）、EQ-Bench与RP-Bench均未给出同配置原版对照分，且未声明评测用的是BF16还是量化版以及是否对不同任务切换了reasoning_effort（low vs high），不足以排除推理超参调优带来的表观增益。",
+          "由于偏好数据私有且缺少组件消融，无法独立识别三个机制各自的贡献：目前看不到“仅低漂移去拒答”“仅256专家偏好微调”与“仅输出头校准”的逐项消融，也无法判断8.78GB全专家LoRA相比常规仅微调注意力/少量专家是否带来过拟合或安全边界彻底失效（如0.3%拒答率在真实恶意安全基准上的表现）。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-vllm-on-gb300",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vLLM 在 GB300 上实现 1.7 倍加速",
+      "title_en": "vLLM on GB300",
+      "one_line_takeaway": "披露vLLM六周内将DeepSeek在GB300上的推理吞吐提升超1.7倍的工程进展。",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=51",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-release-qwen4-35b-a3b-gsq-rco-activity-14",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "ISTA-DASLab 发布 Qwen4 35B A3B GSQ-RCO 量化模型",
+      "title_en": "[Release] Qwen4 35B A3B GSQ-RCO (Activity: 1439): ISTA-DASLab released Qwen4-35B-A3B-GSQ-RCO-GGU",
+      "one_line_takeaway": "提供兼容llama.cpp的2.75至3.50比特稀疏MoE量化权重，方便本地低显存部署。",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=91",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-11116",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "ClickWise：从目标存在到可操作性的GUI定位",
+      "title_en": "ClickWise: From Target Presence to Actionability in GUI Grounding",
+      "one_line_takeaway": "将GUI定位从识别元素位置拓展至判断何时不应点击，有效降低误操作率。",
+      "url": "https://arxiv.org/abs/2612.11116",
+      "published_date": "2026-12-07",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.11116"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-11303",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "面向分布外检测的激活空间学习",
+      "title_en": "Activation Space Learning for Out-of-Distribution Detection",
+      "one_line_takeaway": "摆脱手工设计的分布外判别启发式规则，直接在激活空间学习可分表征。",
+      "url": "https://arxiv.org/abs/2612.11303",
+      "published_date": "2026-12-07",
+      "venue_or_source": "arXiv cs.LG",
+      "arxiv_id": "2612.11303"
+    },
+    {
+      "slug": "fold-vlm-infra-ukgovernmentbeis-inspect-ai-v0-3-296",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "inspect_ai v0.3.296 小版本更新",
+      "title_en": "UKGovernmentBEIS/inspect_ai v0.3.296",
+      "one_line_takeaway": "常规小版本维护，仅包含成本限额下无用量返回时的破坏性失败策略调整。",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/releases/tag/0.3.296",
+      "published_date": "2026-12-08",
+      "venue_or_source": "GitHub Release (0.3.296)",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-vllm-sleep-mode",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vLLM 推出面向共置强化学习的休眠模式",
+      "title_en": "vLLM sleep mode",
+      "one_line_takeaway": "将共置RL空闲推理引擎显存从16.7GB压至3MB，精准解决RL训练显存冲突痛点。",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=52",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-08860",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Vigil：移动端GUI智能体的自动化符号验证",
+      "title_en": "Vigil: Automating Symbolic Verification for Mobile GUI Agents",
+      "one_line_takeaway": "为移动端智能体动作引入执行前自动化符号验证，缓解概率推理的无界风险。",
+      "url": "https://arxiv.org/abs/2612.08860",
+      "published_date": "2026-12-05",
+      "venue_or_source": "arXiv cs.SE",
+      "arxiv_id": "2612.08860"
+    },
+    {
+      "slug": "fold-gui-rl-2612-08556",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "GUI-Geass：基于感兴趣区域观测的成本优化",
+      "title_en": "GUI-Geass: Reducing the Cost of GUI Agents via Region-of-Interest Observation",
+      "one_line_takeaway": "通过局部区域观测削减截图视觉开销，属于常规效率优化且创新幅度有限。",
+      "url": "https://arxiv.org/abs/2612.08556",
+      "published_date": "2026-12-05",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.08556"
+    },
+    {
+      "slug": "fold-gui-rl-2612-11614",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "环境漂移下GUI智能体外置知识的评估与修复",
+      "title_en": "When Knowledge Goes Stale: Evaluating and Repairing Externalized Knowledge in GUI Agents under Environment Drift",
+      "one_line_takeaway": "构建WebArena-Drift基准，系统诊断并修复界面演化导致的轨迹记忆失效问题。",
+      "url": "https://arxiv.org/abs/2612.11614",
+      "published_date": "2026-12-07",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.11614"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-11533",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "title_en": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.11533",
+      "published_date": "2026-12-07",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.11533"
+    },
+    {
+      "slug": "fold-vlm-infra-minimax-mflashkv",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "MiniMax 开源 NVMe KV缓存引擎 MFlashKV",
+      "title_en": "MiniMax MFlashKV",
+      "one_line_takeaway": "开源基于NVMe SSD的低成本KV缓存引擎，直击大模型推理显存瓶颈。",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=45",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-08529",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "多视角鸟瞰图分割的跨视角预测不确定性对齐",
+      "title_en": "Cross-View Predictive Uncertainty Alignment for Bird's-Eye-View Segmentation from Multi-Camera Images",
+      "one_line_takeaway": "面向自动驾驶多摄BEV分割的分布偏移校准，与通用OSSL/OOD主线关联偏窄。",
+      "url": "https://arxiv.org/abs/2612.08529",
+      "published_date": "2026-12-05",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.08529"
+    },
+    {
+      "slug": "fold-vlm-infra-scaling-a-coordinated-response-to-critica",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "利用Codex规模化协同响应高危软件漏洞",
+      "title_en": "Scaling a coordinated response to critical vulnerabilities",
+      "one_line_takeaway": "OpenAI关于安全漏洞应急响应的工程案例分享，与核心研究及推理基建关联弱。",
+      "url": "https://openai.com/index/vulnerability-response-with-ai",
+      "published_date": "2026-12-08",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-07500",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "Three Types of Cost-Aware LLM Routing",
+      "title_en": "Three Types of Cost-Aware LLM Routing",
+      "one_line_takeaway": "属「开放词表与码本对齐」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.07500",
+      "published_date": "2026-12-04",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.07500"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-10398",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
+      "title_en": "VSurf: Feed-forward Visual Surface Learning with Structured Scene States",
+      "one_line_takeaway": "属「开放词表与码本对齐」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.10398",
+      "published_date": "2026-12-07",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.10398"
+    },
+    {
+      "slug": "fold-vlm-infra-nano-banana-3-brings-precise-creative-con",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Nano Banana 3 带来精细图像创意控制",
+      "title_en": "Nano Banana 3 brings precise creative control to your images",
+      "one_line_takeaway": "图像生成产品的简短宣传动态，缺少技术报告或可验证的架构与评测指标。",
+      "url": "https://deepmind.google/blog/nano-banana-3-brings-precise-creative-control-to-your-images/",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-perplexity-builds-and-secures-ai-search-w",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Perplexity基于Codex与Daybreak构建安全AI搜索",
+      "title_en": "Perplexity builds and secures AI search with Codex and Daybreak",
+      "one_line_takeaway": "偏向商业客户合作案例与产品背书，缺乏可复用的技术细节与基准数据。",
+      "url": "https://openai.com/business/customer-stories/perplexity-builds-and-secures-codex",
+      "published_date": "2026-12-08",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-several-commenters-ask-whether-the-advert",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Several commenters ask whether the advertised 4-bit KV cache means NVFP4…",
+      "title_en": "Several commenters ask whether the advertised 4-bit KV cache means NVFP4 specifically or a more ",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=100",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-minimax-casually-drops-a-way-to-replace-e",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "MiniMax casually drops a way to replace expensive GPU memory using SSDs for…",
+      "title_en": "MiniMax casually drops a way to replace expensive GPU memory using SSDs for AI inference, with a",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=104",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-commenters-argued-the-impact-may-be-limit",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Commenters argued the impact may be limited because this appears to target…",
+      "title_en": "Commenters argued the impact may be limited because this appears to target KV cache only , not m",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=106",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

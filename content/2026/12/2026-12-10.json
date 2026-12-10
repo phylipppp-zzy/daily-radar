@@ -1,0 +1,559 @@
+{
+  "date": "2026-12-10",
+  "weekday_zh": "周四",
+  "generated_at_cst": "2026-12-10 09:21:32 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 2 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 1 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] TRL v1.20.0：AsyncGRPO稀疏树打包…；[GUI-RL] 何时再看一眼：面向高效桌面智能体的观测边界学习。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] huggingface：TRL v1.20.0：AsyncGRPO稀疏树打包、vLLM 0.35适配与在线RL工程加速（索引层6.4×加速）",
+    "• [GUI-RL] 何时再看一眼：面向高效桌面智能体的观测边界学习（OSWorld 55.03% (+6.83pp) ⚠️ 原文待核）"
+  ],
+  "special_conference_banner": {
+    "slug": "neurips-2026",
+    "name": "NeurIPS 2026",
+    "ccf_grade": "A",
+    "headline": "🎯 NeurIPS 2026 开会与论文集上线窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/neurips-2026.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-huggingface-trl-v1-20-0",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "huggingface"
+      ],
+      "title_zh": "TRL v1.20.0：AsyncGRPO稀疏树打包、vLLM 0.35适配与在线RL工程加速",
+      "title_en": "huggingface/trl v1.20.0",
+      "one_line_pain": "针对在线强化学习训练中长序列算子慢、权重同步卡顿及主机内存泄漏，引入稀疏树打包、保留表同步与静默训练漏洞修复",
+      "metric_badges": [
+        {
+          "text": "索引层6.4×加速",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "GRPO单步-56%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_and_weights",
+      "openness_label": "代码+权重已开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "huggingface"
+      ],
+      "published_date": "2026-12-09",
+      "venue_or_source": "GitHub Release (v1.20.0)",
+      "url_primary": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/huggingface/trl",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "Apache-2.0 / MIT",
+      "corroborating_sources": [],
+      "abstract_en": "## Features\r\n### 🌳 Qwen4 and Qwen3.8-Flash-Next in AsyncGRPO\r\nAsyncGRPO now tree-packs indexed attention models: [Qwen4](https://huggingface.co/Qwen/Qwen4-35B-A3B) (`qwen4_moe`) and Qwen3.8-Flash-Next (`qwen4_exp`). Their n-gram shift, PLE short convolution and indexer token selection read each sample's own path. Under tree attention, a Triton kernel makes each indexed layer attend only to the keys its indexer selects, instead of running SDPA over a mask: one Qwen4-35B-A3B indexed layer at 64k tokens runs **6.4× faster** (6.22 s → 0.98 s forward + backward on an H100).\r\n* Tree-pack Qwen3.8-Flash-Next in AsyncGRPO by @3outeille in https://github.com/huggingface/trl/pull/8604\r\n* Tree-pack Qwen4 in AsyncGRPO by @albertvillanova in https://github.com/huggingface/trl/pull/8782\r\n* Tree-pack indexed attention models through transformers' shared functions, from transformers 5.27.0, by @albertvillanova in https://github.com/huggingface/trl/pull/8797\r\n* Speed up the tree packing of Qwen3.8-Flash-Next and Qwen4 with a sparse attention kernel by @albertvillanova in https://github.com/huggingface/trl/pull/8837\r\n### 🚀 vLLM 0.35\r\n**Add support for vLLM 0.35.x**, so the range is `vllm>=0.23.0,<0.36.0`. vLLM 0.35 reloads weights directly and refuses an update that leaves a weight out. The weight sync now sends every weight, frozen ones and persistent buffers included, and leaves out the ones the server keeps with `--sleep-preserve-parameter-names`. On Qwen4-35B-A3B, keeping the 41 GB n-gram table on the server takes a sync from 22.6 s to **1.75 s**.\r\n* Add support for vLLM 0.35.x by @qgallouedec in https://github.com/huggingface/trl/pull/8878\r\n* Send every weight to vLLM and drop the dead socket reset, for vLLM 0.35, by @qgallouedec in https://github.com/huggingface/trl/pull/8709\r\n* Send persistent buffers in the AsyncGRPO and AsyncDistillation weight sync by @albertvillanova in https://github.com/huggingface/trl/pull/8787\r\n* Leave the weights the vLLM server preserves out of weight syncs by @qgallouedec in https://github.com/huggingface/trl/pull/8793\r\n* Bound the logprobs of `trl vllm-serve` at 100 instead of the full vocabulary, which sized vLLM 0.34's KV cache reserve for full-vocabulary logprobs, by @qgallouedec in https://github.com/huggingface/trl/pull/8799\r\n### ⚡ Faster online training\r\n* **Sort each optimizer step's rows by completion length and trim completion padding per micro-batch** in GRPO, RLOO and Distillation: **-56% training time per optimizer step**, -30% per step generation included (Qwen3-0.6B, GSM8K, H100). By @qgallouedec in https://github.com/huggingface/trl/pull/8737\r\n* **Run the async tool calls of all completions together in GRPO**: with 8 completions calling a 1 s tool, a step goes from 9.7 s to **2.7 s**. Found by Unsloth. By @qgallouedec in https://github.com/huggingface/trl/pull/8768\r\n* **Skip the redundant forward pass for on-policy vLLM importance sampling** in GRPO: 3.36 → 2.95 s/step on Qwen3-0.6B. By @GJ98 in https://github.com/huggingface/trl/pull/5413\r\n* **Gather CPU-offloaded parameters on GPU in the async trainers' weight sync**: with `fsdp_offload_params: true`, a Qwen3-8B sync goes from 60.9 s to **1.6 s**. By @AmineDiro in https://github.com/huggingface/trl/pull/8678\r\n* **Keep the sampler's candidates as numpy arrays in AsyncGRPO rollout samples**: the rollout worker's garbage collection had stalled its event loop 31% of the time, and samples now cross the queue 7 to 8× faster. By @AmineDiro in https://github.com/huggingface/trl/pull/8791\r\n* Don't build a KV cache when scoring with a reward model by @qgallouedec in https://github.com/huggingface/trl/pull/8766\r\n### 🧠 Bounded host memory with SDPA on H100 and B200\r\nOn H100, H200, B200 and B300, PyTorch runs SDPA with cuDNN, which keeps a graph in host memory for every new sequence length and never frees it. `pad_to_multiple_of=\"auto\"` now pads to a multiple of 128 there with SDPA, as it already does on Neuron, in SFT, DPO, KTO, Reward, GRPO, RLOO and Distillation: host memory stays flat at 2.13 GB instead of growing to 3.54 GB, and the cuDNN NaN at `seq_len % 128 == 64` is avoided.\r\nby @albertvillanova in https://github.com/huggingface/trl/pull/8554 (docs: https://github.com/huggingface/trl/pull/8440)\r\n### 🛑 Online trainers stop at the end of their turn\r\nv1.19 made fine-tuned models stop on their chat template's end-of-turn token. Generation in the online trainers now stops on it too, for conversational datasets, even when the checkpoint doesn't list it as a stop token.\r\n* GRPO, RLOO, Distillation and AsyncGRPO by @albertvillanova in https://github.com/huggingface/trl/pull/8606\r\n* Online DPO, SDFT, SDPO and AsyncDistillation by @albertvillanova in https://github.com/huggingface/trl/pull/8607\r\n### 💬 More chat templates\r\n`assistant_only_loss=True` and tool calling work on more checkpoints:\r\n* Assistant-only loss: OLMo 3 Instruct (#8474), DeepSeek-V4.1-Flash (#8569), Laguna (#8615), Qwen2 and Qwen1.5 (#8759), Mistral 7B v0.1/v0.2 and Mixtral 8x7B (#8779, #8868), by @albertvillanova; Idefics2 by @nathon-lee in https://github.com/huggingface/trl/pull/6267\r\n* Tool calling: Laguna (#8511), by @albertvillanova\r\n* More template revisions recognized: older GLM-5.3 and GLM-5.3-Flash (#8642), the original Qwen3-Coder (#8643) and the launch Llama 3.1 template (#8708), by @albertvillanova\r\n* Train the stop token after a tool call in the DiffusionGemma training template by @albertvillanova in https://github.com/huggingface/trl/pull/8568\r\n### Other\r\n* **Redact secrets from logged completions**: a completion carries what tools and environments return, so credentials such as `HF_TOKEN` could reach the console, Trackio, W&B, `output_dir` and the Hub. By @sergiopaniego in https://github.com/huggingface/trl/pull/8585\r\n* Support Inkling 2 tree packing in AsyncGRPO by @kashif in https://github.com/huggingface/trl/pull/8580, with the Flex tree attention backward on B300 by @younesbelkada in https://github.com/huggingface/trl/pull/8694\r\n* Support multi-head latent attention (#8748) and sliding-window layers (#8717) in `compute_flops_per_token`, and count the weight FLOPs from the model's parameters (#8716), so DeepSeek-V3, Mixtral, Mistral, Gemma 2/3, GPT-OSS and more are supported, by @qgallouedec\r\n* Log the raw importance ratios and the fraction of truncated or masked tokens in the vLLM importance sampling correction by @muupan in https://github.com/huggingface/trl/pull/7778\r\n* Add a decision model example with an `SFTTrainer` subclass by @rycerzes in https://github.com/huggingface/trl/pull/7784\r\n* AsyncGRPO now refuses `nn.DataParallel` (#8820), writes the model card when it saves a checkpoint (#8821) and raises when the importance sampling bounds are inverted (#8822), like the other trainers, by @qgallouedec\r\n* Raise at init in `AsyncGRPOTrainer` when a model has a head dim above 256 by @rycerzes in https://github.com/huggingface/trl/pull/8507\r\n* Skip the RLOO ref adapter when `beta=0`, like GRPO, by @qgallouedec in https://github.com/huggingface/trl/pull/8818\r\n* Add a skill that checks a new model against TRL by @qgallouedec in https://github.com/huggingface/trl/pull/8476\r\n### Removals and changes in behavior\r\n* **Normalize the AsyncGRPO loss by the trained tokens of the whole optimizer step**, as GRPO's default `dapo` loss does, instead of averaging per-micro-batch means. This changes the loss of existing runs. By @qgallouedec in https://github.com/huggingface/trl/pull/8729\r\n* **Shuffle the KTO training data once so batches mix labels**: data sorted by label, as `unpair_preference_dataset` writes it, trained in single-label batches. By @hpdkhoa in https://github.com/huggingface/trl/pull/7707\r\n* **Remove the experimental A2PO trainer** by @qgallouedec in https://github.com/huggingface/trl/pull/8714\r\n* **Remove the experimental Harbor integration**, now in [OpenEnv](https://github.com/huggingface/OpenEnv), by @adithya-s-k in https://github.com/huggingface/trl/pull/6948\r\n## Fixes\r\n* **Restore the generation buffer position when GRPO and RLOO resume from a checkpoint** saved inside a generation block, by @AmineDiro in https://github.com/huggingface/trl/pull/8665\r\n* **Resume async training without retraining or skipping groups**: skip the prompts already trained when resuming AsyncDistillation (#8672) by @AmineDiro, and count groups as trained after their training step in AsyncGRPO and AsyncDistillation (#8676) by @burtenshaw\r\n* **Keep a PEFT VLM adapter-only in AsyncGRPO and AsyncDistillation**: a LoRA run silently became a full fine-tune of the text model, and crashed on quantized bases. Found by Unsloth. By @qgallouedec in https://github.com/huggingface/trl/pull/8765\r\n* **Run the distillation backbone under the mixed-precision autocast**: with the default `bf16=True`, the student trained in fp32. By @qgallouedec in https://github.com/huggingface/trl/pull/8739\r\n* **Cast QLoRA adapters to bf16 only when training in bf16**, so QLoRA with `fp16=True` no longer crashes at the first optimizer step, by @qgallouedec in https://github.com/huggingface/trl/pull/8706\r\n* **Fix the training crash on models with an offloaded LM head**, broken since v1.15.0, by @albertvillanova in https://github.com/huggingface/trl/pull/8762\r\n* **Fix the online trainers crashing on Mistral 3 (Pixtral)** when a batch holds prompts of different lengths by @albertvillanova in https://github.com/huggingface/trl/pull/8855\r\n* **Raise when Flash Attention would drop the bidirectional image mask** of Gemma 3/4, PaliGemma and Molmo2, which silently trained image tokens with causal attention (#8547, #8865), by @albertvillanova\r\n* **Use the per-token ratio for the KL bias correction** at any importance sampling level by @gowtham-sai-yadav in https://github.com/huggingface/trl/pull/8664\r\n* Fix multi-process tool loops with the vLLM server and tensor-parallel colocate in GRPO and Distillation by @Strongich in https://github.com/huggingface/trl/pull/6673\r\n* Fix the vLLM 0.34 colocate startup crash with a small `vllm_max_model_length` by @albertvillanova in https://github.com/huggingface/trl/pull/8608\r\n* Check the vLLM server's logprobs mode in AsyncGRPO without score centering too by @albertvillanova in https://github.com/huggingface/trl/pull/8556\r\n* Size the async rollout lookahead from trained samples only by @burtenshaw in https://github.com/huggingface/trl/pull/8677\r\n* Close each OpenEnv harness session once when the rollout loop stops, which hung AsyncGRPO runs at the end, by @AmineDiro in https://github.com/huggingface/trl/pull/8777\r\n* Keep the newlines the model writes before a Qwen3 tool call when parsing by @AmineDiro in https://github.com/huggingface/trl/pull/8244\r\n* Pass no tools to the chat template for an empty tool list in SFT, DPO, KTO and Reward by @qgallouedec in https://github.com/huggingface/trl/pull/8800\r\n* Keep selective activation checkpointing working with activation offloading on torch 2.16 by @qgallouedec in https://github.com/huggingface/trl/pull/8710\r\n* Enable input gradients for PEFT with reentrant gradient checkpointing on all transformers versions (#8299), and keep the user's gradient checkpointing kwargs after generation in Online DPO, SDPO, SDFT, IW-OPD and A2PO (#8663), by @albertvillanova\r\n* Fix SDPO and SDFT PEFT EMA initialization and synchronization under ZeRO-3 by @DimensionSTP in https://github.com/huggingface/trl/pull/6829\r\n* Stop passing `logits_to_keep` to the distillation backbone, which crashed phimoe on transformers < 5.0, by @qgallouedec in https://github.com/huggingface/trl/pull/8741\r\n* AsyncDistillation: load Gemma 4 26B-A4B, 31B and Unified students with transformers 5.27 (#8764), honor a per-sub-config `attn_implementation` (#8696) and raise when the student does not support Flash Attention (#8679), by @albertvillanova\r\n* Point warnings at the user's line by @qgallouedec in https://github.com/huggingface/trl/pull/8814\r\n## Examples\r\n* Fix the teacher endpoint and redact secrets in `sft_agent_traces` rollouts (#8623), and show the reason when a rollout fails (#8635), by @sergiopaniego\r\n* Harbor Jobs launcher fixes before the integration moved to OpenEnv (#8609, #8610, #8611, #8612, #8613, #8614) by @burtenshaw, and pin the AsyncGRPO Harbor example to OpenEnv 0.15.0 (#8669) by @albertvillanova\r\n* Fix the Qwen3-VL SFT notebook (#8817), the S3 aggregation example's checkpointing argument (#8823) and the GRPO notebook comments (#8825) by @behroozazarkhalili\r\n## Documentation\r\n* Document `VLLM_V1_OUTPUT_PROC_CHUNK_SIZE=1` for the AsyncGRPO vLLM server by @AmineDiro in https://github.com/huggingface/trl/pull/8683\r\n* Note that LoRA merged sync rounds part of the adapter away in AsyncGRPO by @sergiopaniego in https://github.com/huggingface/trl/pull/8632\r\n* Document how to load the Qwen4 processor (#8776) and list every trainer that pads to a multiple (#8633), by @albertvillanova\r\n* Update the vLLM dependency support policy (#8518), fix the GRPO and reward LoRA examples (#8794), sync the config help strings with their docstrings (#8753), and wording and format cleanups (#8752, #8756, #8795, #8807, #8808, #8809, #8815, #8816), by @qgallouedec\r\n## CI\r\n**Tiny models**, by @albertvillanova unless noted: new tiny GLM-5 (#8596, #8597), Laguna (#8589, #8657), Qwen2 (#8673, #8687), Gemma 4 26B-A4B (#8698, #8701), Gemma 4 Unified (#8699, #8702), Qwen4 MoE (#8774, #8775), Mistral 7B v0.3 (#8860, #8863, #8867) and Qwen4-Exp by @qgallouedec (#8634); Flash Attention compatible SmolVLM, Qwen3.5, Qwen3.6 MoE, Qwen3.8, LLaVA and Mistral3 (#8535, #8638, #8639, #8640, #8641, #8744, #8743), Granite 4.0 hybrid on the Hub conv kernel (#8659); VLM training tests on Mistral3 and Mistral Large 4 (#8850, #8854)\r\n**Tests that run what users run**: VLM LoRA and PeftModel training tests in every trainer (#8767), KTO and Distillation over the same tiny models as DPO and GRPO (#8730, #8734), and mixed text-only and image batches in the multi-image tests (#8750), by @qgallouedec; chat template checks (#8578, #8583, #8584, #8620, #8636, #8637, #8742), GRPO with tools on GLM-5 (#8735), tiny teachers in the multi-teacher tests (#8626) and fused LM head tests on the accelerator (#8591, #8616, #8656, #8724, #8725, #8728), by @albertvillanova\r\n**Other**: fixes for transformers 5.25 and 5.27 (#8715, #8722, #8727, #8746, #8872) by @qgallouedec and @albertvillanova; OpenEnv harness tests (#8625, #8628, #8629), AMD and CUDA job setup (#8618, #8622, #8852), CUDA stack limit reset (#8834), pytest and doc-builder pins (#8833, #8841), test fixes (#8736, #8847, #8866) and copyright headers (#8691), by @albertvillanova; plus dependency bumps by @dependabot[bot] (#8645, #8806)\r\n## New Contributors\r\n* @GJ98 made their first contribution in https://github.com/huggingface/trl/pull/5413\r\n* @nathon-lee made their first contribution in https://github.com/huggingface/trl/pull/6267\r\n* @hpdkhoa made their first contribution in https://github.com/huggingface/trl/pull/7707\r\n* @3outeille made their first contribution in https://github.com/huggingface/trl/pull/8604\r\n**Full Changelog**: https://github.com/huggingface/trl/compare/v1.19.0...v1.20.0",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：在线强化学习（尤其是AsyncGRPO和多模态VLM微调）在实际跑大参数或长上下文时极易卡死或静默跑偏——例如Qwen4类索引注意力模型用掩码做常规注意力计算极慢；vLLM 0.35要求全量重载权重，把41 GB的n-gram静态表反复搬运会拖慢同步到二十多秒；GRPO里变长补全互相填充浪费大量算力，串行工具调用拖垮吞吐；H100/B200上PyTorch调用cuDNN缩放点积注意力会按序列长度缓存计算图导致主机内存持续上涨并在特定长度触发NaN；更隐蔽的是旧版中多模态LoRA会静默退化为文本骨干全参微调，Flash Attention会静默把Gemma 3/4等模型的图像双向注意力变成因果掩码。",
+        "mechanism": "② 具体方法机制：本次发布是一组针对训练与采样流水线的底层工程重构，而非新算法发明。第一，针对Qwen4与Qwen3.8-Flash-Next等索引注意力模型，在AsyncGRPO中复用transformers的树状打包路径，并改用Triton稀疏注意力核函数，使每层只对索引器选中的键做计算，取代全掩码计算。第二，适配vLLM 0.35的严格重载机制，同步时发送全部参数与持久缓冲区，但通过服务端保留参数名单跳过静态大表（如41 GB n-gram表），并将服务端的对数概率返回上限截断为100以防显存预留膨胀。第三，在线训练提速组合拳：按补全长度对优化器步内样本排序并按微批次裁剪填充；在GRPO中并发执行同批所有补全的异步工具调用；在同策略重要性采样时跳过冗余前向传播；在GPU侧聚合CPU卸载参数加速权重同步；采样器改用numpy数组传递候选样本以消除Python垃圾回收对事件循环31%的阻塞。第四，针对H100/B200等显卡的cuDNN计算图缓存泄漏，默认将序列填充至128的倍数。第五，修正多处正确性问题，包括将AsyncGRPO损失归一化改为按整个优化器步的训练token数均摊、对话数据强制在回合结束符停止生成、自动脱敏工具日志中的敏感凭据，以及拦截多模态双向图像掩码被静默破坏。",
+        "experiments_summary": "③ 实验基准数字与对比口径：所给发布说明仅包含各PR独立汇报的工程微基准测速与内存观测，无统一端到端强化学习收敛曲线或下游任务精度对比。具体数字包括：单卡H100上Qwen4-35B-A3B单个索引注意力层在64k序列长度下前反向耗时由6.22 s降至0.98 s（6.4×）；Qwen4-35B-A3B在vLLM 0.35下保留41 GB n-gram表使单次权重同步由22.6 s降至1.75 s；Qwen3-0.6B在GSM8K（H100）上按长度排序裁剪使每优化器步训练耗时降56%、含生成整体降30%；GRPO中8条补全各调用1 s工具时单步耗时由9.7 s降至2.7 s；Qwen3-0.6B跳过同策略冗余前向使单步由3.36 s降至2.95 s；Qwen3-8B在开启FSDP参数CPU卸载时单次同步由60.9 s降至1.6 s；AsyncGRPO采样队列改用numpy数组后跨队列传输提速7至8×；H100/B200开启128倍数填充后主机内存稳定在2.13 GB（原增长至3.54 GB）。上述测试的卡数（除明确单卡H100外）、随机种子数、批大小及任务准确率变化原文均未单列。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：代码与PR记录在huggingface/trl仓库完全开源且附带针对Qwen4 MoE、Gemma 4、Mistral 3等的微型模型CI测试，可直接升级pip依赖复现工程特性。但需注意强版本耦合与显存门槛：树状打包依赖transformers>=5.27.0，推理服务限定vllm>=0.23.0,<0.36.0，且针对Qwen4-35B-A3B或64k长上下文的实测仍需H100/B200级别高端算力；此外，本次移除了实验性A2PO训练器与Harbor集成（迁移至OpenEnv），且更改了AsyncGRPO的损失归一化口径，已有实验脚本直接升级需重新核对超参。",
+        "experiment_rows": [
+          {
+            "benchmark": "Qwen4-35B-A3B 索引注意力层（64k token）",
+            "metric": "单层前向+反向耗时",
+            "value": "0.98 s",
+            "baseline_delta": "6.4×提速（原6.22 s）",
+            "setup_note": "分母为单层64k序列前反向；单卡H100；端到端步耗时与种子数未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "vLLM 0.35 权重同步（Qwen4-35B-A3B）",
+            "metric": "单次权重同步耗时",
+            "value": "1.75 s",
+            "baseline_delta": "-20.85 s（原22.6 s）",
+            "setup_note": "分母为单次同步；服务端保留41 GB n-gram表；卡数与互联带宽未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "20.85"
+            ]
+          },
+          {
+            "benchmark": "GSM8K（GRPO/RLOO/蒸馏按长度排序裁剪）",
+            "metric": "优化器单步耗时变化",
+            "value": "-56%（含生成-30%）",
+            "baseline_delta": "相对未排序裁剪基线-56%（含生成-30%）",
+            "setup_note": "分母为单个优化器步；Qwen3-0.6B，H100；卡数、批大小、精度及种子数未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "GRPO 并发异步工具调用",
+            "metric": "单步耗时",
+            "value": "2.7 s",
+            "baseline_delta": "-7.0 s（原9.7 s）",
+            "setup_note": "分母为单步8条补全各调1 s工具；模型、硬件及真实长尾延迟分布未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "7.0"
+            ]
+          },
+          {
+            "benchmark": "GRPO 同策略vLLM重要性采样（Qwen3-0.6B）",
+            "metric": "单步耗时",
+            "value": "2.95 s/step",
+            "baseline_delta": "-0.41 s/step（原3.36 s/step）",
+            "setup_note": "分母为单步耗时；跳过冗余前向传播；硬件、卡数及奖励曲线未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.41"
+            ]
+          },
+          {
+            "benchmark": "AsyncGRPO CPU卸载权重同步（Qwen3-8B）",
+            "metric": "单次权重同步耗时",
+            "value": "1.6 s",
+            "baseline_delta": "-59.3 s（原60.9 s）",
+            "setup_note": "分母为单次同步；开启fsdp_offload_params在GPU侧聚合；硬件与卡数未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "59.3"
+            ]
+          },
+          {
+            "benchmark": "H100/B200 SDPA 序列填充至128倍数",
+            "metric": "主机内存占用",
+            "value": "2.13 GB",
+            "baseline_delta": "-1.41 GB（原持续涨至3.54 GB）",
+            "setup_note": "分母为训练过程主机内存峰值；同时避免seq_len%128==64的cuDNN NaN；模型与步数未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "1.41"
+            ]
+          }
+        ],
+        "backbone_and_params": "测速涉及Qwen4-35B-A3B、Qwen3.8-Flash-Next（参数量原文未单列）、Qwen3-8B、Qwen3-0.6B；模板与修复另涉及Gemma 3/4（含26B-A4B、31B）、Mistral 3（Pixtral）、GLM-5/5.3、DeepSeek-V4.1-Flash、Mixtral 8x7B等",
+        "gpu_and_duration": "Qwen4-35B-A3B索引层测速用单卡H100（0.98 s/层前反向）；GSM8K长度排序测速用H100（卡数与总训练时长未单列）；主机内存测试涉及H100/H200/B200/B300；其余推理与训练卡数及总耗时所给材料未单列",
+        "seeds_note": "所给材料未单列（均为单次或未声明重复次数的工程耗时与内存测速）",
+        "verdict_label": "强化学习基建高价值升级",
+        "verdict_reason": "该版本在工程上直击在线RL与多模态VLM微调的多个吞吐瓶颈和静默正确性漏洞（如VLM LoRA退化全参、图像双向掩码被静默改为因果掩码），对使用TRL跑GRPO/AsyncGRPO的研究者具备直接升级价值，但需注意升级会改变AsyncGRPO损失归一化口径并引入新版本依赖。",
+        "critique_points": [
+          "核心加速机制的泛化边界明确：Triton稀疏树打包与保留41 GB n-gram表的同步加速高度绑定Qwen4/Qwen3.8-Flash-Next的索引注意力与静态表结构，切换至常规稠密注意力模型或需更新该表时收益失效；此外AsyncGRPO将损失归一化改为按整步有效token均摊，直接复用旧版学习率与梯度裁剪配置可能导致收敛偏移，建议用固定种子对比升级前后的损失与奖励曲线。",
+          "性能对比缺乏统一基线与统计方差：所有提速数据均为不同PR在各自模型（0.6B、8B、35B-A3B）和模拟场景（如固定1 s延迟的8并发工具调用）下的单点微基准，未报告多次运行方差、卡数配置及端到端训练墙钟时间，也未验证按长度排序分桶去填充和跳过同策略冗余前向是否在多轮RL训练中引起梯度分布或最终评测分数的漂移。",
+          "缺少同基座同流水线的端到端消融：该版本叠加了稀疏核、长度排序、并发工具调用、numpy采样队列和GPU聚合同步等多项改动，但未在同一模型（如带工具调用的VLM/LLM长程GRPO任务）上逐项剥离测量真实吞吐占比，难以判断升级后系统瓶颈是否已转移至vLLM采样或环境交互端，需研究者在自身任务上先做小步数Profiling再决定启用哪些开关。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 18.9
+    },
+    {
+      "slug": "gui-rl-2612-12163",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "何时再看一眼：面向高效桌面智能体的观测边界学习",
+      "title_en": "When to Look Again: Learning Observation Boundaries for Efficient Computer-Use Agents",
+      "one_line_pain": "针对桌面智能体每步单操作重复看图成本高且盲目合并易错，用证据溯源分块重写微调与代价感知强化学习决定何时重看",
+      "metric_badges": [
+        {
+          "text": "OSWorld 55.03% (+6.83pp)",
+          "verified": false,
+          "unverified_numbers": [
+            "6.83"
+          ]
+        },
+        {
+          "text": "调用-31.3% / 成本-45.9%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Kejing Xia",
+        "Zhenbang Du",
+        "Shenglong Yao",
+        "Lucheng Fu",
+        "Hui Shen",
+        "Xutao Ma",
+        "Lixuan Wei",
+        "Mingzhe Li",
+        "Xiangchi Yuan",
+        "Dachuan Shi",
+        "Qirui Jin",
+        "B. Aditya Prakash",
+        "Wenke Lee",
+        "Renqian Luo"
+      ],
+      "published_date": "2026-12-07",
+      "venue_or_source": "arXiv cs.AI",
+      "url_primary": "https://arxiv.org/abs/2612.12163",
+      "url_pdf": "https://arxiv.org/pdf/2612.12163",
+      "url_arxiv_html": "https://arxiv.org/html/2612.12163",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.12163",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Computer-use agents (CUAs) often execute one GUI operation per model call, repeatedly processing a new screenshot and a growing interaction history. However, a single observation can suffice to plan several consecutive operations. For example, an agent can click a visible search field, type a known query, and press Enter in a single response without observing again. An agent must therefore decide when it can continue acting and when it needs to look again, a decision we formulate as learning observation boundaries. Existing training GUI trajectories do not indicate which operations can be grouped, and simply merging adjacent steps may force the agent to act before receiving the feedback it needs. To address this, we introduce BoundaryTrace, which converts single-operation demonstrations into multi-operation supervision, using step-traced evidence to identify which operations can be grouped without a new observation and recording why each chunk ends. The target model rewrites these chunks in its own style and is fine-tuned on the rewrites to learn when to observe again. We then refine this policy through cost-aware reinforcement learning in interactive rollouts, with a reward that encourages fewer model calls while charging for every tool dispatch. On OSWorld, the resulting LookAgain-CUA raises strict task success over the base model from 48.2\\% to 55.0\\% while making 31\\% fewer model calls at 46\\% lower inference cost.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：当前基于截图的桌面智能体普遍陷入“每执行一个鼠标或键盘动作就截一次图、调一次模型”的低效循环，每次调用还要重算不断膨胀的交互历史，导致累计输入token随调用次数超线性暴涨。作者在50个OSWorld任务上统计发现，Qwen3.5-27B、OpenCUA-32B、EvoCUA-32B原提示下只有2.43%到6.06%的调用会一次输出多步操作，即便在提示词里明说也收效甚微；但现有轨迹数据集（如AgentNet）只记录单步操作，如果粗暴把相邻成功步骤合并，就会让模型在还没看到搜索结果页时就盲目去点结果，直接翻车。",
+        "mechanism": "② 具体方法机制：围绕“仅在执行前已有足够视觉/指令证据时才合并多步操作，否则停下来重新截图”这一可检验主张，方法分三步落地。第一步（BoundaryTrace数据构造）：将单步演示轨迹转化为多步操作块，要求块内每一步都绑定到执行前已可见的证据来源（历史演示步骤或任务指令）并写明该块为何终止，再用程序化规则自动剔除偷看未来截图的无效归因。第二步（自重写监督微调BoundaryTrace-SFT）：为避免直接用外部构造模型的推理风格微调损害目标模型原有能力，让目标模型自己按自身风格和格式重写每个操作块（保留操作序列与停止理由），并在34,291条自重写样本上做LoRA微调。第三步（代价感知强化学习LookAgain-CUA）：在Ubuntu虚拟机的CUA-Gym交互环境中运行GRPO，在任务奖励之外加入“模型调用次数惩罚”和“工具派发次数惩罚”，并用任务得分对两项惩罚加权——前者驱使模型合并冗余截图，后者防止模型用无意义操作凑长度，任务分加权则防止模型为了省调用而放弃完成任务。",
+        "experiments_summary": "③ 实验基准数字与对比口径：主实验全部基于Qwen3.5-27B，在固定361个OSWorld任务（排除8个依赖Google Drive配置的任务）上统一以temperature=0.6、top-p=0.95评测。核心结果（LookAgain-CUA对比未微调基座）：严格任务成功率从48.20%提升至55.03%（绝对+6.83个百分点，相对+14.2%），模型调用次数相对减少31.3%，推理成本相对降低45.9%，且单任务工具派发数几乎不变，说明降本主要来自减少观测边界而非偷工减料。需要明确指出，所给摘录在“All metrics in the main experiments are”处截断，未单列完整消融表、同预算单操作GRPO基线、卡数、训练时长及随机种子数与方差。（⚠️ 原文待核数字：8、6.83、14.2%）",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：所给元数据与摘录未提供GitHub代码仓或Hugging Face模型/数据集链接；训练框架均采用公开工具链（LlamaFactory+LoRA做SFT，verl+GRPO跑CUA-Gym的Ubuntu虚拟机交互）。复现门槛主要在两部分：一是27B视觉语言模型的在线虚拟机RL并行采样算力与环境稳定性，二是BoundaryTrace前端构造模型（原文摘录未写明所用教师模型名称与调用成本）的数据清洗与程序化核验流程；在开源代码与34,291条自重写数据释放前，从零复现成本偏高。",
+        "experiment_rows": [
+          {
+            "benchmark": "OSWorld（361任务子集）",
+            "metric": "严格任务成功率",
+            "value": "55.03%",
+            "baseline_delta": "+6.83个百分点（基座48.20%）",
+            "setup_note": "分母为361个任务（排除8个Google Drive任务）；Qwen3.5-27B，temp=0.6、top-p=0.95；种子数与重复次数未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "6.83",
+              "8"
+            ]
+          },
+          {
+            "benchmark": "OSWorld（361任务子集）",
+            "metric": "模型调用次数相对变化",
+            "value": "-31.3%",
+            "baseline_delta": "相对基座Qwen3.5-27B减少31.3%",
+            "setup_note": "分母为任务级模型调用次数；作者称单任务工具派发数几乎不变，绝对调用均值未在摘录中单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld（361任务子集）",
+            "metric": "推理成本相对变化",
+            "value": "-45.9%",
+            "baseline_delta": "相对基座Qwen3.5-27B降低45.9%",
+            "setup_note": "分母为任务级推理成本（因历史上下文重算随调用数超线性增长，成本降幅大于调用降幅）；计费口径未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld（50任务动机子集）",
+            "metric": "原提示下多操作调用占比",
+            "value": "2.43% / 2.91% / 6.06%",
+            "baseline_delta": "",
+            "setup_note": "分母为模型调用次数；依次对应Qwen3.5-27B、OpenCUA-32B、EvoCUA-32B；同期Qwen3.5-27B轨迹35.4%边界可去，理论可省32.7%调用与42.2%输入token",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "主实验统一使用Qwen3.5-27B（27B）；动机分析另统计了OpenCUA-32B（32B）与EvoCUA-32B（32B）",
+        "gpu_and_duration": "所给材料未单列（仅提及SFT用LlamaFactory+LoRA训练34,291条样本，RL用verl跑GRPO与Ubuntu虚拟机）",
+        "seeds_note": "所给材料未单列（主实验评测设为temperature=0.6、top-p=0.95，但正文在指标统计口径处截断，未见种子数与重复采样方差）",
+        "verdict_label": "痛点精准且具精读价值",
+        "verdict_reason": "该工作直击GUI智能体“一步一截图导致上下文超线性膨胀”的核心瓶颈，在361题OSWorld上实现成功率+6.83个百分点同时推理成本近乎腰斩（-45.9%），机制与动机闭环清晰；但因当前摘录缺少与同预算单操作GRPO的对照及消融细节，建议精读全文实验表后再决定是否复现。",
+        "critique_points": [
+          "核心假设的失效边界与泛化风险：BoundaryTrace依赖“执行前可见信息即可充分决定后续多步操作”的确定性假设，在点击搜索框-输入-回车等静态流程中成立，但面对弹窗抢焦点、动态加载抖动、输入框即时校验失败或坐标微移等高异步UI扰动时，单次输出多步操作会因缺少中间观测而连环点错；且所给材料仅评估Ubuntu桌面的OSWorld，缺乏移动端、Web高动态页面或慢响应环境下的鲁棒性验证。",
+          "基线公平性与收益归因存疑：摘录只给出了LookAgain-CUA对比未微调基座Qwen3.5-27B的结果，未展示“同样CUA-Gym数据与相同GRPO预算但保持单步操作”的对照基线——因此难以拆分55.03%（+6.83个百分点）的成功率增益究竟多少来自CUA-Gym强化学习本身，多少来自多操作观测边界学习；同时评测采用temperature=0.6随机采样却未在摘录中给出多次采样方差，且BoundaryTrace所用构造模型的规模与额外蒸馏成本未计入总预算。",
+          "控制基座与数据后的消融识别度不足：方案叠加了BoundaryTrace证据溯源过滤、34,291条目标模型自重写SFT、以及任务分加权的“调用+派发”双惩罚GRPO三套机制，但所给片段缺少逐项消融（例如朴素相邻合并 vs 证据溯源过滤、外源文本SFT vs 自重写SFT、仅SFT vs 纯任务奖励GRPO vs 代价感知GRPO），需通过对照实验确认究竟是哪一环主导了降本31.3%而不掉点。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.0
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-2612-11879",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Task Vector Reuse Along Pre-Training Trajectories…",
+      "title_en": "Task Vector Reuse Along Pre-Training Trajectories: Predicting and Accelerating Post-Training Evaluation",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.11879",
+      "published_date": "2026-12-07",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.11879"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-12225",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid…",
+      "title_en": "DreamLite2: Efficient On-Device Image Generation and Editing with Hybrid Diffusion Transformer",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.12225",
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.12225"
+    },
+    {
+      "slug": "fold-gui-rl-cursortouch-windows-mcp-mcp-server-for-compu",
+      "section": "opensource",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "CursorTouch/Windows-MCP: MCP Server for Computer Use in Windows",
+      "title_en": "CursorTouch/Windows-MCP: MCP Server for Computer Use in Windows",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/CursorTouch/Windows-MCP",
+      "published_date": "2026-12-10",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-13085",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "WebLinker：状态转移图引导的自主网页智能体轨迹合成",
+      "title_en": "WebLinker: State-Transition Graph Guided Trajectory Synthesis for Autonomous Web Agents",
+      "one_line_takeaway": "利用状态转移图引导网页智能体合成高质量轨迹，缓解动态环境数据瓶颈。",
+      "url": "https://arxiv.org/abs/2612.13085",
+      "published_date": "2026-12-08",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.13085"
+    },
+    {
+      "slug": "fold-gui-rl-2612-13637",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for…",
+      "title_en": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.13637",
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.13637"
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-at-6-901-tok-s-on-a-single-rtx",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B at 6,901 tok/s on a single RTX 5090 (batch 32) (Activity: 243)…",
+      "title_en": "Qwen4-35B at 6,901 tok/s on a single RTX 5090 (batch 32) (Activity: 243): A Hugging Face package",
+      "one_line_takeaway": "属「推理引擎与系统优化 / 多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/Qwen_AI/comments/1yf8flk/qwen435b_at_6901_toks_on_a_single_rtx_5090_batch/",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-serving-stack",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vLLM v0.35.0发布：新增模型支持与GDS KV卸载",
+      "title_en": "Serving stack",
+      "one_line_takeaway": "vLLM更新支持多款新模型与GDS显存卸载，直接提升推理服务吞吐。",
+      "url": "https://x.com/vllm_project/status/2130266383263113609",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-12181",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PIDSBench：基于溯源的入侵检测评估基准",
+      "title_en": "PIDSBench: Towards Solid Ground for Evaluating Provenance-based Intrusion Detection",
+      "one_line_takeaway": "聚焦溯源图入侵检测评估基准，与视觉开放集及GUI强化学习方向无关。",
+      "url": "https://arxiv.org/abs/2612.12181",
+      "published_date": "2026-12-07",
+      "venue_or_source": "arXiv cs.CR",
+      "arxiv_id": "2612.12181"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-13675",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+      "title_en": "OSCP: Ordered State-Change Prediction for Reinforcement Learning of Agents",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 84.6%, 73.9%）",
+      "url": "https://arxiv.org/abs/2612.13675",
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.13675"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-11567",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+      "title_en": "Armil: Verifiable Recursive Self-Improvement of AI Infrastructure",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 88.5%, -9.5%）",
+      "url": "https://arxiv.org/abs/2612.11567",
+      "published_date": "2026-12-07",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.11567"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-13684",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+      "title_en": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.13684",
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.13684"
+    },
+    {
+      "slug": "fold-vlm-infra-looped-transformers-in-production",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "生产环境中的循环层Transformer架构剖析",
+      "title_en": "Looped transformers in production",
+      "one_line_takeaway": "剖析循环层Transformer在生产环境的应用，通过层循环换取推理深度。",
+      "url": "https://x.com/SemiAnalysis_/status/2130154584865698083",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-glm-5",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "GLM-5.4循环层架构与KV缓存复用细节",
+      "title_en": "GLM-5",
+      "one_line_takeaway": "GLM-5.4循环复用28层权重与KV缓存，几乎不增显存即可加深网络。",
+      "url": "https://x.com/SemiAnalysis_/status/2130154589378810144",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-rubin-nvl72-delivers-up-to-5x-the-perform",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Rubin NVL72在Kimi K3.1 Pro上的推理性能表现",
+      "title_en": "Rubin NVL72 : Delivers up to 5x the performance of GB300 NVL72 on Kimi K3",
+      "one_line_takeaway": "Rubin架构集群跑通Kimi推理实现数倍性价比提升，偏硬件宣传参考。",
+      "url": "https://x.com/SemiAnalysis_/status/2130441065924538437",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-microsoft-markitdown-python-tool-for-convert",
+      "section": "opensource",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "microsoft/markitdown: Python tool for converting files and office documents…",
+      "title_en": "microsoft/markitdown: Python tool for converting files and office documents to Markdown.",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/microsoft/markitdown",
+      "published_date": "2026-12-10",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-13504",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "What Memory Do World Models Need?",
+      "title_en": "What Memory Do World Models Need?",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.13504",
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.13504"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-13700",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "title_en": "WearAct: Streaming, High-Quality and Interactive Video Virtual Try-On",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.13700",
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.13700"
+    },
+    {
+      "slug": "fold-vlm-infra-commenters-noted-that-for-local-home-setu",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Commenters noted that for local/home setups the tradeoff is likely poor…",
+      "title_en": "Commenters noted that for local/home setups the tradeoff is likely poor: KV cache is relatively ",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/?ainews_item=139",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-kv-cache-quantization",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "KV-cache quantization",
+      "title_en": "KV-cache quantization",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=54",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-serving-vllm-has-day-0-support-with-word",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Serving : vLLM has day-0 support with word timestamps ( @vllm_project )",
+      "title_en": "Serving : vLLM has day-0 support with word timestamps ( @vllm_project )",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=60",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

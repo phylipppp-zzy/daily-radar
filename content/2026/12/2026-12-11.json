@@ -1,0 +1,1036 @@
+{
+  "date": "2026-12-11",
+  "weekday_zh": "周五",
+  "generated_at_cst": "2026-12-11 09:26:22 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 8 条高信噪比动态（GUI-RL 论文 3 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 5 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[GUI-RL] 空间隐形、时间可见：对抗GUI智能体的运动视觉验证码MVCAP；[GUI-RL] DuplexWorld-Omni：日常场景全双工视听交互智能体实时…。"
+  ],
+  "highlights_top3": [
+    "• [GUI-RL] 空间隐形、时间可见：对抗GUI智能体的运动视觉验证码MVCAP（人类99.6% vs 最优Agent 16.8%）",
+    "• [GUI-RL] DuplexWorld-Omni：日常场景全双工视听交互智能体实时评测基准（最优系统3阶段全通率31.7%）",
+    "• [GUI-RL] qwenlm：Qwen 4 Air在开源电脑操作仓库PR中泄露及OPCBench部分跑分（OPCBench 80.11 (61/100题)）"
+  ],
+  "special_conference_banner": {
+    "slug": "neurips-2026",
+    "name": "NeurIPS 2026",
+    "ccf_grade": "A",
+    "headline": "🎯 NeurIPS 2026 开会与论文集上线窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/neurips-2026.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "gui-rl-2609-27461",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "空间隐形、时间可见：对抗GUI智能体的运动视觉验证码MVCAP",
+      "title_en": "Invisible in Space, Visible in Time: Motion Vision CAPTCHA against GUI Agents",
+      "one_line_pain": "针对静态空间验证码被多模态GUI智能体轻易破解的痛点，提出三层动态背景伪装运动视觉验证码及600题基准",
+      "metric_badges": [
+        {
+          "text": "人类99.6% vs 最优Agent 16.8%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "600题浏览器实时基准",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Zeyu Zhang",
+        "Dingyi Rong",
+        "Zijian Chen",
+        "Zicheng Zhang",
+        "Xiongkuo Min",
+        "Guangtao Zhai"
+      ],
+      "published_date": "2026-12-08",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2609.27461",
+      "url_pdf": "https://arxiv.org/pdf/2609.27461",
+      "url_arxiv_html": "https://arxiv.org/html/2609.27461",
+      "url_github": "https://github.com/zeyu1998/mvcap",
+      "url_hf": "https://huggingface.co/papers/2609.27461",
+      "arxiv_id": "2609.27461",
+      "doi": "",
+      "github_stars": 0,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Most existing visual CAPTCHAs remain spatially solvable: the required information is exposed by static appearance, local structure, and interface state. This assumption is weakened by advances in multimodal large language models (MLLMs) and Graphical User Interface (GUI) agents, which exhibit strong visual perception, reasoning, and browser interaction capabilities. We propose Motion Vision CAPTCHA (MVCAP), a hierarchical motion-based CAPTCHA framework in which target semantics are instantiated as motion-defined foreground structures and become recoverable only through temporal segregation from a dynamically evolving background. Built on this shared principle, MVCAP is instantiated in three perceptually progressive levels: coherent motion, structural motion, and biological motion. To evaluate this framework, we introduce MVCAP-Bench, a browser-based benchmark with 600 live CAPTCHA instances, together with a matched foreground-only control benchmark, MVCAP-Bench-FG. We evaluate humans, Browser Use agents, native computer use agents, and a supplementary offline VQA setting derived from the same instances. Results reveal a substantial human--agent gap: on the full MVCAP-Bench, human accuracy reaches 99.6%, whereas the best GUI agent achieves only 16.8%, close to the six-way chance level. The foreground-only control further shows that the key difficulty comes from dynamic background camouflage rather than answer format or browser interaction alone. These findings identify a measurable human--agent perception gap and position MVCAP-Bench as a benchmark for studying motion-defined perception in current agents. The benchmark and generation code are available at https://github.com/zeyu1998/MVCAP.",
+      "four_elements": {
+        "pain_point": "① 现有视觉验证码（包括文字、图像识别及多步推理类如reCAPTCHA、GeeTest、Arkose MatchKey）普遍依赖“空间可解”假设，答案线索直接暴露在静态画面、局部纹理与当前界面状态中。随着多模态大模型细粒度视觉感知和GUI智能体多步浏览器操作能力增强，这类静态空间线索正被自动化智能体可靠提取，导致传统人机区分防线失效。",
+        "mechanism": "② 论文提出运动视觉验证码框架MVCAP，核心改动是将目标语义从“静态外观”转移到“时序运动分离”：（1）将前景语义编码为由运动定义的结构，并嵌入动态演化的背景伪装中，使目标在孤立单帧内不可读，只能通过跨帧时间积分从背景中分离；（2）按人类视觉系统的运动感知层次设计三个递进难度：一致性运动（coherent motion）、结构运动（structural motion）与生物运动（biological motion）；（3）在实时浏览器页面以循环播放视频加六选一文本问答呈现，并构造去除动态背景伪装、保持目标/提示/选项/界面一致的仅前景对照基准MVCAP-Bench-FG，用于剥离题型与浏览器交互本身的难度。注：所给材料未单列具体的渲染帧率、噪声纹理生成细节与光流伪装算法。",
+        "experiments_summary": "③ 实验在自建浏览器实时基准MVCAP-Bench（共600题，三层各200题，六选一随机猜测约16.7%）及匹配对照基准MVCAP-Bench-FG上进行，评测对象包括人类、Browser Use框架（接入10个商业多模态模型）、原生计算机使用智能体（GPT-5.4、Claude-Sonnet-4.6、Gemini-3-Flash）以及同源衍生的离线VQA设置。在完整MVCAP-Bench上，人类准确率达99.6%，最优GUI智能体仅16.8%（接近随机水平）；作者指出FG对照表明主要难度源于动态背景伪装而非答题格式或浏览器操作。指标分母按600个独立任务实例计算，但所给材料未单列MVCAP-Bench-FG、离线VQA及三层子集的实际分数，亦未给出最优智能体具体型号、模型参数量、人类被试人数、算力/API调用预算、步数上限及随机种子数与波动。（⚠️ 原文待核数字：16.7%、10）",
+        "repro_and_reference": "④ 基准与生成代码已开源（GitHub: zeyu1998/MVCAP）。因实验不涉及模型训练，主要基于浏览器自动化框架调用商业多模态API，本地GPU算力门槛较低，复现成本主要集中在600题×多模型×多步截图推理的API费用与浏览器运行稳定性；但所给材料未说明仓库是否完整包含所有智能体评测脚本、提示词及离线VQA抽帧管线。",
+        "experiment_rows": [
+          {
+            "benchmark": "MVCAP-Bench（完整动态背景）",
+            "metric": "任务准确率（六选一）",
+            "value": "99.6%",
+            "baseline_delta": "",
+            "setup_note": "人类被试；分母为600个浏览器实时实例（三层各200题），人类人数与测试耗时所给材料未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "MVCAP-Bench（完整动态背景）",
+            "metric": "任务准确率（六选一）",
+            "value": "16.8%",
+            "baseline_delta": "较人类低82.8个百分点（接近六选一随机水平约16.7%）",
+            "setup_note": "最优GUI智能体；分母为600个浏览器实时实例，基于截图观察与GUI交互，具体模型名、步数预算与种子数所给材料未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "82.8",
+              "16.7%"
+            ]
+          }
+        ],
+        "backbone_and_params": "Browser Use评测10个多模态基座（GPT-5-mini、GPT-5.4、Claude-Sonnet-4.6、Claude-Opus-4.6、Gemini-3-Flash、Gemini-3.1-Pro、GLM-4.6V、Kimi-K2.5、Doubao-Seed-2.0-pro、Qwen3.5-Plus），原生computer-use评测GPT-5.4、Claude-Sonnet-4.6、Gemini-3-Flash；各模型具体参数量原文未单列。",
+        "gpu_and_duration": "无训练阶段；推理侧依托浏览器环境与多模态API运行，具体硬件配置、单题耗时与总运行时长所给材料未单列。",
+        "seeds_note": "所给材料未单列随机种子数、重复评测次数及结果方差。",
+        "verdict_label": "思路切中要害但抗攻待验",
+        "verdict_reason": "在600题浏览器实时基准上，人类99.6%与最优GUI智能体16.8%（近随机猜测）的悬殊差距，直接点中了当前截图驱动智能体缺乏时序运动分离能力的软肋；但所给材料缺少FG对照组与离线VQA具体数值，且尚未验证面对视频流抓取与光流预处理等专门攻击时的防御上限。",
+        "critique_points": [
+          "核心安全假设依赖攻击者仅在浏览器内通过离散截图作答。现实对抗中，攻击方可直接录屏或截获循环视频流，借助经典光流估计、帧间差分、背景减除或针对合成运动微调的轻量级视频网络来分离前景；所给材料仅限定在通用GUI智能体威胁模型下，需补充白盒/灰盒视频流+光流预处理攻击实验以检验防御泛化性。",
+          "评测口径上，人类连续观看流畅视频，而Browser Use与原生computer-use智能体仅能依赖离散截图观察，输入端时序带宽本身不对等，16.8%的接近随机成绩可能很大程度源于截帧频率过低而非模型完全无运动感知；所给片段未披露离线VQA抽帧率、交互步数上限、API预算及随机种子方差，需补充高帧率原生视频MLLM基线和等时间/帧率预算对照。",
+          "虽然作者设置了去背景伪装的MVCAP-Bench-FG对照，但所给材料未公布FG实际得分及三层运动（一致性/结构/生物）的分项成绩，无法判断“单帧完全不可解”是否严格成立以及三层设计是否呈现有效梯度；需补充单帧静态VQA准确率验证与不同背景伪装强度下的消融曲线，以独立确认动态伪装与分层机制的真实贡献。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.4
+    },
+    {
+      "slug": "gui-rl-2612-14354",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "DuplexWorld-Omni：日常场景全双工视听交互智能体实时评测基准",
+      "title_en": "DuplexWorld-Omni: Live benchmarking of full-duplex audio-visual agents on everyday tasks",
+      "one_line_pain": "针对现有基准割裂实时对话、视听感知与环境交互的缺陷，构建5类动态环境共360题全双工视听工具基准",
+      "metric_badges": [
+        {
+          "text": "最优系统3阶段全通率31.7%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "360题/1133小时实时评测",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Aryan Vijay Bhosale",
+        "Kaousheik Jayakumar",
+        "Harshit Rajgarhia",
+        "Akhil Pothanapalli",
+        "Ramani Duraiswami",
+        "Abhishek Mukherji",
+        "Dinesh Manocha"
+      ],
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.14354",
+      "url_pdf": "https://arxiv.org/pdf/2612.14354",
+      "url_arxiv_html": "https://arxiv.org/html/2612.14354",
+      "url_github": "https://github.com/duplexworld/duplexworld-benchmark",
+      "url_hf": "https://huggingface.co/datasets/CentificAIResearch",
+      "arxiv_id": "2612.14354",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Personal AI assistants must perceive and understand changes in their surroundings while interacting with them and simultaneously maintaining a conversation with the user. Existing benchmarks do not evaluate full-duplex audio-visual interaction in evolving environments where an assistant's actions shape subsequent events and task outcomes. We introduce DuplexWorld-Omni, a benchmark for real-time audio-visual full-duplex interaction comprising 360 three-stage tasks across five simulated environments: computer use, smart homes, Minecraft, pedestrian navigation and in-car assistance. Each task evaluates tool use across three stages and audio-visual perception through three cues that require agents to distinguish relevant events from distractors. We extend the $τ^2$-bench framework with streaming video and interactive simulated environments to evaluate audio-visual perception and tool use during ongoing conversations. The strongest audio-visual speech system, a closed cascaded baseline, completes all three task stages in only 31.7% of tasks, handles 49.0% of user audio cues and only 32.6% of positive visual cues. Through extensive evaluation across 9 systems over 1,133 hours of live audio-visual evaluation, we show that models struggle to perceive audio-visual cues and complete tasks while maintaining full-duplex interaction.\n[Comment: Project page: https://duplexworld.github.io/omni, Code: https://github.com/duplexworld/duplexworld-benchmark, Dataset: https://huggingface.co/datasets/CentificAIResearch/duplex-world-omni]",
+      "four_elements": {
+        "pain_point": "① 现有评测基准把全双工语音对话、流式视听感知和环境操作割裂开来：全双工语音基准没有画面也不调用工具；流式视听基准只是回放静态录播视频，智能体的响应无法改变环境；语音智能体基准缺少视觉输入；电脑操作基准没有实时说话的用户且环境会静止等待动作；Gaia2虽允许环境自演化但仅限文本交互。真实个人助手必须在持续语音聊天、随时应对打断的同时，从不断变化的音视频流中识别关键事件并调用工具改变环境，现有评测无法暴露三者耦合时的真实翻车。",
+        "mechanism": "② 论文在τ²-bench框架（并借鉴τ-Voice）基础上引入流式视频、模拟说话用户与可响应动作的实时仿真环境，构建DuplexWorld-Omni基准：（1）覆盖电脑使用、智能家居、Minecraft、行人导航与车载助手5类日常仿真世界，共360道三阶段任务；（2）每道任务要求智能体在持续全双工口语对话中，跨3个阶段调用工具完成目标，同时处理3个音视频线索——包括需要响应的正向视觉线索与用户语音线索（如临时改主意或新增约束），以及必须忽略的视觉干扰物与背景/第三方人声干扰；（3）评测按客观程度从高到低分三层执行：先用代码校验最终世界状态及工具调用序列与相对时序，再对带时间戳的对话文本做字符串匹配，匹配失败时回退至LLM裁判（GPT-6 Astra, medium）检查自然语言断言。",
+        "experiments_summary": "③ 实验在9个系统上累计运行1,133小时实时音视频评测，每道任务独立运行3次（共360题）。指标分母按每题3次运行先取均值再跨360题平均，汇报三阶段全通的任务成功率、3次中至少成功1次的pass@3、分类型线索处理率，以及对话指标（2秒内4词以上接管率TOR@2、附和选择性与延迟中位数）。所给材料公布的核心数字显示：最强的音视频语音系统（一个闭源级联基线）仅在31.7%的任务中完成全部3个阶段，用户语音线索处理率为49.0%，正向视觉线索处理率仅32.6%。但所给片段未单列9个被测系统的具体名单与参数量、端到端与级联架构的横向对比、5类环境的分项表现、干扰线索得分、pass@3、3次运行的方差以及算力配置。（⚠️ 原文待核数字：4、5）",
+        "repro_and_reference": "④ 作者已公开评测代码（GitHub: duplexworld/duplexworld-benchmark）与数据集（Hugging Face: CentificAIResearch/duplex-world-omni），具备明确工程复现入口。但复现成本显著高于常规静态基准：9个系统累计1,133小时的实时音视频交互意味着单系统完整跑完（360题×3次）需上百小时墙钟时间与可观的流式多模态API开销，且需搭建5类交互仿真环境（含桌面操作与Minecraft）并接入GPT-6 Astra裁判；所给材料未单列本地部署开源模型的GPU门槛。",
+        "experiment_rows": [
+          {
+            "benchmark": "DuplexWorld-Omni",
+            "metric": "3阶段全通任务成功率",
+            "value": "31.7%",
+            "baseline_delta": "",
+            "setup_note": "最强音视频语音系统（闭源级联基线）；360题每题3次运行先题内平均再跨题平均，模型名与方差未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "DuplexWorld-Omni",
+            "metric": "用户语音线索处理率",
+            "value": "49.0%",
+            "baseline_delta": "",
+            "setup_note": "最强音视频语音系统（闭源级联基线）；360题×3次运行平均，未单列非用户干扰音频误触发率",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "DuplexWorld-Omni",
+            "metric": "正向视觉线索处理率",
+            "value": "32.6%",
+            "baseline_delta": "",
+            "setup_note": "最强音视频语音系统（闭源级联基线）；360题×3次运行平均，未单列视觉干扰物误触发率",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "评测覆盖9个系统（其中最优者为闭源级联音视频语音基线），语言断言回退裁判为GPT-6 Astra (medium)；9个系统的具体基座模型名称与参数量原文未单列。",
+        "gpu_and_duration": "无训练阶段；实时音视频评测累计耗时1,133小时（覆盖9个系统、360题×3次运行），具体使用的GPU型号、卡数及单系统成本所给材料未单列。",
+        "seeds_note": "每题运行3次以计算均值与pass@3，但所给材料未单列随机种子设置及3次运行间的方差或置信区间。",
+        "verdict_label": "场景稀缺扎实但缺分项拆解",
+        "verdict_reason": "该基准首次把实时全双工语音、流式视听线索与可响应动作的动态环境耦合到同一评测框架，1,133小时实测下最强闭源级联基线三阶段全通率仅31.7%、正向视觉线索处理率仅32.6%，直击多模态实时交互短板；但所给片段缺少9个系统的分项结果与误差拆解，建议查阅完整实验表确认各环境与架构差异。",
+        "critique_points": [
+          "基准依赖5类仿真环境与模拟说话用户，其语音打断时机、背景噪声类型与桌面/Minecraft渲染画面仍处于受控分布，向真实物理世界（如复杂混响、镜头抖动遮挡与非规范口语纠错）的泛化性尚未证实；且所给材料仅报总体均值，需核查31.7%的低全通率是否由少数高操作难度环境（如Minecraft或电脑使用）拉低。",
+          "语言层评测在字符串匹配失败后回退至GPT-6 Astra (medium)裁判，但所给片段未披露状态/动作/语言三类判分及LLM裁判触发的占比与人工复核一致率；同时，实时全双工评测对流式抽帧率、网络抖动与级联管线端到端延迟高度敏感，不同系统在帧率、延迟容忍度与算力预算上是否拉齐，以及3次运行的方差是否足以翻转系统排名，均需对照核验。",
+          "线索总分（All）合并了正向线索与干扰线索，文中已指明“完全不动作的智能体在干扰线索可得100%、正向线索为0%”，因此仅看正向率或总分易受动作保守度偏差影响；更关键的是，31.7%的瓶颈究竟源于“全双工并发对话带来的实时调度冲突”，还是“单模态工具调用或视频理解本身未过关”，需在固定基座下做“改回合制对话”“去干扰线索”“离线非实时执行”的消融对照才能剥离真正的新增难度。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.4
+    },
+    {
+      "slug": "gui-rl-qwen-4-air-leaked-in-qwen-s-github-repo-activity",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "qwenlm",
+        "Latent Space"
+      ],
+      "title_zh": "Qwen 4 Air在开源电脑操作仓库PR中泄露及OPCBench部分跑分",
+      "title_en": "Qwen 4 Air leaked in Qwen's GitHub repo (Activity: 392): A Qwen GitHub PR in QwenLM/open-compute",
+      "one_line_pain": "开源电脑操作仓库PR泄露未官宣模型Qwen 4 Air，公布61/100题OPCBench局部跑分80.11",
+      "metric_badges": [
+        {
+          "text": "OPCBench 80.11 (61/100题)",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "领先DeepSeek V4.1 Flash",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/Qwen_AI/comments/1yguvla/qwen_4_air_leaked_in_qwens_github_repo/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/qwenlm/open-computer-use",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen 4 Air leaked in Qwen's GitHub repo (Activity: 392): A Qwen GitHub PR in QwenLM/open-computer-use#9 reportedly references Qwen 4 Air, with partial OPCBench results over 61/100 tasks: Qwen 4 Air scores 80.11 , behind GPT 6.1 Sol at 84.74 and ahead of DeepSeek V4.1 Flash at 71.72 . The post contrasts this with AA Intelligence Index v5 context where Qwen-family models score much lower than Claude/GPT variants, but notes OPCBench is a single benchmark and not directly mappable to AAII. Commenters speculate Air may replace Flash Next rather than Plus , with disagreement over scale: one argues the score implies a very large ~500B model, while another maps the “Air” branding to GLM-style MoE models around ~110–128B total parameters aimed at local use. There is also skepticism that strong benchmark performance may reflect benchmark overfitting or narrow capability spikes, with expectations that real user testing or AAII may rate it lower. \n Commenters speculated that Qwen 4 Air may replace the existing Qwen Flash/Flash Next naming, but its leaked benchmark score was viewed as too high for a typical Flash-tier model. One user argued the score implies something closer to a ~500B parameter model rather than a lightweight Flash-class release.",
+      "four_elements": {
+        "pain_point": "① 该条目并非正式学术论文，而是社区在QwenLM/open-computer-use#9的GitHub PR中发现的未发布模型泄露线索与残缺跑分。研究者普遍关注开源模型在电脑操作任务上的真实能力边界，以及Qwen系列在综合基准（如AA Intelligence Index v5）上落后于Claude/GPT变体的现状是否出现实质反转，但仅凭单次PR中的局部数字无法判断这是架构跃升、体量放大还是单榜过拟合。",
+        "mechanism": "② 所给材料为Latent Space [AINews]对GitHub PR的二手转述，未披露任何模型架构、训练数据、后训练/强化学习方法或电脑操作框架改动细节。社区仅围绕命名与规模提出两种相互矛盾的推测：一种认为Air可能替代Flash/Flash Next定位，但其高分暗示参数量或接近约500B；另一种类比GLM系Air命名，推测其为面向本地部署的约110–128B总参数MoE模型。两者均无官方实证支撑。",
+        "experiments_summary": "③ 泄露材料仅给出OPCBench全集100题中61题的部分结果（未说明分母61题的选取规则及剩余39题缺失原因，也未写明指标具体定义和尝试次数）：Qwen 4 Air得分80.11，落后于GPT 6.1 Sol（84.74，低4.63分），领先DeepSeek V4.1 Flash（71.72，高8.39分）。报道明确提醒OPCBench为单一基准，无法直接对应AA Intelligence Index v5表现；模型真实参数量、GPU卡数、评测耗时、交互步数预算及随机种子数均未单列。（⚠️ 原文待核数字：39、4.63、8.39）",
+        "repro_and_reference": "④ 虽关联开源仓库qwenlm/open-computer-use（PR #9），但Qwen 4 Air权重、推理API、技术报告及完整100题评测日志均未公开，现阶段完全无法独立复现或核查80.11分真伪；研究者应待官方发布完整权重与评测协议后再评估算力门槛与复现价值。",
+        "experiment_rows": [
+          {
+            "benchmark": "OPCBench（61/100部分子集）",
+            "metric": "得分（具体口径原文未单列）",
+            "value": "80.11",
+            "baseline_delta": "较GPT 6.1 Sol(84.74)低4.63；较DeepSeek V4.1 Flash(71.72)高8.39",
+            "setup_note": "Qwen 4 Air；分母仅为61/100题，抽样方式、参数规模、步数预算与种子数均未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "4.63",
+              "8.39"
+            ]
+          },
+          {
+            "benchmark": "OPCBench（61/100部分子集）",
+            "metric": "得分（具体口径原文未单列）",
+            "value": "84.74",
+            "baseline_delta": "",
+            "setup_note": "GPT 6.1 Sol基线；分母为61/100题，评测配置与预算未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OPCBench（61/100部分子集）",
+            "metric": "得分（具体口径原文未单列）",
+            "value": "71.72",
+            "baseline_delta": "",
+            "setup_note": "DeepSeek V4.1 Flash基线；分母为61/100题，评测配置与预算未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "提及Qwen 4 Air、GPT 6.1 Sol与DeepSeek V4.1 Flash；三者真实架构与参数量原文未单列（仅含社区对Qwen 4 Air约为500B或110–128B MoE的猜测）。",
+        "gpu_and_duration": "所给材料未单列训练与推理所使用的GPU型号、卡数及运行时长。",
+        "seeds_note": "所给材料未单列随机种子数、重复评测次数及结果方差。",
+        "verdict_label": "传闻残缺跑分暂不采信",
+        "verdict_reason": "该条目仅为GitHub PR泄露的二手新闻转述，既无模型权重与方法说明，又仅覆盖OPCBench 61/100题的残缺子集（80.11分），且社区已质疑可能存在单榜过拟合或体量错配，目前缺乏精读与复现基础。",
+        "critique_points": [
+          "所给材料仅含单一基准OPCBench上61/100题的局部成绩，报道同时指出Qwen系列在AA Intelligence Index v5上显著低于Claude/GPT变体；在未补齐剩余39题结果、未验证跨环境电脑操作与通用推理基准、且未排除数据污染前，80.11分无法支撑泛化结论，存在明显单榜过拟合风险。",
+          "分母仅涵盖61/100题且未说明缺失的39题是否因运行超时、环境报错或难度过高被排除，易引入选择偏差；同时三款对比模型在agent脚手架、最大步数、思考token预算、采样温度与多次尝试次数上是否公平对齐均未交代，且Qwen 4 Air真实参数量不明（社区在110–128B MoE与500B间存在巨大分歧），无法区分收益来自规模扩张还是能力改进。",
+          "材料没有任何关于模型架构、训练数据或电脑操作专用后训练机制的技术披露，亦无控制数据与基座的消融实验；待官方正式发布后，应在统一开源脚手架下复测完整100/100题及独立第三方基准，并在等参数/等推理成本条件下与同级模型对照，才能独立识别真实进步。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "vlm-infra-qwen4-35b-running-on-iphone-activity-579-the-i",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "thinkoffapp",
+        "Latent Space"
+      ],
+      "title_zh": "TensorFold在8GB内存iPhone上离线运行Qwen4-35B-A3B的专家流式推理演示",
+      "title_en": "Qwen4 35B running on iPhone (Activity: 579): The image is a technical screenshot, not a meme: it",
+      "one_line_pain": "针对35B模型难进手机8GB内存的痛点，TensorFold用专家流式加载实现iPhone约4.3GB内存离线推理",
+      "metric_badges": [
+        {
+          "text": "iPhone 16 Pro Max 4.3GB RAM",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "Qwen4-35B-A3B离线推理",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLM/comments/1yg4rzp/qwen4_35b_running_on_iphone/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/thinkoffapp/tensorfold-iphone",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen4 35B running on iPhone (Activity: 579): The image is a technical screenshot, not a meme: it shows an iPhone chat UI labeled “Qwen4-35B-A3B” powered by TensorFold, claiming fully offline local inference. The post says the model runs on an 8GB iPhone 16 Pro Max, using about 4.3 GB RAM via optimized expert streaming , with source code released at ThinkOffApp/tensorfold-iphone ; building currently requires Xcode and an Apple developer account. Commenters questioned how novel this is compared with existing on-device LLM apps, and asked for missing practical details: battery drain, real token/s latency, and whether the app can interact with phone data or control other apps. \n Several commenters focused on the feasibility of running a 35B-parameter Qwen4 model on an iPhone with only 4.3 GB of memory, asking whether it must be heavily quantized . A 35B model fitting in that footprint would imply extremely aggressive quantization and/or memory offloading, making quantization format, context length, KV-cache size, and actual tokens/sec critical details.",
+      "four_elements": {
+        "pain_point": "① 在智能手机端侧离线部署35B级大参数混合专家（MoE）模型时，受限于手机总内存（如iPhone 16 Pro Max仅8GB），常规全量加载会直接内存溢出（OOM）导致无法运行。本条目为社区传播的技术截图与开源应用演示，展示在iPhone上离线跑通Qwen4-35B-A3B，但仅凭单张聊天界面截图尚无法证明其实用速度与生成质量。",
+        "mechanism": "② 所给材料仅说明TensorFold引擎通过“优化的专家流式加载（optimized expert streaming）”将运行内存控制在约4.3GB，实现完全离线本地推理；结合社区技术质疑，35B模型装入4.3GB内存必然依赖激进低比特量化和/或从闪存按需卸载/流式加载专家权重。具体的量化位宽与格式、闪存预取调度、KV缓存压缩策略及支持的上下文长度原文均未单列。",
+        "experiments_summary": "③ 所给材料为二手资讯摘录，不含任何基准准确率、困惑度、生成速度（tokens/sec）、首字延迟、续航掉电或与其他端侧推理框架的实测对比数字，仅给出单一内存声明：在8GB内存的iPhone 16 Pro Max上占用约4.3GB RAM。量化方案、上下文长度、测试轮次、热降频与随机种子均未单列。",
+        "repro_and_reference": "④ 源码已公开于GitHub（ThinkOffApp/tensorfold-iphone），具备直接审查代码与真机实测的入口，不依赖云端GPU；但编译运行需要macOS上的Xcode、Apple开发者账号及8GB内存级别iPhone真机，且所给材料未说明对应量化权重的下载来源与闪存占用。",
+        "experiment_rows": [],
+        "backbone_and_params": "界面标注为Qwen4-35B-A3B（35B总参数、3B激活参数的MoE模型命名），具体量化格式与权重配置原文未单列。",
+        "gpu_and_duration": "无训练阶段；推理设备为8GB内存iPhone 16 Pro Max（约占4.3GB RAM），具体生成速度（tokens/sec）与运行时长所给材料未单列。",
+        "seeds_note": "所给材料未单列随机种子数、多次测试延迟波动及持续运行下的降频情况。",
+        "verdict_label": "开源端侧演示缺关键实测",
+        "verdict_reason": "该项目开源了在8GB iPhone上以约4.3GB内存离线运行Qwen4-35B-A3B的源码（ThinkOffApp/tensorfold-iphone），对端侧MoE专家流式调度具备一定工程参考价值；但材料缺乏tokens/sec吞吐、量化精度损失、上下文长度与能耗等核心实测，且非正式论文，暂无法判断其实用性与学术新意。",
+        "critique_points": [
+          "将35B参数MoE模型压缩至4.3GB运行内存高度依赖激进量化与闪存专家流式换入，在长上下文导致KV缓存膨胀、多轮对话触发高专家切换率造成闪存I/O瓶颈，以及持续推理引发手机发热降频时，生成速度与输出质量均可能急剧退化；所给材料仅凭单张聊天截图，缺乏任何压力测试与泛化证据。",
+          "材料没有任何端侧推理基线对比（如与llama.cpp、MLC-LLM或MLX在同款iPhone上的速度与内存对照），也未说明4.3GB是平均常驻内存还是峰值统一内存，更缺失tokens/sec、首字延迟与电池消耗指标，无法核实其相对既有端侧LLM应用的真实工程优势。",
+          "材料未拆分激进低比特量化与“专家流式加载”各自的收益，也未评估量化带来的质量掉点；建议基于开源仓库在固定同一Qwen4-35B-A3B权重与量化位宽下，测试关闭流式预取的消融以及与同内存预算全常驻小模型（如4B–7B稠密模型）在速度-质量曲线上的对照，以识别真实机制贡献。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "vlm-infra-qwen4-35b-a3b-nvfp4-20",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "gizai",
+        "Latent Space"
+      ],
+      "title_zh": "GizInfer/Gizlang运行NVFP4量化Qwen4-35B-A3B消费级GPU高速推理与社区实测",
+      "title_en": "Qwen4-35B-A3B (NVFP4, 20",
+      "one_line_pain": "针对消费卡跑35B MoE显存吃紧与速度慢的痛点，GizInfer借NVFP4与热专家流式调度提速但核心引擎闭源",
+      "metric_badges": [
+        {
+          "text": "RTX 5090批吞吐8569 tok/s",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "16k上下文三方实测降至21.7 tok/s",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：single GPU",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLaMA/comments/1ygtn9k/qwen435ba3b_nvfp4_208gb_8569_toks_batched_on_rtx/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/gizai/gizlang",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen4-35B-A3B (NVFP4, 20.8GB): 8,569 tok/s batched on RTX 5090, 1,677 tok/s on 16GB 4070 Ti SUPER, 114 tok/s on an 8GB laptop (Activity: 509): GizAI announced benchmarks for Qwen4-35B-A3B quantized to NVFP4 ( 20.8GB ) running on its custom GizInfer/Gizlang stack, claiming no Python/PyTorch/vLLM/CUDA-toolkit dependency and direct compilation to NVIDIA PTX, AMD LLVM IR, and Apple Metal. Reported throughput includes RTX 5090: ~390–750 tok/s single-user and 8,569 tok/s over 32 concurrent requests; 4070 Ti SUPER 16GB: ~340–459 tok/s single-user and 1,677 tok/s batched; RTX 4060 Laptop 8GB: 114 tok/s ; and AMD Strix Halo 8060S UMA: 245 tok/s single-user / 578 tok/s over 8 requests, with automatic hot-expert VRAM placement and RAM streaming claimed to preserve logits exactly. The project states the language/compiler/runtime/GPU kernel layer/CLI are Apache-2.0 on GitHub , while the actual inference plugins @giz/llm and @giz/ai-media are free but closed-source; full benchmark details are at gizstack.com/inference . The main technical skepticism in comments was around openness and reproducibility: one commenter warned that the inference engine is closed-source proprietary , despite surrounding tooling being open. Another questioned the magnitude of the reported speedups versus existing stacks, noting “Unsloth gives me 40tps on 4070 on desktop” and calling the claims “voodoo.” \n A user benchmarked giz 0.1.0-preview.20261209.26 with gizai/Qwen4-35B-A3B-Gizlang-NV4 using --kv 8 inside an offline Docker container on a ThinkStation P920 with RTX 5060 Ti 16GB , PCIe 3.0 x8, and 128GB DDR4. On a single GPU it placed 124/257 hot experts per layer in VRAM and 133 in pinned RAM, achieving 105.5 tok/s prose decode, 113.2 tok/s JSON decode, but only 21.7 tok/s decode after a 16k prefill; the commenter attributed the poor scaling to PCIe 3.0 x8 bottlenecking RAM-resident experts.",
+      "four_elements": {
+        "pain_point": "① 在8GB–16GB消费级显卡上本地运行35B总参数的混合专家（MoE）模型时，20.8GB量化权重仍超出单卡显存，传统基于Python/PyTorch/vLLM的推理栈易遭遇显存不足、跨内存卸载卡顿与环境依赖沉重等问题。GizAI主打无Python依赖自研编译栈与热专家显存-内存流式调度来拉高消费卡吞吐，但社区对其核心引擎闭源以及官方高吞吐在真实负载下的可复现性提出质疑。",
+        "mechanism": "② GizInfer/Gizlang宣称包含两项核心工程改动：（1）脱离Python、PyTorch、vLLM与CUDA工具链，通过自研语言和编译器直接编译为NVIDIA PTX、AMD LLVM IR及Apple Metal底层GPU内核；（2）面向NVFP4量化的Qwen4-35B-A3B（20.8GB），在显存无法装下全部专家时自动将高频热专家驻留显存、其余冷专家放在锁页内存（pinned RAM）按需流式加载，并声称可与全显存计算保持logits完全一致。但需注意：仅语言/编译器/运行时/内核层与CLI以Apache-2.0开源，真正负责推理的@giz/llm与@giz/ai-media插件免费但闭源，具体量化算子与热专家调度策略原文未单列。",
+        "experiments_summary": "③ 官方给出多硬件解码吞吐（分母为tok/s，区分单用户与多请求并发，但未单列输入输出长度、KV缓存精度与模型质量评测）：RTX 5090单用户约390–750 tok/s、32并发8,569 tok/s；RTX 4070 Ti SUPER 16GB单用户约340–459 tok/s、批处理1,677 tok/s；RTX 4060 Laptop 8GB达114 tok/s；AMD Strix Halo 8060S UMA单用户245 tok/s、8并发578 tok/s。第三方社区用户在ThinkStation P920（RTX 5060 Ti 16GB、PCIe 3.0 x8、128GB DDR4）离线Docker实测giz 0.1.0-preview.20261209.26与--kv 8，每层257个专家中124个驻VRAM、133个驻pinned RAM，短文本散文解码105.5 tok/s、JSON解码113.2 tok/s，但16k prefill后解码骤降至21.7 tok/s。所有测试均未单列随机种子、多次运行方差及NVFP4/KV8下的精度损失。（⚠️ 原文待核数字：0.1、0、20261209.26）",
+        "repro_and_reference": "④ GitHub仓库（gizai/gizlang）仅开源外围编译器与运行时，核心推理插件@giz/llm闭源，因此无法进行白盒代码审计与算法魔改；但官方提供可离线运行的Docker/CLI预览版，在单张16GB消费级显卡上即可低门槛复测端到端吞吐与输出一致性，适合作为黑盒推理引擎做实测评估。",
+        "experiment_rows": [
+          {
+            "benchmark": "GizAI官方吞吐测试（RTX 5090）",
+            "metric": "解码吞吐",
+            "value": "~390–750 tok/s（单用户）/ 8,569 tok/s（32并发）",
+            "baseline_delta": "",
+            "setup_note": "Qwen4-35B-A3B NVFP4(20.8GB)；上下文长度、KV量化、质量指标与方差未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "GizAI官方吞吐测试（RTX 4070 Ti SUPER 16GB）",
+            "metric": "解码吞吐",
+            "value": "~340–459 tok/s（单用户）/ 1,677 tok/s（批处理）",
+            "baseline_delta": "",
+            "setup_note": "热专家VRAM+RAM流式加载；批大小、上下文长度与PCIe带宽未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "GizAI官方吞吐测试（8GB笔记本与UMA）",
+            "metric": "解码吞吐",
+            "value": "114 tok/s（RTX 4060 8GB）/ 245单用户与578 8并发（Strix Halo 8060S）",
+            "baseline_delta": "",
+            "setup_note": "输入输出长度、KV设置与精度检验均未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "社区独立离线Docker实测（RTX 5060 Ti 16GB）",
+            "metric": "解码吞吐（短文 / JSON / 16k prefill后）",
+            "value": "105.5 / 113.2 / 21.7 tok/s",
+            "baseline_delta": "",
+            "setup_note": "giz 0.1.0-preview.20261209.26 + --kv 8，PCIe 3.0 x8 + 128GB DDR4，每层124/257专家驻VRAM、133驻pinned RAM",
+            "verified": false,
+            "unverified_numbers": [
+              "0.1",
+              "0",
+              "20261209.26"
+            ]
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B（NVFP4量化体积20.8GB，社区实测每层含257个专家；具体模型结构与量化细节原文未单列）。",
+        "gpu_and_duration": "无训练阶段；官方推理涵盖RTX 5090、RTX 4070 Ti SUPER 16GB、RTX 4060 Laptop 8GB与AMD Strix Halo 8060S UMA；社区实测使用单张RTX 5060 Ti 16GB（PCIe 3.0 x8 + 128GB DDR4）；总压测耗时所给材料未单列。",
+        "seeds_note": "所给材料未单列随机种子数、多次运行吞吐方差及不同提示词分布的稳定性统计。",
+        "verdict_label": "短文提速亮眼但核心闭源",
+        "verdict_reason": "社区在RTX 5060 Ti 16GB离线Docker中测出105.5–113.2 tok/s短文本解码，说明NVFP4与热专家流式调度在短上下文具备一定实效；但16k prefill后跌至21.7 tok/s、推理插件@giz/llm闭源且缺少同配置开源引擎对照与精度核查，仅宜作黑盒工具跟进而非学术复现。",
+        "critique_points": [
+          "热专家常驻显存+冷专家内存流式传输的核心假设在“长上下文KV缓存挤压显存”“专家路由分散”或“低PCIe带宽”条件下会迅速失效；社区在PCIe 3.0 x8（每层124/257专家驻VRAM、133驻RAM）的独立实测已显示16k prefill后解码从105.5 tok/s骤降至21.7 tok/s，说明官方高吞吐难以直接泛化到长上下文与老平台。",
+          "官方公布的8,569 tok/s（RTX 5090）与1,677 tok/s（4070 Ti SUPER）未提供同硬件、同NVFP4权重、同--kv 8精度及同上下文长度下与vLLM、SGLang或llama.cpp的公平对照，也未公开评测提示词与质量基准（PPL/下游任务）；面对社区反馈Unsloth在4070桌面卡仅约40 tok/s的巨大反差，必须核查是否因极短序列、隐藏精度损失或测速口径差异所致。",
+          "由于实际执行推理的@giz/llm插件闭源，无法通过代码审查区分加速究竟源自NVFP4低比特带宽缩减、KV8压缩、绕过Python调度开销，还是热专家放置算法本身；需在固定同一模型权重下通过黑盒对照测试（开关KV8、对比不同上下文长度与PCIe带宽，并逐token验证官方“与全显存logits完全一致”的声明）来独立识别其真实工程贡献。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "vlm-infra-introducing-ideogram-4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "ideogram-oss",
+        "Latent Space"
+      ],
+      "title_zh": "Ideogram 4.6 Dev开源9.3B文生图与单指令图像编辑模型发布",
+      "title_en": "Introducing Ideogram 4",
+      "one_line_pain": "针对图像编辑易误改非目标区的痛点，Ideogram开源9.3B模型，支持12步无CFG采样与三档精度权重",
+      "metric_badges": [
+        {
+          "text": "9.3B参数 / 12步无CFG",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "bf16(38GB) / fp8(21GB) / nf4(14GB)",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_and_weights",
+      "openness_label": "代码+权重已开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/StableDiffusion/comments/1yguy2b/introducing_ideogram_46_dev_with_open_weights/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/ideogram-oss/ideogram4.6",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Introducing Ideogram 4.6 Dev with Open Weights (Activity: 1624): Ideogram released Ideogram 4.6 Dev as open weights: a 9.3B image generation/editing model optimized for single-instruction image edits while preserving non-target regions, with text-to-image support up to 4096×4096 total pixels and aspect ratios up to 6:1 . Weights are available on Hugging Face in bf16 ( 38 GB , best quality, only Diffusers-compatible), fp8 ( 21 GB , fits 24 GB GPU), and nf4 ( 14 GB , NVIDIA/AMD 24 GB GPU); sampling uses 12 steps with no CFG and Qwen3-VL-8B as the text encoder, with a local magic-prompt LoRA producing structured JSON captions. The Apache-2.0 code supports NVIDIA/AMD/Apple Silicon/CPU, DreamBooth LoRA training, multi-reference editing, and is governed by the Ideogram 4.6 Non-Commercial Model Agreement , allowing non-commercial use and commercial use under $1M/year revenue but requiring a separate agreement for hosted API use. Comments were broadly positive about the release addressing complaints from Ideogram 4.0, especially the availability of BF16 weights , but users requested INT8/ConvRot quantization , ComfyUI support , and workflows. One commenter criticized the documented NSFW post-training filter in docs/safety.md , calling it “laughable” in light of “Moss,” implying skepticism toward safety-tuning claims or restrictions. \n The release includes a documented safety post-training stage intended to reduce NSFW generations, even for explicit prompts; one commenter cites the project’s docs/safety.md line: “After pre-training, we apply additional post-training procedures…” ( source ). The commenter frames this skeptically in light of prior “Moss” behavior, implying concern about whether open weights plus post-training safety claims are technically meaningful or robust.",
+      "four_elements": {
+        "pain_point": "① 开源图像生成与编辑模型在执行单指令局部修改时往往容易连带篡改非目标区域，同时兼顾高分辨率、极端长宽比与消费级24GB显卡部署存在门槛；此前Ideogram 4.0亦因未提供BF16完整精度权重受到社区诟病。Ideogram 4.6 Dev以开放权重形式补齐BF16/FP8/NF4三档部署与编辑能力，但当前资讯摘录缺少任何定量实测证据。",
+        "mechanism": "② 所给材料披露的核心设计包括：（1）9.3B主模型专门针对单指令图像编辑（保持非目标区域不变）与多参考图编辑优化，文生图支持最高4096×4096总像素与最高6:1长宽比；（2）采用Qwen3-VL-8B作为文本编码器，并引入本地magic-prompt LoRA将输入提示扩展为结构化JSON描述；（3）推理采用12步采样且无需无分类器引导（no CFG），减少采样步数与单步推理开销；（4）预训练后施加安全后训练阶段（docs/safety.md）以降低NSFW输出。注：主干具体网络架构、无CFG 12步训练/蒸馏机制与局部保真损失函数原文未单列。",
+        "experiments_summary": "③ 所给材料为社区资讯摘要，未包含任何定量基准指标（如指令跟随率、编辑非目标区保真度、FID、人类偏好胜率、bf16与fp8/nf4精度退化以及单图生成耗时均未单列），仅给出参数与权重体积规格（9.3B、12步无CFG、bf16 38GB、fp8 21GB、nf4 14GB）。训练数据规模、GPU卡数、训练时长与随机种子数均未单列。",
+        "repro_and_reference": "④ 代码已在GitHub（ideogram-oss/ideogram4.6）以Apache-2.0开源，支持NVIDIA/AMD/Apple Silicon/CPU推理、DreamBooth LoRA训练与多参考编辑；权重在Hugging Face公开，其中fp8（21GB）和nf4（14GB）可部署于24GB显存GPU，bf16（38GB）仅兼容Diffusers。需注意权重受Ideogram 4.6非商业模型协议限制（允许非商业及年营收低于100万美元商业使用，托管API须另签协议），且社区指出暂缺ComfyUI工作流与INT8/ConvRot量化支持。",
+        "experiment_rows": [],
+        "backbone_and_params": "主模型Ideogram 4.6 Dev为9.3B参数，文本编码器为Qwen3-VL-8B，并配套本地magic-prompt LoRA；具体主干结构与LoRA配置原文未单列。",
+        "gpu_and_duration": "训练GPU型号、卡数与耗时所给材料未单列；推理侧官方标明fp8（21GB）与nf4（14GB）适配24GB显存GPU（NVIDIA/AMD），bf16（38GB）需更高显存，单图推理耗时未单列。",
+        "seeds_note": "所给材料未单列随机种子数、多轮采样方差及不同精度权重的波动差异。",
+        "verdict_label": "权重开放实用但缺量化评测",
+        "verdict_reason": "Ideogram 4.6 Dev开放了9.3B的bf16/fp8/nf4三档权重、Apache-2.0代码（含DreamBooth LoRA与多参考编辑）和12步无CFG推理，对24GB单卡社区落地具备直接参考价值；但所给材料完全缺少定量基准、消融与量化掉点数据，且安全后训练已引发社区质疑，采用前需独立跑测。",
+        "critique_points": [
+          "12步无CFG采样叠加本地magic-prompt LoRA（结构化JSON改写）强依赖提示改写质量与固定步数分布；在4096×4096高像素、6:1极端长宽比及多参考图编辑下，无CFG模型容易出现语义漏控或非目标区域漂移，且开放权重在支持DreamBooth LoRA微调的前提下，其docs/safety.md宣称的NSFW安全后训练已被社区援引“Moss”质疑抗绕过能力。",
+          "材料缺失与同量级开源文生图/图像编辑模型在统一提示集、分辨率和显存预算下的定量对比，无法区分效果究竟源于9.3B生成主干、Qwen3-VL-8B重型文本编码器还是magic-prompt LoRA提示改写；同时未公布fp8（21GB）与nf4（14GB）相对bf16（38GB）在细粒度细节与编辑保真度上的质量衰减。",
+          "作为模型权重发布而非学术论文，材料未提供任何控制基座与数据的消融实验；研究者若计划引入该模型，可在固定9.3B权重与相同随机种子下，对比开关magic-prompt LoRA、不同长宽比与bf16/fp8/nf4三档精度在非目标区像素一致性（如PSNR/LPIPS）与指令完成率上的差异，以独立验证其核心卖点。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "vlm-infra-2612-10052",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Adaptive Tokenization and Memory"
+      ],
+      "title_zh": "RefMem：基于自适应可刷新KV记忆的长上下文分块训练与强化学习框架",
+      "title_en": "Training at Long Context via an Adaptive-Size Refreshable Memory",
+      "one_line_pain": "针对长上下文训练推理KV线性暴涨与一次驱逐不可逆痛点，提出窗口期按查询刷新KV记忆及精确分块反传",
+      "metric_badges": [
+        {
+          "text": "单H200训练上下文479k vs 163k",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "SGLang并发1.7–6.2x / 吞吐2.2x",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Farid Adilazuarda",
+        "Piotr Nawrot",
+        "Edoardo M. Ponti"
+      ],
+      "published_date": "2026-12-06",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2612.10052",
+      "url_pdf": "https://arxiv.org/pdf/2612.10052",
+      "url_arxiv_html": "https://arxiv.org/html/2612.10052",
+      "url_github": "https://github.com/atom-llm/atom",
+      "url_hf": "https://huggingface.co/papers/2612.10052",
+      "arxiv_id": "2612.10052",
+      "doi": "",
+      "github_stars": 4,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Memory in Transformers is passively retained: key-value pairs grow linearly with context, dominating peak memory and latency in training and inference. Human and chip memory, by contrast, survives only when actively refreshed. Existing methods either re-assess the whole memory at every step, which does not scale, or evict tokens regardless of future information. We propose Refreshable Memory (RefMem): every key-value pair is re-assessed against the latest query, per layer and head, each time it crosses a window boundary. This turns the KV cache into an adaptive-size recurrent state, with a policy learnt first by self-distillation and then from task rewards, under a penalty enforcing sub-linear memory growth. The same recurrence applies in training: sequences are processed chunk by chunk and the compressed memory is carried across them, while the gradient flows throughout the sequence. When Qwen3-4B-Thinking is post-trained by RLVR on prompts up to 160k tokens, RefMem's accuracy is statistically indistinguishable from that of full memory on six long-context benchmarks, whereas one-shot eviction (DMS) and compaction into text (inspired by MemAgent) are markedly inferior. At the same time, RefMem fits sim3times more context in a training step on an H200, and serves up to 6times more requests at once on SGLang, with 2.2times the throughput. Hence, RefMem holds promise for training on longer contexts with fewer accelerators.",
+      "four_elements": {
+        "pain_point": "① Transformer默认永久保留全部键值对（KV），显存与延迟随上下文线性膨胀；训练期更需保留整段激活值直到反向传播（即便在采样期压缩缓存的强化学习方法，反传时仍需存全序列）。既有压缩方案各有短板：滑窗或注意力分数启发式驱逐固定容量且不看内容；每步全量重估的开销抵消了节省的计算；一次性驱逐（如DMS）在读入后立刻决定、无视未来信息易产生近因偏差；文本摘要压缩（如MemAgent）离散有损且无法回传梯度，易出现首因偏差。",
+        "mechanism": "② 论文提出自适应可刷新记忆RefMem，将KV缓存改造为可端到端优化的循环状态：（1）每条KV每次跨过窗口边界时，按层和注意力头结合最新查询重新评估去留，使记忆保留成为可随未来上下文撤销的主动选择；（2）策略模块为每层每头配备query-key打分器与key-only打分器，仅增加0.14%参数，初始化模拟全记忆不驱逐；（3）采用两阶段自蒸馏冷启动（冻结主干：先在32k上下文将KV读取压缩比从全记忆退火至1/4，再扩展至160k提示并施加次线性增长目标），随后在可验证奖励强化学习（RLVR）中与主干联合训练，并对累计KV读取数施加惩罚；（4）训练期通过精确分块反向传播逐块传递压缩后的循环KV状态，在保持整序列精确梯度的同时，使峰值显存仅取决于单块激活加留存记忆；（5）提供SGLang插件，确保采样与推理服务采用与训练完全一致的RefMem机制。",
+        "experiments_summary": "③ 实验以Qwen3-4B-Thinking-2507（262k原生上下文）为基座，沿用GoLongRL数据混合（提示最长160k）在4张H200上进行RLVR后训练，同配置对比全记忆、一次性学习驱逐（DMS）与文本压缩（MemAgent思路）。结果表明：（1）在6个长上下文基准上，RefMem精度提升与全记忆无统计学差异，且对早期与晚期信息召回均衡；DMS增益更低并出现近因偏差，文本压缩未超越原模型并出现首因偏差（注：所给HTML片段中括号内具体百分比数字因公式解析脱落未显示）；（2）单张H200单步训练上下文从163k扩至479k（约3倍）；（3）SGLang并发请求数提升1.7–6.2倍（摘要称最高6倍），吞吐达2.2倍。所给材料未单列6个基准名称与样本分母、端到端训练墙钟时长及随机种子数。（⚠️ 原文待核数字：2）",
+        "repro_and_reference": "④ 代码与SGLang插件已在GitHub（atom-llm/atom）开源，4B主干仅增0.14%策略参数且基于4张H200完成RLVR训练，算力门槛处于中型实验室可复现区间；但验证160k–479k长上下文训练仍强依赖H200级别高显存GPU，复现前需核实仓库是否完整开放两阶段自蒸馏脚本与6个长上下文评测管线。",
+        "experiment_rows": [
+          {
+            "benchmark": "单卡H200训练步最大上下文容量",
+            "metric": "单步可容纳最大上下文长度",
+            "value": "479k tokens",
+            "baseline_delta": "较全记忆基线(163k)约提升3倍",
+            "setup_note": "Qwen3-4B-Thinking-2507，单张H200，精确分块反传；未单列单步墙钟时间变化",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "SGLang在线服务与采样",
+            "metric": "并发请求数 / 吞吐",
+            "value": "并发1.7×–6.2×（摘要最高6×）/ 吞吐2.2×",
+            "baseline_delta": "相对全记忆SGLang服务基线",
+            "setup_note": "并发倍数随任务变化；具体测试GPU、提示长度分布与尾延迟未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "6个长上下文基准（RLVR后训练）",
+            "metric": "平均准确率增益",
+            "value": "与全记忆无统计学差异（具体数字在所给HTML片段中公式脱落）",
+            "baseline_delta": "明显优于DMS（近因偏差）与文本压缩MemAgent（未超越原模型且呈首因偏差）",
+            "setup_note": "Qwen3-4B-Thinking-2507，4×H200 RLVR（提示≤160k）；6个基准名、任务分母与种子方差未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Qwen3-4B-Thinking-2507（4B参数级，262k原生上下文）；RefMem策略模块（每层每头query-key与key-only打分器）新增0.14%参数。",
+        "gpu_and_duration": "RLVR后训练使用4张H200 GPU，单步最大上下文测试在单张H200上完成（479k vs 163k）；自蒸馏与RLVR具体训练时长及SGLang推理卡型所给材料未单列。",
+        "seeds_note": "所给材料未单列随机种子数、多次RLVR训练波动以及6个基准的逐题方差（仅报告与全记忆精度差异无统计学意义）。",
+        "verdict_label": "训推一体压缩值得精读",
+        "verdict_reason": "该工作将窗口期可刷新KV策略与精确分块反传打通，在Qwen3-4B 160k RLVR上实现单H200训练上下文3倍扩容（479k vs 163k）、SGLang吞吐2.2倍且6个长上下文基准精度与全记忆无显著差异，切中长程RL显存瓶颈；但所给片段因公式脱落缺失具体基准精度与训练墙钟耗时，建议精读原文完整实验表后再决定是否复现。",
+        "critique_points": [
+          "RefMem依据窗口边界时的最新查询决定驱逐KV以实现次线性记忆增长，但当任务需要在极长上下文末尾才揭示查询意图（如跨文档全量信息综合、长代码库全局重构或弱关联细节检索）时，早期窗口被驱逐的KV将永久丢失且无法回滚；同时实验仅基于单一4B模型（Qwen3-4B-Thinking），向32B/70B级模型及非RLVR通用预训练/微调场景的泛化性尚未验证。",
+          "所给材料展示了单步显存容量（479k vs 163k）与推理吞吐（2.2×），但未交代精确分块反向传播与窗口重打分带来的单步训练墙钟时间额外开销，也未明确两阶段自蒸馏（32k与160k）的算力成本是否纳入与全记忆、DMS和MemAgent的等预算比较；此外6个基准的具体分项成绩与方差在片段中缺失，仅称“无统计学差异”尚无法排除样本量有限导致统计检验功效不足的风险。",
+          "RefMem叠加了窗口期可撤销重估、0.14%参数双打分器（query-key+key-only）以及两阶段自蒸馏+RLVR联合训练等多项设计；所给片段缺少控制基座与数据后的逐项消融（如冻结自蒸馏策略不随RLVR更新、去掉query-key打分器仅留key-only、调整窗口刷新周期与分块大小），需查阅原文消融实验确认收益究竟主要来自周期刷新机制还是自蒸馏退火配方。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "gui-rl-2612-14957",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "谁的效率算数：计算机使用智能体评测中的人类参照组与时间截断口径分析",
+      "title_en": "Whose Efficiency Counts? Human References and Time Criteria in Comparing Computer-Use Agents",
+      "one_line_pain": "针对电脑智能体人类归一化效率易随参照组和计时口径翻车的问题，拆解尺度与任务权重并提出决策优先报告流",
+      "metric_badges": [
+        {
+          "text": "换参照组归一化优势+67.6%但去尺度-26.6%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "47题单次存档重分析",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Rana Muhammad Ahmed",
+        "Yusra Sheikh",
+        "Farman Ali"
+      ],
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.HC",
+      "url_primary": "https://arxiv.org/abs/2612.14957",
+      "url_pdf": "https://arxiv.org/pdf/2612.14957",
+      "url_arxiv_html": "https://arxiv.org/html/2612.14957",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.14957",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "How efficient is an agent compared with people? The answer depends on which people, and on when the clock is read. We re-analysed fixed default-condition runs of Claude and Qwen on 47 tasks from a public accessibility benchmark, using successful-session durations from eight sighted and eight blind or low-vision participants as alternative references. Switching from the sighted to the blind and low-vision reference increased Claude's human-normalised margin by 67.6% but reduced its scale-independent margin by 26.6%: the increase in overall reference duration outweighed the opposing effect of task weighting. The conditional participant-resampling interval for this profile contrast included zero. The scale-independent margin integrates differences in weighted shares of recorded successful sessions ended by retrospective deadlines, emphasising earlier deadlines. On the primary task set, Qwen led early and Claude eventually led under every fixed positive task weighting. Post hoc, the observed references yielded three leader changes (sighted) and one (blind and low-vision), but disagreed on the leader for only 11.5 seconds. Under equal weights, the terminal winner's largest earlier shortfall was 10.6 percentage points. We propose a decision-first reporting workflow and reusable instrument for justifying reference choices and completion criteria and reporting the magnitude of criterion-dependent differences.\n[Comment: 20 pages, 4 figures, 7 tables; accompanied by a 39-page supplementary material document]",
+      "four_elements": {
+        "pain_point": "① 在比较计算机使用智能体（CUA）相对人类的效率时，评测常直接用人类耗时做归一化，或仅汇报最终成功率与单一耗时倒数标量。论文揭示这两种惯例在完全相同的固定运行日志上会产生矛盾结论：更换人类参照群体会让归一化领先幅度与去尺度领先幅度朝相反方向变动，而只看终点胜负会掩盖早期时间截断下的落后，导致榜单排名高度依赖参照人与计时标准。",
+        "mechanism": "② 本工作为评测方法论与归档数据重分析（不涉及新模型训练），包含三部分核心设计：（1）将群体人类耗时参照拆解为“总体尺度（scale，平均耗时拉伸会等比放大归一化差值）”与“任务分布剖面（profile，各题相对耗时权重决定放大哪些题目的差距）”；（2）分析耗时倒数效率分（类比OSWorld-Human但改用时长且不含失败步数惩罚），证明其差值数学上等价于各回顾性截止时间点加权完成率之差的加权积分，天然赋予早期截止点更高权重；（3）基于上述性质提出“决策优先”的报告流程与可复用评估清单（已在8篇已发表评测上试套用），要求明确论证人类参照群体、完成时间口径与分歧幅度。",
+        "experiments_summary": "③ 实验未重新运行模型，而是二次分析某公开无障碍基准47道任务的固定默认条件存档单次运行（每题1次尝试：Claude成功38题、Qwen成功12题），并以8名明眼被试和8名盲人/低视力被试的成功会话中位耗时作为对照参照。实测发现：（1）将参照组从明眼人换为盲人/低视力群体后，Claude的人类归一化优势相对上升67.6%，但去尺度优势相对下降26.6%（总体时长放大盖过了反向的任务权重偏移），且该剖面差异的条件被试重采样区间包含0；（2）回顾性截止时间上，Qwen早期领先（60秒截止点在主集所有固定正权重下均领先），Claude最终领先；实测参照出现3次（明眼）与1次（盲/低视力）领先交替，但两参照组对领先者的分歧仅持续11.5秒；（3）等权重下终端胜者Claude早期最大落后达10.6个百分点。具体模型版本、参数量、算力及多随机种子均未单列。（⚠️ 原文待核数字：8）",
+        "repro_and_reference": "④ 所给材料未提供开源代码仓库地址（但附带20页正文与39页补充材料）。因全文属于对47题公开归档数据的统计重分析与理论推导，几乎无GPU算力门槛，若能获取原始公开基准日志及补充材料定义，即可用常规统计脚本低成本复现全部数值与条件重采样区间。",
+        "experiment_rows": [
+          {
+            "benchmark": "公开无障碍基准固定存档（47题）",
+            "metric": "终端成功任务数",
+            "value": "Claude 38/47；Qwen 12/47",
+            "baseline_delta": "",
+            "setup_note": "分母为47道任务、每题固定默认条件下仅1次尝试，具体模型版本号未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "人类参照组切换（8名明眼 → 8名盲/低视力）",
+            "metric": "Claude领先优势变化（归一化 / 去尺度）",
+            "value": "归一化+67.6% / 去尺度-26.6%",
+            "baseline_delta": "均为相对变化；去尺度剖面对比的条件被试重采样区间包含0",
+            "setup_note": "基于同一组47题固定存档日志，仅替换人类成功会话中位耗时参照",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "回顾性截止时间对比（47题主集）",
+            "metric": "领先交替次数 / 参照分歧时长 / 等权重最大早期落后",
+            "value": "3次(明眼)与1次(盲/低视力) / 11.5秒 / 10.6个百分点",
+            "baseline_delta": "",
+            "setup_note": "60秒截止点Qwen在所有固定正权重下领先，最终Claude领先；属事后分析（非预注册）",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "重分析对象为公开存档中的Claude与Qwen计算机使用智能体运行日志；具体模型版本号与参数量所给材料未单列。",
+        "gpu_and_duration": "无新模型训练与在线推理（仅离线重分析47题存档记录）；原存档运行所用GPU与算力耗时所给材料未单列。",
+        "seeds_note": "原归档记录中两智能体在47道任务上均仅运行1次（无多随机种子重复实验）；仅对人类参照组（各8人）做条件被试重采样，其去尺度剖面对比区间包含0。",
+        "verdict_label": "评测口径剖析扎实但样本小",
+        "verdict_reason": "该文清晰拆解了人类归一化效率中的尺度与任务权重剖面，并用完全相同的47题存档证明换参照组可使归一化优势相对增67.6%而去尺度优势反降26.6%，对GUI智能体评测口径设计具有实用警示价值；但实证仅限于47题单次运行与各8名人类被试的事后分析，且报告工具尚未经过从业者实证校验。",
+        "critique_points": [
+          "实证仅覆盖单一无障碍基准的47道任务与2个智能体（Claude与Qwen），且研究问题为事后基于公开记录提出（非预注册），所提报告工具虽在8项已发表评测上试套用但未经从业者验证；加之去尺度剖面差异的条件重采样区间包含0、两参照组对领先者的分歧仅11.5秒，尚缺在更大规模基准（如OSWorld全集）及更多模型对上验证结论的普遍性。",
+          "原始存档存在显著测量不对齐：每题仅单次运行缺乏智能体随机方差估计，智能体时长记录的是会话结束时间而非实际目标达成时刻，且默认条件智能体并未运行在盲人/低视力群体的辅助技术环境中；同时论文分析的耗时倒数指标剔除了OSWorld-Human原有的失败步数惩罚项。需在多次重复运行、统一目标达成计时器与匹配辅助条件下重测，方能确认早期10.6个百分点落后与领先交替的稳健性。",
+          "本文主要贡献在于整合既有归一化测量理论并提出尺度-剖面分解，但实证中Claude（38/47）与Qwen（12/47）能力悬殊，Qwen在60秒前领先究竟源于任务执行效率更高还是单纯推理延迟/早停更短尚未剥离；后续应在终端成功率接近的模型对以及统一API推理延迟或步数预算的对照实验下，验证该框架在相近水平智能体排序中的独立分辨价值。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 5.9
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-gui-rl-2612-14219",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "TMerge：兼具并行速度与可串行化保证的并发智能体执行框架",
+      "title_en": "TMerge: Serializable Execution for Concurrent AI Agents at Parallel Speed",
+      "one_line_takeaway": "提出并发智能体可串行化执行机制，在保持并行加速同时避免多智能体状态冲突。",
+      "url": "https://arxiv.org/abs/2612.14219",
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.14219"
+    },
+    {
+      "slug": "fold-gui-rl-2612-14921",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "SG-GRPO：面向GUI智能体的空间引导组相对策略优化",
+      "title_en": "SG-GRPO: Spatially Guided Group-Relative Policy Optimization for GUI Agents",
+      "one_line_takeaway": "针对困难GUI状态引入空间引导组相对策略优化，解决全响应采样低效痛点。",
+      "url": "https://arxiv.org/abs/2612.14921",
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.14921"
+    },
+    {
+      "slug": "fold-vlm-infra-one-user-compared-qwen4-35b-a3b-unbound-v",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "One user compared Qwen4-35B-A3B-Unbound v1",
+      "title_en": "One user compared Qwen4-35B-A3B-Unbound v1",
+      "one_line_takeaway": "属「推理引擎与系统优化 / 多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/?ainews_item=90",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-15104",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "CHORD：面向数字病理分布外检测的类别感知队列对齐",
+      "title_en": "CHORD: Class-Aware Cohort Alignment for Out-of-Distribution Detection in Digital Pathology",
+      "one_line_takeaway": "通过类别感知队列对齐缓解切片制备与扫描仪域偏移，提升数字病理OOD检测鲁棒性。",
+      "url": "https://arxiv.org/abs/2612.15104",
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.15104"
+    },
+    {
+      "slug": "fold-vlm-infra-alphafold-kinome-mapping-the-internal-wir",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Google DeepMind发布AlphaFold Kinome：绘制六物种细胞信号通路图谱",
+      "title_en": "AlphaFold Kinome: Mapping the internal wiring of the cell",
+      "one_line_takeaway": "利用3D蛋白结构预测绘制六物种激酶组细胞信号网络，属重要AI科学进展。",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-decision-models-for-security-gemini-leads-je",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Latent Space：智能体工具调用安全裁决模型横评",
+      "title_en": "Decision Models for Security: Gemini Leads, Jev Is Leaky and Clef Costs Double",
+      "one_line_takeaway": "横向评测验证智能体工具调用防注入的安全裁决模型，对比Gemini等拦截与成本。",
+      "url": "https://latent.space/p/decision-models-security/",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-15134",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "面向LiDAR分布外检测的评分器约束残差特征适配",
+      "title_en": "Scorer-Constrained Residual Feature Adaptation for LiDAR Out-of-Distribution Detection",
+      "one_line_takeaway": "在LiDAR点云OOD检测中引入评分器约束残差适配，兼顾未知障碍识别与分割。",
+      "url": "https://arxiv.org/abs/2612.15134",
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.LG",
+      "arxiv_id": "2612.15134"
+    },
+    {
+      "slug": "fold-vlm-infra-reconstructing-molecular-structures-with",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI：联合Ligo发布CryoAnalysisBench基准评测AI分子结构重建",
+      "title_en": "Reconstructing molecular structures with AI",
+      "one_line_takeaway": "推出冷冻电镜分子结构重建基准测试，GPT-6.2 Astra在简单结构达专家水平。",
+      "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
+      "published_date": "2026-12-10",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-google-artemis-artemis-turns-natural-languag",
+      "section": "opensource",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "google/artemis: ARTEMIS turns natural-language instructions into reliable…",
+      "title_en": "google/artemis: ARTEMIS turns natural-language instructions into reliable Android automation. It automat",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：GitHub Trending，原文报告 99%）",
+      "url": "https://github.com/google/artemis",
+      "published_date": "2026-12-11",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-14607",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
+      "title_en": "SpatialRT: Over 200x Acceleration for Photorealistic Embodied Simulation",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.14607",
+      "published_date": "2026-12-09",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.14607"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-14376",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "AuthorityKV: Preventing Authority Reversals in KV-Cache Compression",
+      "title_en": "AuthorityKV: Preventing Authority Reversals in KV-Cache Compression",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 91%, 97%）",
+      "url": "https://arxiv.org/abs/2612.14376",
+      "published_date": "2026-12-09",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.14376"
+    },
+    {
+      "slug": "fold-vlm-infra-how-much-water-and-electricity-does-ai-us",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI：估算ChatGPT与Codex单次查询的水电及碳排放消耗",
+      "title_en": "How much water and electricity does AI use?",
+      "one_line_takeaway": "测算大模型推理的能耗、用水与排放及估算局限，属基础设施透明度报告。",
+      "url": "https://openai.com/index/how-much-water-and-electricity-does-ai-use",
+      "published_date": "2026-12-09",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-accurate-robust-transcription-for-real-wo",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Google DeepMind：面向真实场景的高精度鲁棒语音转录",
+      "title_en": "Accurate, robust transcription for real-world audio",
+      "one_line_takeaway": "介绍真实噪声环境下的鲁棒语音转录进展，信息量有限且偏离本方向主线。",
+      "url": "https://deepmind.google/blog/accurate-robust-transcription-for-real-world-audio/",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-inference-systems",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Inference systems",
+      "title_en": "Inference systems",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://x.com/SemiAnalysis_/status/2130694217949221327",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-finally-got-me-to-move-on-from-llam",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4 finally got me to move on from llama",
+      "title_en": "Qwen4 finally got me to move on from llama",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ygdctq/qwen4_finally_got_me_to_move_on_from_llamacpp/",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-on-2-rtx-5060-ti-16gb-the-same-setup-fail",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "On 2× RTX 5060 Ti 16GB , the same setup failed with --slots 16 due to…",
+      "title_en": "On 2× RTX 5060 Ti 16GB , the same setup failed with --slots 16 due to KV-cache memory reservatio",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/?ainews_item=84",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-a3b-mxfp8-built-a-fully-interac",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B-A3B MXFP8 built a fully interactive V8 engine simulator from…",
+      "title_en": "Qwen4-35B-A3B MXFP8 built a fully interactive V8 engine simulator from scratch on my RTX 5090 ag",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1ygnv4x/qwen435ba3b_mxfp8_built_a_fully_interactive_v8/",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-another-technical-speculation-was-that-qw",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Another technical speculation was that Qwen may have found a workable…",
+      "title_en": "Another technical speculation was that Qwen may have found a workable looping/recurrent architec",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/?ainews_item=108",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-reported-gains",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Reported gains",
+      "title_en": "Reported gains",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 39%）",
+      "url": "https://x.com/TheTuringPost/status/2130348741756416045",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-symbolic-world-models",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Symbolic World Models",
+      "title_en": "Symbolic World Models",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://x.com/ysu_nlp/status/2130335021571702790",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

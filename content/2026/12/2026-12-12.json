@@ -1,0 +1,562 @@
+{
+  "date": "2026-12-12",
+  "weekday_zh": "周六",
+  "generated_at_cst": "2026-12-12 09:22:21 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 3 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 2 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] 微软研究院 NeurIPS 2026…；[GUI-RL] DOM遗忘的真相：面向浏览器智能体安全的执行溯源与相关性过滤（Pr…。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Microsoft Research：微软研究院 NeurIPS 2026 论文导览（175篇录用与7篇Oral综述）（175篇录用 / 7篇Oral ⚠️ 原文待核）",
+    "• [GUI-RL] DOM遗忘的真相：面向浏览器智能体安全的执行溯源与相关性过滤（ProvDOM）（攻击成功率 72.7%-96.4% → ≤10.5%）",
+    "• [VLM/RL底座] OpenAI / DeepMind：OpenAI 发布新旗舰模型 GPT-6.3 Astra（RSS 发布短讯）（OpenAI新旗舰模型）"
+  ],
+  "special_conference_banner": {
+    "slug": "neurips-2026",
+    "name": "NeurIPS 2026",
+    "ccf_grade": "A",
+    "headline": "🎯 NeurIPS 2026 开会与论文集上线窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/neurips-2026.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-research-shaping-the-future-of-ai-microsoft-at",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework"
+      ],
+      "lab_tags": [
+        "lab-msra"
+      ],
+      "institution_tags": [
+        "Microsoft Research"
+      ],
+      "title_zh": "微软研究院 NeurIPS 2026 论文导览（175篇录用与7篇Oral综述）",
+      "title_en": "Research Shaping the Future of AI: Microsoft at NeurIPS 2026",
+      "one_line_pain": "针对视觉定位模糊、公平评估失真与数据算力失衡等旧毛病，汇总微软NeurIPS 2026七篇Oral核心改动",
+      "metric_badges": [
+        {
+          "text": "175篇录用 / 7篇Oral",
+          "verified": false,
+          "unverified_numbers": [
+            "7"
+          ]
+        },
+        {
+          "text": "762次审计38%~81%结论翻转",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：Training-free",
+      "authors": [
+        "Microsoft Research"
+      ],
+      "published_date": "2026-12-11",
+      "venue_or_source": "Microsoft Research",
+      "url_primary": "https://www.microsoft.com/en-us/research/blog/research-shaping-the-future-of-ai-microsoft-at-neurips-2026/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/danini/optimal-angular-synchronization",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "At NeurIPS 2026, research from across Microsoft explores some of AI’s most consequential questions, from how intelligent systems perceive and reason to how their performance can be evaluated reliably. Spanning foundational discoveries and practical advances, the work points toward AI that is more capable, efficient, and trustworthy, while illuminating the challenges that remain.\nMicrosoft’s ambition is to advance AI that can transform how people work, how businesses operate, and how governments serve their communities. With Microsoft services and products reaching billions of people worldwide, the company has an opportunity to bring advances in AI research to extraordinary scale, along with a responsibility to help make AI more capable, reliable, efficient, and trustworthy. \nResearch across Microsoft supports that ambition, bringing together scientists and engineers working on nearly every aspect of AI, from foundational questions about learning and reasoning to practical advances in intelligent systems. At the Conference on Neural Information Processing Systems (NeurIPS) 2026, Microsoft researchers and their collaborators have 175 accepted papers, including seven selected for oral presentation. Together, these contributions reflect the breadth of questions being pursued and the many approaches needed to advance the field. \nFor researchers, Microsoft offers the freedom to pursue ambitious ideas alongside interdisciplinary colleagues, backed by the infrastructure, products, and platforms to bring discoveries into practical use. That combination creates opportunities for inventions to move beyond the research setting and potentially reach billions of people around the world. \nBelow, we highlight the seven papers selected for oral presentation and what each one makes possible. You can explore every accepted paper, along with sessions and events, on the Microsoft at NeurIPS 2026 page. \nAdvancing AI sometimes requires questioning familiar assumptions, whether by enabling intelligent systems to navigate unfamiliar environments or helping models reason more precisely about visual information. \n NeurIPS accepted Oral \n Language-Conditioned World Modeling for Visual Navigation   \n Yifei Dong, Fengyi Wu, Yilong Dai, Lingdong Kong, Guangyu Chen, Yetong Sha, Qiyu Hu, Feng Liu, Siyu Huang, Qi Dai, Zhi-Qi Cheng \nPeople can follow an instruction like “go down the hall and stop at the second door” because they can picture the route before they take it. Giving AI agents that same ability is a central challenge for embodied AI, where systems must act in physical or simulated spaces.\nThis paper asks an agent to follow a written instruction using only a single view of its surroundings, with no image of the destination to guide it. The researchers built a benchmark of 39,016 navigation trajectories paired with 117,048 human-verified instructions, then tested two approaches. In one, the agent imagines future views and learns to act entirely within that imagined space. In the other, a single model predicts both what the agent will see and what it should do next.\nThe two approaches revealed complementary strengths: imagining future views produced more coherent paths, while the unified model adapted better to unfamiliar environments. The findings offer a way to study how language, visual prediction, and decision-making work together, an important step toward AI agents that can navigate unfamiliar surroundings without being shown their destination.\n NeurIPS accepted Oral \n Thinking with Images as Continuous Policy: Numerical Visual Chain-of-Thought   \n Kesen Zhao, Beier Zhu, Junbao Zhou, Xingyu Zhu, Zhongqi Yue, Hanwang Zhang \nAsk someone what they see in a photograph, and they will point. AI models that reason about images have no such gesture. To refer to part of an image, they must translate its location into words or pick from a coarse grid of fixed patches. Both methods blur the details that matter. The grid approach often requires rebuilding parts of the model as well.\nThis work lets models reason about images using continuous numerical coordinates, so each step of their reasoning can mark the precise region it depends on. The change requires only minimal modification to the model and works with both standard fine-tuning and reinforcement learning.\nAcross three benchmarks and comparisons with 11 established methods, the approach improved both the precision with which models located objects and their answer accuracy, while also speeding up training. By allowing models to ground their reasoning in specific regions of an image, the work addresses a fundamental challenge in visual AI: connecting what a model concludes to the evidence it actually sees.\n View all accepted papers under this theme: \n A Process-Level Evaluation of LLM Discovery Agents \n Agent^2 RL-Bench: Can LLM Agents Engineer Agentic RL Post-Training? \n AgentLens: Revealing The Lucky Pass Problem in SWE-Agent Evaluation \n AI Agents Push Humans Out of the Loop \n AutoSaddler: Automatic Harness Optimization with Durable Updates from Agent Execution Traces \n Beyond Right and Wrong: Evaluating Second-order Social Reasoning in Large Language Models \n Bigger Isn’t Better: Why the Indiscriminate Scaling of Foundation Models Can’t Solve Biology \n Bridging the Gap Between Latent and Explicit Reasoning with Looped Transformers \n CAIRN: Cross-Room 3D Scene Understanding with Topology-Aware Large Multimodal Models \n CMI-Trans: Cross Modal Inconsistency-aware Transport for HSI-LiDAR Classification \n CSBench: A Comprehensive Benchmark for Evaluating Project-Level System Construction in Computer Science \n Diffusion Models without Classifier-free Guidance \n DocAtlas: Long-Document Understanding as Mutable-State Interaction \n DPIAgent: Divide, Protocol, Isolate for Agentic Reproduction Test Generation \n DrugSAGE: Self-evolving Agent Experience for Efficient State-of-the-Art Drug Discovery \n ECHO: Terminal Agents Learn World Models for Free \n Enhancing Gaze Reasoning in Vision Foundation Models for Gaze Following \n MoGe-3: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric Refinement \n FrontierOR: Benchmarking LLMs’ Capacity for Efficient Algorithm Design in Large-Scale Optimization \n GenZ: Hybrid statistical-foundational models for knowledge discovery from real-valued multidimensional targets \n Harbor Adapters and Harbor-Mix: Infrastructure and a Curated Meta-Dataset for Large-Scale Agentic Evaluation \n Imagine3D-LLM: Teaching MLLMs to Imagine 3D Scenes Before Answering \n Interpreting Neural Combinatorial Optimization via Evolving Programmatic Bottlenecks \n Language-Conditioned World Modeling for Visual Navigation \n LensVLM: Selective Context Expansion for Compressed Visual Representation of Text \n Measuring and Mitigating the Distributional Gap Between Real and Simulated User Behaviors \n MorphoHELM: A Comprehensive Benchmark for Evaluating Representations for Microscopy-Based Morphology Assays \n MOSAIC: Scaling Long-Horizon Language Agents via Multi-Scale Adaptive Inference Control \n Multi-Turn RL Makes Small Language Model Competitive for Optimization Modeling \n OpenWebRL: Demystifying Online Multi-turn Reinforcement Learning for Visual Web Agents \n Predictive 4D Generation with Latent State Machines \n R-GRec: Relation-Guided Generative Recommendation via Collaborative Graph Supervision \n Reinforcement World Model Learning for LLM-based Agents \n RepoLaunch: Automating Build and Management of Code Repositories across Languages and Platforms \n Rethinking Reward Models for Multi-Domain Test-Time Scaling \n RL Excursions during Pre-training: How early is too early for on-policy learning? \n RoutingBench: Can Agentic Routing Analysis Scale to Production Datacenter Networks? \n StableAvatar: Ultra-Long Audio-Driven Avatar Video Generation \n The Era of Agentic Organization: Learning to Organize with Language Models \n The Invisible Hand of Physics: When Video Diffusion Models Know More Than They Show \n The PokeAgent Challenge: Competitive and Long-Context Learning at Scale \n ViDiHand: The Surprising Effectiveness of Video Diffusion Models for Hand Motion Reconstruction \n Training-free Spatially Grounded Geometric Shape Encoding \n Truthful Calibration Errors for Multi-Class Prediction \n WordEval: Evaluating Word-Native Operation Fidelity in Document Editing \n XL-SafetyBench: A Country-Grounded Cross-Cultural Benchmark for LLM Safety and Cultural Sensitivity \nAs AI moves into consequential settings such as hiring, research into how evaluation choices affect conclusions about fairness underscores the need for more rigorous assessments. \n NeurIPS accepted Oral \n GenAI Evaluation Results are Largely Artifacts of Evaluation Design Choices: Evidence from Audit Studies of Resume Screening   \n Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, Alex Dow, Hanna Wallach, Jennifer Wortman Vaughan, Carlos Guestrin, Tatsunori Hashimoto, Solon Barocas \nBefore an AI system is trusted with a consequential task, such as screening job applicants, someone must test whether it treats people fairly. This paper shows how much the results of those tests depend on choices that can seem minor. \nThe researchers reviewed 40 studies of gender and racial bias in generative AI-based resume screening. Although the studies asked essentially the same question and relied on the same fundamental method, they reached vastly different conclusions. To understand why, the team ran 762 experiments that swapped the evaluation design choices made in each of these papers, such as the names on a resume or the model being tested. A different choice changed the conclusion between 38% and 81% of the time.\nThe variation was not entirely random. In some settings, the researchers could predict the outcomes of experiments they had not yet conducted, suggesting that evaluation results follow patterns that more rigorous methods could account for. The findings underscore a critical challenge for AI used in consequential decisions: assessments of fairness must be reliable enough that seemingly minor testing choices do not determine whether a system is judged fair.\n View all accepted papers under this theme: \n AdShot: Benchmarking Multimodal Large Language Models for Video Advertisement Clipping \n Automated Hypothesis Discovery for Characterizing Annotation Disagreement \n Consumer Search and Social Learning in Agentic Markets \n Cost Efficient Fairness Audit Under Partial Feedback \n Exploring Advertising Manipulation in Diffusion Image Generation \n fxBench: Evaluating and Understanding Formula Suggestions in Spreadsheets \n GroupMemBench: Benchmarking LLM Agent Memory in Multi-Party Conversations \n Learning Where and What to Restore for Composite Image Restoration \n Medmarks: A Comprehensive Open-Source LLM Benchmark Suite for Medical Tasks \n Population-Aligned Persona Generation for LLM-based Social Simulation \n Progress-Aware Distillation for Mitigating Stagnation in Small Language Model Agents \n Reinforcing VLAs in Task-Agnostic World Models \n SLOPE: Optimistic Potential Landscape Shaping for Model-based Reinforcement Learning \n Statistical Estimation of Adversarial Risk in Large Language Models under Best-of-N Sampling \n Synthetic Tasks for Training AutoResearch \n UniSteer: Unified Noise Steering for Efficient Human-Guided VLA Adaptation \n VLMGuard: Bootstrapping Malicious Prompt Detectors from Unlabeled Vision-Language Prompts in the Wild \n Working with AI: Measuring the Applicability of Generative AI to Occupations \n XL-DocBench: Benchmarking Evidence-Grounded Extra-Long Document Understanding \nFundamental research is developing new mathematical and computational approaches that offer stronger guarantees for 3D alignment and better predictions of rare, extreme events from limited data. \n NeurIPS accepted Oral \n Certifiably Optimal Robust Angular Synchronization   \n Daniel Barath, Keisuke Tateno, Marc Pollefeys, Federico Tombari \nMany systems that reconstruct the 3D world must first work out how a set of cameras, scanners, or images are rotated relative to one another. The measurements they rely on are noisy, and some are simply wrong. Existing methods can often find a good answer, but they cannot prove it is the best one.\nThis paper presents the first algorithm that can certify it has found the globally optimal solution to this alignment problem, even when many measurements are outliers. On every problem the researchers tested, it finished with that proof, typically within a few seconds, and it stayed accurate at outlier rates where other methods failed. \nThe method was tested across settings as different as photo-based 3D reconstruction, lidar scans from self-driving datasets, and cryo-electron microscopy, which scientists use to determine the structure of proteins. By making it possible to verify that an alignment is the best achievable solution, even when some measurements are wrong, the method offers a more reliable foundation for reconstructing 3D scenes and interpreting scientific images. \nThe code is publicly available: https://github.com/danini/optimal-angular-synchronization (opens in new tab) \n NeurIPS accepted Oral \n Mechanism-Aware Ensemble Conditioning for Data-Limited Emulation of Extreme Events   \n Isabella Thiel, Juan M. Bello-Rivas, Yannis Kevrekidis, Themis Sapsis \nRare, extreme events in chaotic systems are difficult to learn from short trajectories. They often arise from brief periods when small disturbances can grow rapidly. A machine learning model trained from limited data may reproduce the typical evolution accurately while missing the local dynamics that generate extreme events.\nThis work uses an ensemble of runs from a computationally inexpensive but imperfect simulator to probe those dynamics. During training, the runs are nudged toward a reference trajectory. The way these runs spread apart reveals which disturbances grow, without requiring us to change the underlying simulator. In a simplified model of ocean and atmospheric flow, this signal substantially improved long-run rare-event statistics. Averaged over high thresholds, the conditioned model captured how often events occurred and how much of the domain they covered better than a baseline trained on 20 times more high-resolution data.\nThe result shows that the physics of instability is not merely an explanation after the fact. It can guide a model toward the dynamics that generate extremes, even when high-resolution data is scarce.\nThe significance is that a model can capture a system’s everyday behavior while missing the rare events that may have the greatest consequences. By identifying the instabilities that produce those events, the approach could help researchers better estimate how often extreme conditions arise and how widely they spread, even when detailed training data is scarce. Although demonstrated in a simplified model, the work offers a promising direction for studying extreme behavior in complex physical systems.\n View all accepted papers under this theme: \n A Cross-Interaction Neural Architecture for Submodular Functions \n Active Corpus Selection for Training Subgraph Retrievers Using OOD Queries \n Agentic-imodels: Evolving agentic interpretability tools via autoresearch \n AI Construct Lexis: A Network of Constructs and Measurement Instruments Used in AI Evaluation \n AI Evaluation Should Require Standardized Item-Level Data Releases \n An Efficient Geometric Characterization of Robust Fair Learning \n Beyond Hard Negatives: Grounded Positive Supervision for Compositional CLIP \n Calibration without Ground Truth \n CAPO: A Primal-Dual Framework for Constraint-Aware Prompt Optimization \n SAI++: Cascaded Sparse Autoencoders Learn Multi-Level Visual Concepts in Multimodal LLMs \n CIPHERGRID Benchmark: From Multimodal Rule Inference to Sequential Action \n Coherence Mechanisms for Provable Self-Improvement \n ComplLLM: Fine-tuning LLMs to Discover Complementary Signals for Decision-making \n Conditional Evaluation of Language Models with Cheap Auxiliary Signals \n CoTrek: Toward Scalable On-Policy Distillation for Long Chain-of-Thought Reasoning \n DeformGen: Dynamics-Based Topology Augmentation for Deformable Manipulation Policy Learning \n DEFT: Disentanglement-Enhanced Fine-Tuning for EEG Foundation Models \n Dialectics of Alignment: Harnessing Unsafe Knowledge for Dynamic Safety Routing \n EmpathyChat: Structured Cognitive Reasoning in Empathetic Spoken Dialogue \n EvalAwareBench: A Benchmark for Measuring Evaluation Awareness in Frontier Language Models \n Firefly: Illuminating Verified Real-world Tool Call Data Generation \n From Patches to Trajectories: Privileged Process Supervision for Software-Engineering Agents \n From Raw Experience to Skill Consumption: A Systematic Study of Model-Generated Agent Skills \n GenAI Evaluation Results are Largely Artifacts of Evaluation Design Choices: Evidence from Audit Studies of Resume Screening \n Generalizing Test-time Compute-optimal Scaling as an Optimizable Graph \n Get a GRIP, this will be a long TRIP: A Quantifiable Long-Range Framework for Verifying Over-squashing \n Group-Graph Policy Optimization for Long-Horizon Agentic Reinforcement Learning \n GUI-Libra: Data-Efficient Post-Training for Reliable Reasoning-and-Acting in Native GUI Agents \n HoloCode: A Code-Centric Multi-Agent Framework for Image-to-3D Scene Generation \n interwhen: A Generalizable Framework for Steering Reasoning Models with Test-time Verification \n Intrinsic Muon: Spectral Optimization on Riemannian Matrix Manifolds \n Is Text All You Need? Text as a Universal Information Bottleneck for Speech LLMs \n Jailbreak susceptibility prediction and mitigation via the behavioral geometry of models \n Jump Start Your Policy Learning with Lessons from 145,000 Training Runs \n Knowing When to Ask: Segment-Level Credit Assignment for LLM Tool Use \n Language Model Goal Selection Differs from Humans’ in a Self-Directed Learning Task \n Latent-Lens: Visual Perception in Small Language Models Through Latent Communication \n LOFT: Low-Rank Orthogonal Fine-Tuning via Task-Aware Support Selection \n Logit-Conditioned Diffusion Decoding for Frozen Discrete-Token VLMs \n Mining Logic under Uncertainty: Probabilistic Soft Logic with Energy-Based Inference for Chain-of-Thought Verification \n No One Knows the State-of-the-Art in Geospatial Foundation Models \n OATS: Online Data Augmentation for Time Series Foundation Models \n PolyMind: Exploring Width Scaling for Reflective Reasoning in Language Agents \n Practical Estimation of the Bayes Optimal Fairness-Accuracy Tradeoff with Soft Labels \n PreDiff: Sequential Recommendation by Denoising Preference Distributions \n Pretext Reasoning: Scaling the Building Blocks of Interleaved Multimodal Reasoning \n Query-Limited Community Recovery in Stochastic Block Models \n QUEST: Q-Learning for Uncertainty-Guided Efficient Search Teams \n Reinforce Adjoint Matching: Scaling RL Post-Training of Diffusion and Flow Models \n Reject, Resample, Repeat: Understanding Parallel Reasoning in Language Model Inference \n Scaling Reasoning Efficiently via Relaxed On-Policy Distillation \n Rethinking Knowledge Distillation for Diffusion Language Models \n Rethinking Language Model Scaling under Transferable Hypersphere Optimization \n Rethinking Vector Field Learning for Generative Segmentation \n ReToken: One Token to Improve Vision-Language Models for Visual Retrieval \n RustMizan: A Compilable, Contamination-Aware Benchmarking Framework for Rust Vulnerabilities \n Scaling Reward Modeling without Human Supervision \n SCOPE-RL: Stable and Quantitative Control of Policy Entropy in RL Post-Training \n ScreenSearch: Uncertainty-Aware OS Exploration \n Securing AI Agents with Information-Flow Control \n When Novices Teach Better: Skill-Level Effects in Behavioral Cloning \n SkillGen: Verified Inference-Time Agent Skill Synthesis \n SkillOpt: Executive Strategy for Self-Evolving Agent Skills \n SSD: Shell-Guided Spherical Diffusion for Molecular Geometry Generation \n STAR-Math: Multi-Agent Mathematical Reasoning under Persistent Meta-Strategic Supervision \n Stepwise Penalization for Length-Efficient Chain-of-Thought Reasoning \n Swift Sampling: Selecting Temporal Surprises via Taylor Series \n Synthetic Web: Benchmarking Language Agents under Adversarial Search Ranking \n TaskGround: Structured Executable Task Inference for Full-Scene Household Reasoning \n Test-Time Learning with an Evolving Library \n Test-time scaling of diffusions with flow maps \n The FACTS Leaderboard: A Comprehensive Benchmark for Large Language Model Factuality \n Thinking with Images as Continuous Policy: Numerical Visual Chain-of-Thought \n To trust or not to trust: Attention-based Trust Management for LLM Multi-Agent Systems \n TreemapMix: Dirichlet-Controlled Multi-Image Augmentation for Probability and Ordinal Supervision \n Trust Region Policy Distillation \n Understanding Layer Patching in Model Size Interpolation \n Vermeer: Autoregressive generative modeling of microscopy predicts protein localization \n VeruSAGE-Bench: A Benchmark Suite for Rust System Verification \n Video Models Can Reason with Verifiable Rewards \n What MLLMs Learn about When they Learn about Multimodal Reasoning \n When Does Interaction Help? Representational Tradeoffs in Value-Based Imitation Learning \n When Does Subspace Direction Matter for LoRA? Regime Analysis of the Magnitude Principle in Few-Shot Adaptation \n Why Latent Actions Fail, and How to Prevent It \nRethinking how models are trained and designed could make better use of limited data while enabling smaller architectures to achieve strong results without relying on ever-larger models. \n NeurIPS accepted Oral \n Bridging Compute- and Data-Optimal Pretraining   \n Tian Qin, Kimia Hamidieh, David Alvarez-Melis \nEvery large AI model begins with a budget. Scaling laws help researchers spend it wisely by matching model size to the data and computing power available. But these laws rest on an assumption that is starting to crack. They treat fresh, high-quality data as limitless. In reality, computing power is now growing faster than the supply of good data to train on.\nCoauthor Kimia Hamidieh began working on this problem as a Microsoft Research PhD intern in the summer of 2025. This paper builds on that work with a framework that measures how much a reused or paraphrased piece of training data is worth compared with a new one. Studying models from 14 million to 600 million parameters, the researchers found that value is far from constant. It depends on model size, the amount of data per parameter, and how much reused data is already in the mix.\nThe framework identifies three training regimes, constrained by computing power, data availability, or model size, and shows that conventional approaches to allocating computing resources are suboptimal across most practical settings. By accounting for the changing value of reused data, the research offers a more realistic basis for balancing the cost and effectiveness of training large AI models.\n NeurIPS accepted Oral \n Déjà View: Looping Transformers for Multi-View 3D Reconstruction   \n Alessandro Burzio, Tobias Fischer, Sven Elflein, Qunjie Zhou, Riccardo de Lutio, Jiawei Ren, Jiahui Huang, Shengyu Huang, Marc Pollefeys, Laura Leal-Taixé, Zan Gojcic, Haithem Turki \nAI models that rebuild 3D scenes from photographs have grown enormous, with some passing a billion parameters. But much of that size may be spent on repetition. Evidence suggests that many of their layers do nearly the same job. Each one nudges the same prediction a little closer to the answer.\nDéjà View makes that refinement explicit. Instead of stacking many unique layers, it runs a single transformer block in a loop, and the number of loops can be adjusted when the model is used, trading compute for quality as needed. Across five benchmarks spanning indoor, outdoor, object-level, and driving scenes, it matched or outperformed substantially larger models while using a fraction of their parameters and comparable or less compute.\nThe researchers also found that the looped design outperformed an otherwise identical model without shared parameters. This suggests that repeatedly refining a prediction can be more than a way to reduce model size: it may offer a more effective approach to designing AI systems for 3D reconstruction.\n View all accepted papers under this theme: \n A2Eval: Agentic and Automated Evaluation for Embodied Brain \n Breaking the Exactness Barrier: Interleaved DeepSeek Sparse Attention for Efficient Long Context Reasoning \n Bridging Compute- and Data-Optimal Pretraining \n CoPE-VideoLM: Leveraging Codec Primitives For Efficient Video Language Modelling \n Déjà View: Looping Transformers for Multi-View 3D Reconstruction \n Diffusion-warm sampling of the XY model enables fast thermalization at scale \n Express Language Modeling \n Free energy Estimation on Any State Space \n GeneZip: Region-Aware Compression for Long Context DNA Modeling \n Load Balancing Mixture of Experts with Similarity Preserving Routers \n Memory Grafting: Scaling Language Model Pre-training via Offline Conditional Memory \n Next-Latent Prediction Transformers Learn Compact World Models \n SOL-ExecBench: Speed-of-Light Benchmarking for Real-World GPU Kernels Against Hardware Limits \n SPECS: Faster Test-Time Scaling through Speculative Drafts and Dynamic Switching \n The 1/W Law: Context Length is the Dominant Energy Lever in LLM Inference Fleets \n Tracing Agentic Failure from the Flow of Success \n The bigger picture\nTaken together, the research highlights questions that will shape AI’s future: how intelligent systems can better understand the world, how their performance can be evaluated reliably, and how advances can be achieved with less data and computing power. Across these efforts, the challenge is not simply to expand what AI can do, but to build the foundations for systems that people can use and trust. \nFor Microsoft, connecting fundamental discoveries with the infrastructure, products, and platforms to bring them into wider use creates opportunities for impact at scale. Realizing that potential will require ambitious scientific exploration alongside rigorous evaluation, security, and careful attention to the consequences of increasingly capable AI. \n Microsoft @ NeurIPS 2026 \n Opens in a new tab \nThe post Research Shaping the Future of AI: Microsoft at NeurIPS 2026 appeared first on Microsoft Research .",
+      "four_elements": {
+        "pain_point": "① 这是一篇会议录用汇总博客而非单篇论文，集中折射了当前多模态、评估与基础建模的七类典型翻车场景：具身导航缺乏目标图像时难以规划路线；视觉推理靠文字或粗网格指代图像区域导致细节丢失；生成式AI简历筛选的公平性审计因微小评测设定差异得出截然相反结论；带大量离群噪声的3D旋转对齐缺乏全局最优保证；高分辨率稀缺数据下难以捕捉混沌系统的极端罕见事件；高质量新数据见顶导致传统缩放定律失效；十亿级多视角3D重建模型存在大量冗余堆叠层。",
+        "mechanism": "② 原文概述了七篇Oral各自改动的核心环节：视觉导航构建含39,016条轨迹与117,048条人工校验指令的基准，对比“先想象未来视角再在想象空间决策”与“单模型联合预测视觉与动作”两条路线；数值视觉思维链改用连续数值坐标在推理每步精确标定依赖区域，兼容常规微调与强化学习；简历筛选审计通过交叉替换40项已有研究中的评测设计要素（如简历姓名、被测模型）做762次对照以定位结果漂移规律；鲁棒角同步提出首个可在含大量离群测量下认证全局最优解的算法；极端事件模拟在训练期引入廉价不完美仿真器的集成运行并向参考轨迹微调牵引，利用轨迹发散信号捕捉不稳定动力学而不改原仿真器；预训练缩放框架在14M至600M参数范围量化复用/改写数据相对新数据的动态价值，划分算力、数据、模型规模三类受限区间；Déjà View将多层独立Transformer改为单块循环执行，并在推理期按需调节循环次数权衡算力与质量。",
+        "experiments_summary": "③ 鉴于本文为官方合集摘要，绝大多数Oral仅给出定性结论与基准规模，缺少具体精度表与消融数字：仅明确给出简历公平性审计在762次替换实验中出现38%至81%的结论翻转率；鲁棒角同步在摄影3D重建、自动驾驶激光雷达与冷冻电镜全部测试问题上通常数秒内给出全局最优证明；极端事件模拟在简化海洋大气流模型高阈值统计上优于使用20倍高分辨率数据的基线；预训练数据价值研究覆盖14M至600M参数；视觉思维链称在3个基准对比11种方法、Déjà View称在5个3D基准持平或超越更大模型。各篇的具体基座型号、GPU卡数、训练时长与随机种子波动在所给材料中均未单列。（⚠️ 原文待核数字：5）",
+        "repro_and_reference": "④ 本材料仅适合作为选题索引而非复现依据。七篇Oral中仅《Certifiably Optimal Robust Angular Synchronization》直接附带了公开代码仓库（https://github.com/danini/optimal-angular-synchronization），其余六篇及另外百余篇录用论文（含GUI-Libra、OpenWebRL、ScreenSearch、AgentLens等智能体与视觉方向工作）均未在文中提供论文全文链接、数据集下载地址或代码完整度信息，研究者需逐篇检索原文与开源仓库后再评估算力门槛与复现成本。",
+        "experiment_rows": [
+          {
+            "benchmark": "40项GenAI简历筛选公平性审计复现集",
+            "metric": "评估结论翻转率",
+            "value": "38%~81%",
+            "baseline_delta": "",
+            "setup_note": "分母为762次替换评测设计要素（如姓名、被测模型）的对照实验；未单列具体模型清单与显著性阈值",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "3D重建/自动驾驶激光雷达/冷冻电镜角同步测试集",
+            "metric": "全局最优认证完成率与单题耗时",
+            "value": "全部测试问题完成认证（通常数秒内）",
+            "baseline_delta": "",
+            "setup_note": "所给材料未单列测试实例总数、具体离群比例上限及硬件平台",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "简化海洋与大气流混沌系统模型",
+            "metric": "高阈值极端事件发生频率与覆盖域统计",
+            "value": "优于20倍高分辨率数据基线",
+            "baseline_delta": "",
+            "setup_note": "所给材料未单列具体误差指标、阈值分位点及廉价仿真器集成运行次数",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "仅《Bridging Compute- and Data-Optimal Pretraining》提及测试了14M至600M参数模型；其余六篇Oral的具体基座模型与参数量原文未单列。",
+        "gpu_and_duration": "仅《Certifiably Optimal Robust Angular Synchronization》提及单题全局最优认证耗时通常在数秒内；所有论文的训练/推理GPU型号、卡数及总耗时所给材料未单列。",
+        "seeds_note": "所给材料未单列随机种子数量、多次运行方差及均值/最佳种子口径。",
+        "verdict_label": "会议导览需按单篇精读",
+        "verdict_reason": "该文为微软研究院NeurIPS 2026录用成果的官方导览，虽然点出了连续坐标视觉思维链、762次公平性审计漂移、可认证全局最优角同步与循环Transformer 3D重建等值得追踪的方向，但缺乏完整指标表、消融细节与除角同步外的代码链接，不能直接作为方法有效性判据。",
+        "critique_points": [
+          "多项Oral的核心机制依赖特定结构前提，所给材料尚未提供分布外失效边界：例如《Mechanism-Aware Ensemble Conditioning》仅在简化的海洋大气流模型上验证，廉价仿真器若存在系统性相位或物理结构失配，牵引集成是否反而引入错误不稳定方向，需在真实高维气象或湍流数据上检验；《Thinking with Images as Continuous Policy》依赖连续坐标标注推理证据，在遮挡、多目标小物体或非局部全局推理任务下的坐标精度退化情况未交代；《Bridging Compute- and Data-Optimal Pretraining》仅覆盖14M至600M参数，其三区间结论能否外推到十亿至百亿级模型需跨尺度对照实验验证。",
+          "合集摘要完全省略了基线对齐口径、随机种子方差与算力预算：例如《Thinking with Images as Continuous Policy》声称在3个基准超越11种方法并加快训练，但未说明是否控制了相同视觉编码器、训练数据量与微调/强化学习算力；《Language-Conditioned World Modeling》对比了想象空间决策与统一预测两条路线，却未交代两者参数量、前向步数及在39,016条轨迹上的具体成功率指标；《GenAI Evaluation Results are Largely Artifacts》报告38%~81%的结论翻转率，但未拆解该区间是按原研究、按任务维度还是按单次实验对统计，且缺少不同提示词与采样温度下随机波动的基线占比。",
+          "除《Déjà View》明确提到循环共享权重架构优于同规模不共享参数的对照模型外，其余六篇在所给文本中均未展示控制基座与数据后的消融证据：研究者精读原文时应重点核查《Thinking with Images as Continuous Policy》的收益究竟来自连续坐标接口本身，还是额外的区域监督数据与强化学习阶段；核查《Mechanism-Aware Ensemble Conditioning》在相同总计算开销（计入廉价仿真器集成运行成本）下相比直接数据增强或物理正则化的净增益；核查《Bridging Compute- and Data-Optimal Pretraining》中复写数据的有效权重是否对改写模型质量与去重策略高度敏感。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.6
+    },
+    {
+      "slug": "gui-rl-2612-15715",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-security"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "DOM遗忘的真相：面向浏览器智能体安全的执行溯源与相关性过滤（ProvDOM）",
+      "title_en": "What the DOM Forgets: Provenance, Relevance, and Browser-Agent Security",
+      "one_line_pain": "针对浏览器DOM丢弃修改来源致智能体难防页面状态伪造的漏洞，改造引擎追踪节点溯源并叠加任务相关性过滤",
+      "metric_badges": [
+        {
+          "text": "攻击成功率 72.7%-96.4% → ≤10.5%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "良性任务成功率 79.2% (-5.5pp)",
+          "verified": false,
+          "unverified_numbers": [
+            "5.5"
+          ]
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Hyejun Jeong",
+        "Peter Snyder",
+        "Yan Zhu",
+        "Hamed Haddadi",
+        "Ali Shahin Shamsabadi"
+      ],
+      "published_date": "2026-12-09",
+      "venue_or_source": "arXiv cs.CR",
+      "url_primary": "https://arxiv.org/abs/2612.15715",
+      "url_pdf": "https://arxiv.org/pdf/2612.15715",
+      "url_arxiv_html": "https://arxiv.org/html/2612.15715",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.15715",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Browser agents operate on browsers optimized around human limitations, despite facing very different constraints. Humans need browsers to be fast and highly interactive, and often struggle to make accurate security decisions from the single URL presented in the address bar. As a result, browsers discard enormous amounts of information that is too costly or confusing for human users, including which actors created or edited which elements in the page. The different trade-offs faced by agentic browsers make it practical to track this per-element edit history and use it to make better security and privacy decisions. We propose ProvDOM, an agent-optimized system for improving agentic security in two steps. First, ProvDOM tracks which actors (i.e., script origins) created and edited each element on the page. This is achieved by instrumenting the browser's execution runtime, and so is transparent to the webpage. Second, a task-conditioned relevance scorer identifies which page content the user's task needs, so that irrelevant content can be filtered out before it reaches the agent. We then demonstrate that ProvDOM protects against attacks that current systems fail to defend against. We define a category of attack we call In-Page State Forgery, in which an attacker rewrites task-relevant portions of the page to alter an agent's decision-making, exploiting multi-principal composition against agents fed a representation built for humans. ProvDOM records which actors created or modified each element, hence it can identify when a third-party script directly edits first-party content. Across four attacks on WebArena-Verified shopping tasks, our strongest enforcement policy reduces attack success from 72.7-96.4% without a defense, to at most 10.5%, while keeping benign task success at 79.2% (84.7% undefended).",
+      "four_elements": {
+        "pain_point": "① 现有浏览器智能体直接读取面向人类设计的文档对象模型（DOM）文本快照，但浏览器为了渲染速度和界面简洁，只保留页面最终状态，彻底丢弃了“每个元素由谁创建、又被哪个脚本改过”的历史记录。由于网页普遍引入广告、统计、支付等第三方脚本且它们拥有完整的DOM读写权限，攻击者无需注入提示词或改动页面排版，只需悄悄篡改价格、收货地址、库存或删除关键按钮（作者称为“页面内状态伪造”，In-Page State Forgery），甚至能通过检测自动化特征（如 navigator.webdriver）对人类隐藏篡改。仅靠最终页面文本做防御的现有智能体对此几乎完全盲区。",
+        "mechanism": "② 作者提出两步式系统 ProvDOM：第一步是浏览器引擎级执行溯源，直接对浏览器执行运行时进行插桩改造（对网页透明，无需网站配合），为最终DOM中的每个节点记录创建者来源（origin）以及后续所有修改者的脚本来源，从而识别第三方脚本直接篡改第一方内容的行为；这些溯源信息既可以直接展示给智能体参考，也可以在最强强制策略下于构建智能体观测前直接拦截生效。第二步是任务条件块级相关性打分器（chunk-level relevance scorer），联合编码用户任务指令与序列化后的HTML片段，在信息送入智能体之前标注或过滤与当前任务无关的页面区域。",
+        "experiments_summary": "③ 摘要在 WebArena-Verified 购物任务集的四类页面内状态伪造攻击上报告了结果：未设防时攻击成功率为 72.7% 至 96.4%，启用 ProvDOM 最强强制策略后攻击成功率降至最高 10.5%；与此同时，良性任务成功率从无防御的 84.7% 降至 79.2%（绝对下降 5.5 个百分点）。所给材料未单列购物任务的具体样本数分母、四类攻击各自的拆分数据、与表1中已有后验防御基线的数值对比、智能体基座模型与打分器参数规模、GPU/CPU开销以及随机种子数和方差。（⚠️ 原文待核数字：5.5）",
+        "repro_and_reference": "④ 原文未附带公开代码仓库、浏览器引擎补丁或打分器权重链接。从系统实现看，复现核心门槛不在大模型训练算力，而在对浏览器底层运行时（DOM创建与脚本修改链路）进行精确插桩改造并维持现代网页兼容性，外加训练或部署HTML块级相关性打分器；在未开源引擎补丁前，独立从零复现的工程成本较高。",
+        "experiment_rows": [
+          {
+            "benchmark": "WebArena-Verified 购物任务（4类攻击）",
+            "metric": "攻击成功率（Attack Success）",
+            "value": "≤10.5%",
+            "baseline_delta": "对比无防御基线 72.7%-96.4%",
+            "setup_note": "采用最强前置强制策略；所给材料未单列具体任务总数分母、4类攻击逐项得分及智能体基座",
+            "verified": false,
+            "unverified_numbers": [
+              "4"
+            ]
+          },
+          {
+            "benchmark": "WebArena-Verified 购物任务（良性场景）",
+            "metric": "良性任务成功率（Benign Task Success）",
+            "value": "79.2%",
+            "baseline_delta": "-5.5个百分点（无防御基线 84.7%）",
+            "setup_note": "采用最强前置强制策略；所给材料未单列任务总数分母、重复运行次数与波动区间",
+            "verified": false,
+            "unverified_numbers": [
+              "5.5"
+            ]
+          }
+        ],
+        "backbone_and_params": "原文未单列智能体所用大语言模型及块级相关性打分器的基座型号与参数量。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用的硬件配置、浏览器插桩带来的内存/渲染延迟开销以及打分器推理耗时。",
+        "seeds_note": "所给材料未单列随机种子数量、重复评测次数及方差波动。",
+        "verdict_label": "直击系统痛点值得精读",
+        "verdict_reason": "该工作精准指出了“浏览器DOM丢失修改溯源”这一现有提示词防御无法绕过的底层盲区，并通过运行时插桩将四类页面状态伪造攻击成功率从72.7%-96.4%压至10.5%以内，思路扎实；但在决定复现前，需精读全文核查其对真实多源网站的误杀代价、与已有防御的同口径对比及引擎改造成本。",
+        "critique_points": [
+          "核心机制依赖“恶意篡改来自第三方脚本修改第一方DOM节点”这一来源隔离假设，但在真实Web生态中，许多合法电商与企业网站本就通过独立静态资源域、CDN脚本、第三方支付/个性化组件动态渲染价格、库存或下单控件，强制拦截第三方修改是否会造成严重误杀（摘要中良性成功率已下降5.5个百分点）尚需核查；反之，若攻击者通过同源XSS、供应链污染第一方脚本或间接修改共享状态诱发第一方代码重绘DOM，来源级溯源将失效。此外，摘要仅在WebArena-Verified模拟购物站评测，能否泛化到脚本来源错综复杂的真实互联网页面缺乏证据。",
+          "所给材料仅呈现了相对“无防御”基线的提升，未给出与正文引言表1提及的已有后验安全防御方法在同一智能体基座和WebArena-Verified子集上的公平对照数据，也未说明任务总数分母、是否存在多次采样或多种子方差；在未交代任务总数的前提下，良性任务84.7%降至79.2%的5.5个百分点落差究竟属于少量样本波动还是系统性可用性折损难以判断，同时浏览器节点级历史追踪与HTML分块打分引入的额外延迟和算力成本也未量化。",
+          "ProvDOM同时包含“引擎级执行溯源（含前置强制拦截）”和“任务条件块级相关性打分过滤”两大组件，所给片段未展示控制基座与数据后的独立消融实验：究竟有多少攻击降幅来自硬性阻断第三方DOM编辑、多少来自相关性过滤，以及“仅向智能体展示溯源标签”对比“观测前硬拦截”在安全与良性成功率上的权衡曲线如何，需要通过逐模块开关对照实验才能确认两项设计的真实净贡献。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.4
+    },
+    {
+      "slug": "vlm-infra-introducing-gpt-6-3-astra",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "multimodal-base"
+      ],
+      "lab_tags": [
+        "lab-openai-deepmind"
+      ],
+      "institution_tags": [
+        "OpenAI / DeepMind",
+        "OpenAI"
+      ],
+      "title_zh": "OpenAI 发布新旗舰模型 GPT-6.3 Astra（RSS 发布短讯）",
+      "title_en": "Introducing GPT‑6.3 Astra",
+      "one_line_pain": "针对高难度复杂任务需求，OpenAI发布新旗舰模型GPT-6.3 Astra，但所给RSS短讯未披露具体改动",
+      "metric_badges": [
+        {
+          "text": "OpenAI新旗舰模型",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "无公开基准数字",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "OpenAI"
+      ],
+      "published_date": "2026-12-11",
+      "venue_or_source": "OpenAI",
+      "url_primary": "https://openai.com/index/introducing-gpt-6-3-astra",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+      "four_elements": {
+        "pain_point": "① 所给材料仅为 OpenAI 官方 RSS 的一句话发布公告，声称 GPT-6.3 Astra 面向“最困难的工作（your hardest work）”。公告未指明前代模型在哪些具体场景（如长程推理、编程、多模态理解或智能体执行）存在可复现的失败模式，也未界定“高难度任务”的操作性定义。",
+        "mechanism": "② 所给材料未披露 GPT-6.3 Astra 的任何架构变化、预训练数据配比、后训练强化学习策略、推理时计算扩展机制或上下文窗口改动，无法从当前文本识别其具体技术路线。",
+        "experiments_summary": "③ 原文未提供任何评测基准、指标数值、与前代或其他旗舰模型的对比表，也未单列模型规模、训练/推理卡数与随机种子设置。",
+        "repro_and_reference": "④ 属于闭源商业旗舰模型的一句话发布短讯，所给材料未附带技术报告（System Card / Technical Report）、API 规格、开源代码或权重链接。研究者无法依据此条信息进行技术复现，需等待官方完整发布页、系统卡及第三方独立基准实测后再评估其工程接入与研究参考价值。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（仅提及产品名称 GPT-6.3 Astra）。",
+        "gpu_and_duration": "所给材料未单列。",
+        "seeds_note": "所给材料未单列。",
+        "verdict_label": "纯发布短讯待补技术报告",
+        "verdict_reason": "该条消息仅包含一句官方旗舰发布声明，缺乏任何技术细节、基准数据与系统卡链接；仅作为行业重要版本追踪节点，需待完整技术文档与第三方实测后再做研判。",
+        "critique_points": [
+          "公告主张 GPT-6.3 Astra 面向“最困难的工作”，但未提供任何可检验的适用边界与泛化证据；后续需通过对照实验核查其在分布外长程推理、多步工具调用、代码仓库级修改及防幻觉等高难任务上的失败率与稳定性。",
+          "因无评测数据，尚无法评估其与前代模型及同期竞品的比较是否公平；拿到官方或第三方评测后，需重点核查是否控制了相同的推理思考预算（reasoning effort / test-time compute）、上下文长度、评测脚手架（harness）及多次采样方差（如 pass@1 均值与多次尝试口径）。",
+          "当前材料无法区分 GPT-6.3 Astra 的能力提升（若有）是来自参数与预训练算力规模扩张、推理时更长思维链消耗，还是新的架构/后训练机制；需在固定推理 token 预算与单位成本下与前代同系模型做对照，才能分离规模/算力堆叠与真实机制进步。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.0
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-gui-rl-ambitious-mechanistic-estimation",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Ambitious mechanistic estimation",
+      "title_en": "Ambitious mechanistic estimation",
+      "one_line_takeaway": "属「GUI 在线/离线 RL / 轨迹判分与过程奖励」方向的边际/常规增量动态（来源：Alignment Forum，原文报告 70.7%, 50%）",
+      "url": "https://www.alignmentforum.org/posts/eG9usfcFGtC8okkrS/ambitious-mechanistic-estimation",
+      "published_date": "2026-12-11",
+      "venue_or_source": "Alignment Forum",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-17162",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "DONK: Multiplayer World Models with Generative World State",
+      "title_en": "DONK: Multiplayer World Models with Generative World State",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.17162",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.17162"
+    },
+    {
+      "slug": "fold-gui-rl-2612-16893",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "C^{3}-Edit: Rethinking Complex Instruction-Guided Image Editing across…",
+      "title_en": "C^{3}-Edit: Rethinking Complex Instruction-Guided Image Editing across Scenes, Constraints, and Compositions",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 41.38%）",
+      "url": "https://arxiv.org/abs/2612.16893",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.16893"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-15631",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code…",
+      "title_en": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.15631",
+      "published_date": "2026-12-09",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.15631"
+    },
+    {
+      "slug": "fold-vlm-infra-how-mozilla-used-gpt-6-cyber-to-find-146",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Mozilla如何使用GPT-6 Cyber发现146个Firefox漏洞",
+      "title_en": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+      "one_line_takeaway": "Mozilla披露在三周测试中借助GPT-6 Cyber挖掘出146个Firefox漏洞的工程实践。",
+      "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
+      "published_date": "2026-12-11",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-unpatched-critical-vulnerabilities-in-orj",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "警惕orjson中尚未修复的高危安全漏洞",
+      "title_en": "Unpatched critical vulnerabilities in orjson",
+      "one_line_takeaway": "披露Python常用JSON库orjson存在未修复高危漏洞，对基础设施安全有直接预警价值。",
+      "url": "https://simonwillison.net/2026/Dec/11/unpatched-critical-vulnerabilities-in-orjson/",
+      "published_date": "2026-12-11",
+      "venue_or_source": "Simon Willison",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-vllm-project-vllm-omni-a-framework-for-ef",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vllm-project/vllm-omni: A framework for efficient model inference with omni…",
+      "title_en": "vllm-project/vllm-omni: A framework for efficient model inference with omni-modality models",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/vllm-project/vllm-omni",
+      "published_date": "2026-12-12",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-16508",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Flow Model Post-Training as Representation Distribution Matching",
+      "title_en": "Flow Model Post-Training as Representation Distribution Matching",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 59.7%, 14.1%）",
+      "url": "https://arxiv.org/abs/2612.16508",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.16508"
+    },
+    {
+      "slug": "fold-vlm-infra-2612-16496",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+      "title_en": "Unlocking Compositional Visual Generation via Reinforcement Learning",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.16496",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.16496"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-16102",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "RRSD：面向自回归图像生成的宽松重采样投机解码",
+      "title_en": "Don't Waste Tokens: Relaxed Resampling Speculative Decoding (RRSD) for Autoregressive Image Generation",
+      "one_line_takeaway": "针对自回归图像生成投机采样拒收浪费问题提出宽松重采样，属推理加速改进。",
+      "url": "https://arxiv.org/abs/2612.16102",
+      "published_date": "2026-12-10",
+      "venue_or_source": "arXiv cs.CV",
+      "arxiv_id": "2612.16102"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-14114",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "Preserving Task Principles in Recursive Self-Play",
+      "title_en": "Preserving Task Principles in Recursive Self-Play",
+      "one_line_takeaway": "属「开放词表与码本对齐」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.14114",
+      "published_date": "2026-12-09",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.14114"
+    },
+    {
+      "slug": "fold-gui-rl-2612-17132",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Real-Time VLAs with World Model Foresight",
+      "title_en": "Real-Time VLAs with World Model Foresight",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.17132",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.17132"
+    },
+    {
+      "slug": "fold-gui-rl-2612-16310",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+      "title_en": "Into the Continuum: Efficient Semi-Continuous Diffusion LLMs",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.16310",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.16310"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-17065",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "CurlScore：基于非保守几何的扩散模型分布外检测",
+      "title_en": "CurlScore: Non-Conservative Geometry for OOD Detection in Diffusion Models",
+      "one_line_takeaway": "AAAI 2027录用工作，利用非保守几何从预训练扩散模型中无监督提取分布外信号。",
+      "url": "https://arxiv.org/abs/2612.17065",
+      "published_date": "2026-12-10",
+      "venue_or_source": "Accepted at AAAI 2027. Extended version with a technical appendi (arXiv cs.CV)",
+      "arxiv_id": "2612.17065"
+    },
+    {
+      "slug": "fold-vlm-infra-a-user-benchmarked-the-model-against-the",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "A user benchmarked the model against the stock Qwen4-35B-A3B in…",
+      "title_en": "A user benchmarked the model against the stock Qwen4-35B-A3B in assistant/RP workflows and found",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 95%, 33%）",
+      "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-one-user-reported-switching-from-fp8-kv-c",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "One user reported switching from FP8 KV cache to the intended 4-bit KV…",
+      "title_en": "One user reported switching from FP8 KV cache to the intended 4-bit KV cache and seeing no notic",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/?ainews_item=129",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-decode-802",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Decode 802",
+      "title_en": "Decode 802",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 100%）",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1yfijp7/decode_8024_toks_prefill_33576_toks_reached/",
+      "published_date": "2026-12-09",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-vidu-s3-open-weights-were-released-for-st",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Vidu S3 : Open weights were released for streaming avatars and video…",
+      "title_en": "Vidu S3 : Open weights were released for streaming avatars and video editing ( @vllm_project )",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=65",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-minimax-just-open-source-nflashkv-using-s",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "MiniMax just open source NFLASHKV - using SSD as GPU memory during AI…",
+      "title_en": "MiniMax just open source NFLASHKV - using SSD as GPU memory during AI inference with minimal per",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/?ainews_item=110",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-02442",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Microsoft paper finds that frontier agents score higher at lower cost when…",
+      "title_en": "Microsoft paper finds that frontier agents score higher at lower cost when the harness gives the",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 49%, 49%）",
+      "url": "https://arxiv.org/abs/2612.02442",
+      "published_date": "2026-12-08",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": "2612.02442"
+    }
+  ]
+}

@@ -1,0 +1,634 @@
+{
+  "date": "2026-12-13",
+  "weekday_zh": "周日",
+  "generated_at_cst": "2026-12-13 09:18:44 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 3 条高信噪比动态（GUI-RL 论文 0 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 3 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] Swift-Qwen4-35B-A3B…；[VLM/RL底座] 免训练调整 Qwen4-35B-A3B 激活专家数与路由范数缩放实测。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Latent Space：Swift-Qwen4-35B-A3B：模块解耦同策略蒸馏压缩推理词元（思考词元 -26%~54%）",
+    "• [VLM/RL底座] Latent Space：免训练调整 Qwen4-35B-A3B 激活专家数与路由范数缩放实测（210题自测 68.6%→74.8%）",
+    "• [VLM/RL底座] Latent Space：Qwen4-35B-A3B 极高稀疏混合专家架构与效率权衡讨论（1M上下文 9GB HBM）"
+  ],
+  "special_conference_banner": {
+    "slug": "neurips-2026",
+    "name": "NeurIPS 2026",
+    "ccf_grade": "A",
+    "headline": "🎯 NeurIPS 2026 开会与论文集上线窗口已开启（CCF A）：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/neurips-2026.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-ukisai-swift-qwen-4-35ba3b-54-thinking-tokens",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Swift-Qwen4-35B-A3B：模块解耦同策略蒸馏压缩推理词元",
+      "title_en": "UkisAI Swift Qwen 4 35BA3B / -54% thinking tokens, 2",
+      "one_line_pain": "针对推理模型过度思考导致延迟高且压缩易损长程代理能力，通过解耦蒸馏与高熵词元惩罚在削减思考长度时提升精度",
+      "metric_badges": [
+        {
+          "text": "思考词元 -26%~54%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "Terminal-Bench 2.1 ~77.12%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLaMA/comments/1yik39x/ukisai_swift_qwen_4_35ba3b_54_thinking_tokens_25x/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "UkisAI Swift Qwen 4 35BA3B / -54% thinking tokens, 2.5x faster / beats Base on Terminal-Bench 2.1 (+7pp), LiveCodeBench (+7pp), AIME 2026, and DeepSWE v1.1 (Apache 2.0) (Activity: 698): UkisAI released Swift-Qwen4-35B-A3B under Apache 2.0, plus Basalt , GGUF , and GSQ-RCO GGUF quants; claimed BF16 evals at xhigh over 5 seeds show token reductions of 26–54% while improving vs base on Terminal-Bench 2.1 70.11% → ~77.12% , LiveCodeBench 65.03% → 72.16% , AIME 2026 94.00% → 95.33% , DeepSWE v1.1 52.21% → 53.39% , and IFBench strict 43.80% → 44.60% , with a small MMLU-Pro regression 84.91% → 84.48% . The stated post-training recipe combines high-entropy-token penalization for overthinking, contextual self-on-policy distillation, RLVR, adaptive entropy-sparing, and a Qwen4-specific module-decoupled on-policy distillation strategy: routed MoE/MLP blocks are pushed toward token reduction and math/coding gains while attention layers are anchored with base KL to preserve long-horizon agentic behavior. UkisAI also published raw eval logs and configs on GitHub ( evals , benchmark configs ); quant checks on GPQA-Diamond show BF16 87.17% , GGUF Q8_0 85.96% , and Q4_K_M 83.94% , with similar token counts. Commenters focused on deployment formats: one requested Basalt builds, which were later added, and another asked for an “eXL3” quant. A technical pushback argued UkisAI’s reduced context budgets may be too conservative for Qwen4, citing practical use of an NVFP4 model plus NVFP4 KV cache at 393,216 context on a 16GB GPU. \n A user reports running the NVFP4 model quant with an NVFP4 KV cache in Basalt at a very large 393216 context size on a 16GB GPU, claiming it remains usable for full-day software-project workflows. The notable technical point is that the combination of low-bit weights plus low-bit KV cache appears to make extreme-context inference feasible on consumer VRAM.",
+      "four_elements": {
+        "pain_point": "① 推理大模型在高思考档位（如 xhigh）下普遍存在“过度思考”毛病，输出大量冗余思维链导致推理延迟和算力成本飙升；而直接压短思考长度或做激进的数学/代码后训练，往往会破坏模型在终端操作、软件工程等长程智能体任务上的稳定性。",
+        "mechanism": "② 该工作采用多组件组合的后训练配方：首先引入高熵词元惩罚（high-entropy-token penalization）抑制冗余发散的过度思考分支，同时配合自适应熵保留（adaptive entropy-sparing）避免探索能力塌缩；其次结合上下文自同策略蒸馏（contextual self-on-policy distillation）与基于可验证奖励的强化学习（RLVR）；最核心的改动是针对 Qwen4 架构设计的模块解耦同策略蒸馏——放开路由混合专家（MoE）与多层感知机（MLP）块进行词元压缩及数学/代码能力优化，同时对注意力层（attention layers）施加指向基座模型的 KL 散度锚定，试图将“推理压缩/专业提分”与“长程代理状态追踪”解耦。",
+        "experiments_summary": "③ 官方宣称在 BF16 精度、xhigh 档位下跑了 5 个随机种子，相比 Qwen4-35B-A3B 基座，思考词元减少 26%–54%（标题称最高 -54%、提速 2.5x，但各基准具体压缩率与加速测算口径原文未单列）。多项基准取得绝对百分点提升：Terminal-Bench 2.1 从 70.11% 升至 ~77.12%（+7.01pp），LiveCodeBench 从 65.03% 升至 72.16%（+7.13pp），AIME 2026 从 94.00% 升至 95.33%（+1.33pp），DeepSWE v1.1 从 52.21% 升至 53.39%（+1.18pp），IFBench strict 从 43.80% 升至 44.60%（+0.80pp）；但 MMLU-Pro 轻微回退（84.91% → 84.48%，-0.43pp）。量化检查显示 GPQA-Diamond 在词元数相近时 BF16 为 87.17%、GGUF Q8_0 为 85.96%、Q4_K_M 为 83.94%（缺少基座对照分）。训练所用卡数、耗时、数据规模、各基准具体任务分母及 5 种子的汇总口径（均值或最优、标准差）所给材料均未单列。（⚠️ 原文待核数字：7.01、7.13、1.33、1.18、0.80、0.43）",
+        "repro_and_reference": "④ 推理端复现友好度高：权重以 Apache 2.0 协议开源，提供 BF16 以及 Basalt、GGUF、GSQ-RCO GGUF 多种量化格式，并在 GitHub 公开了原始评测日志与基准配置（evals、benchmark configs），便于第三方核验评测结果；社区反馈单张 16GB 显存消费卡可用 NVFP4 权重加 NVFP4 KV 缓存运行 393,216 上下文（属用户实测报告，非官方正式基准）。但训练端所给材料未提供训练代码、数据配方、超参数及算力开销，无法直接评估从零复现后训练流程的算力门槛。",
+        "experiment_rows": [
+          {
+            "benchmark": "Terminal-Bench 2.1",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "~77.12%",
+            "baseline_delta": "+7.01pp (基座 70.11%)",
+            "setup_note": "BF16、xhigh档位、5种子；任务分母及均值/最优口径原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "7.01"
+            ]
+          },
+          {
+            "benchmark": "LiveCodeBench",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "72.16%",
+            "baseline_delta": "+7.13pp (基座 65.03%)",
+            "setup_note": "BF16、xhigh档位、5种子；题目子集时间窗与分母原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "7.13"
+            ]
+          },
+          {
+            "benchmark": "AIME 2026",
+            "metric": "准确率",
+            "value": "95.33%",
+            "baseline_delta": "+1.33pp (基座 94.00%)",
+            "setup_note": "BF16、xhigh档位、5种子；题目分母与采样口径原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "1.33"
+            ]
+          },
+          {
+            "benchmark": "DeepSWE v1.1",
+            "metric": "基准得分（原文未单列指标名）",
+            "value": "53.39%",
+            "baseline_delta": "+1.18pp (基座 52.21%)",
+            "setup_note": "BF16、xhigh档位、5种子；任务分母与交互步数预算原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "1.18"
+            ]
+          },
+          {
+            "benchmark": "IFBench strict",
+            "metric": "严格遵循得分",
+            "value": "44.60%",
+            "baseline_delta": "+0.80pp (基座 43.80%)",
+            "setup_note": "BF16、xhigh档位、5种子；样本分母原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.80"
+            ]
+          },
+          {
+            "benchmark": "MMLU-Pro",
+            "metric": "准确率",
+            "value": "84.48%",
+            "baseline_delta": "-0.43pp (基座 84.91%)",
+            "setup_note": "BF16、xhigh档位、5种子；通用知识存在轻微回退",
+            "verified": false,
+            "unverified_numbers": [
+              "0.43"
+            ]
+          },
+          {
+            "benchmark": "GPQA-Diamond",
+            "metric": "量化精度对比",
+            "value": "87.17% (BF16) / 85.96% (Q8_0) / 83.94% (Q4_K_M)",
+            "baseline_delta": "",
+            "setup_note": "词元数相近；缺少基座对照分及种子数说明",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B（按命名应为总参35B/激活3B的MoE基座，详细架构参数原文未单列）",
+        "gpu_and_duration": "所给材料未单列训练与官方评测所用显卡及耗时（仅提及社区用户在单张16GB显存GPU上以NVFP4权重+NVFP4 KV缓存运行393,216上下文）",
+        "seeds_note": "官方BF16评测采用5个随机种子（xhigh档位），但所给材料未单列标准差、波动范围或均值/最佳汇总口径",
+        "verdict_label": "实用开源版本但缺消融证据",
+        "verdict_reason": "该工作以 Apache 2.0 协议开源了权重、多格式量化包及原始评测日志，在削减 26%–54% 思考词元的同时于 Terminal-Bench 2.1（+7.01pp）和 LiveCodeBench（+7.13pp）取得可观增益，工程复用价值明确；但当前信息来自社区二手汇总，缺乏训练数据、算力预算及模块级消融，尚无法独立验证“模块解耦同策略蒸馏”的因果贡献。",
+        "critique_points": [
+          "核心假设在于“用基座 KL 锚定注意力层即可保住长程代理能力、同时放开 MoE/MLP 压缩思考词元”，但 MMLU-Pro 已出现 0.43pp 回退，且在需要改变跨步注意力分配的超长上下文或分布外复杂规划任务中，强锚定注意力层可能限制上限，高熵词元惩罚也可能在难题上过早截断有效回溯；建议补充不同思考预算档位及长上下文压力下的泛化对照。",
+          "基线仅对比了原始 Qwen4-35B-A3B 基座，缺少同等后训练数据与算力下的常规全层蒸馏或标准长度惩罚 RLVR 基线；虽然声称跑了 5 个种子并公开日志，但材料未给出种子方差，导致 AIME 2026（+1.33pp）、DeepSWE v1.1（+1.18pp）和 IFBench（+0.80pp）的小幅增益是否超出随机波动尚不可知，且“2.5x 提速”与 26%–54% 词元减少的硬件吞吐换算口径未单列。",
+          "配方同时叠加了高熵词元惩罚、上下文自同策略蒸馏、RLVR、自适应熵保留与模块解耦蒸馏五项机制，在控制相同基座与训练数据后，所给材料没有任何消融实验，无法区分 +7pp 的终端与编码收益究竟源于额外 RLVR 数据规模，还是源于“注意力 KL 锚定 + MoE/MLP 解耦优化”本身；需通过固定数据预算的消融对照（全层 KL 对比解耦 KL、有无高熵惩罚）才能确立方法新意。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 9.3
+    },
+    {
+      "slug": "vlm-infra-2612-13386",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "免训练调整 Qwen4-35B-A3B 激活专家数与路由范数缩放实测",
+      "title_en": "ran Qwen4-35B-A3B at k=16 active experts instead of the stock 8, plus a 3-line router norm fix f",
+      "one_line_pain": "针对混合专家模型推理时增减激活专家易致输出范数失衡，免训练将激活数调至十六并做路由范数重缩放以提准降耗",
+      "metric_badges": [
+        {
+          "text": "210题自测 68.6%→74.8%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "k=4 工具JSON 32.5%→75%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：Test-Time",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/Qwen_AI/comments/1yi1ic3/ran_qwen435ba3b_at_k16_active_experts_instead_of/",
+      "url_pdf": "https://arxiv.org/pdf/2612.13386",
+      "url_arxiv_html": "https://arxiv.org/html/2612.13386",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.13386",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "ran Qwen4-35B-A3B at k=16 active experts instead of the stock 8, plus a 3-line router norm fix from an EMNLP 2026 paper: 68.6% → 74.8%, 12% faster, no training (Activity: 185): A Redditor reports modifying Qwen4-35B-A3B-NVFP4 MoE inference in SGLang by increasing active routed experts from stock k=8 to k=16 and applying the per-token router-norm rescaling from Ebing & Glavaš, Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs : α = sum(top-r router probs) / sum(top-8 router probs) , leaving shared experts unchanged. On a fixed 210 -item eval battery using 1× RTX PRO 6000 Blackwell 96GB , fp8 KV cache, and CUDA graphs, k=16 + Eq. 4 improved stock k=8 high-effort accuracy from 68.6% to 74.8% , reduced average tokens from ~1,029 to 847 , and reduced wall time from 843s to 743s ; at xhigh it reached 76.7% overall, with code reportedly improving from 30% to 55% . The author caveats that most of the gain comes from k=16 itself ( 71.4% plain), Eq. 4’s incremental effect is near noise in some settings, AIME25 regressed at xhigh, but the k=4 case is more robust: Eq. 4 rescued overall accuracy from 51.0% to 64.3% and tool JSON from 32.5% to 75% , relevant for RAM-offloaded expert inference; code and an SGLang RFC are linked in the gist and SGLang issue . Top comments were brief but positive, mainly expressing surprise that this kind of MoE routing/norm intervention is feasible at inference time without retraining and interest in trying it on other setups. No substantive technical disagreement appeared in the provided comments. \n A commenter challenges the reported 12% speedup , arguing it may be an artifact of shorter generations rather than better per-token performance: “Wall time's down because avg tokens dropped.” They note that increasing MoE routing from k=8 to k=16 should raise memory bandwidth pressure per token , so raw token throughput may not have improved despite lower total wall time.",
+      "four_elements": {
+        "pain_point": "① 混合专家（MoE）模型在推理部署时默认固定激活专家数（如 Qwen4-35B-A3B 默认 k=8），若想通过增加激活专家数换取更高精度，或在内存卸载场景减少激活数以提速，直接改动 k 会破坏原训练时的路由器输出范数分布，导致生成质量塌缩（例如 k=4 裸改时工具 JSON 准确率跌至 32.5%）。",
+        "mechanism": "② 该实践完全免训练，在 SGLang 推理引擎中仅做两处推理期干预：第一步将每步激活的路由专家数从默认 k=8 调整为 k=16（或缩减为 k=4），同时保持共享专家（shared experts）不变；第二步套用 Ebing & Glavaš（EMNLP 2026）论文中的 3 行逐词元路由范数重缩放公式（Eq. 4）：α = sum(top-r router probs) / sum(top-8 router probs)，按新旧前 r 与前 8 路由概率和的比值对路由输出做缩放，使激活专家数变化后的残差流幅值对齐原模型分布。",
+        "experiments_summary": "③ 全部实验基于单张 RTX PRO 6000 Blackwell 96GB、FP8 KV 缓存与 CUDA graphs，在固定 210 题评测集上对 Qwen4-35B-A3B-NVFP4 进行推理测试（随机种子数、各子集具体题目分母及多轮采样口径所给材料均未单列）。在 high 档位下：默认 k=8 整体准确率 68.6%、平均生成约 1,029 词元、总耗时 843s；仅改 k=16（不加 Eq. 4）整体升至 71.4%（+2.8pp）；k=16 叠加 Eq. 4 升至 74.8%（较默认 +6.2pp、较裸 k=16 增 +3.4pp），平均词元降至 847，总耗时降至 743s（降幅约 11.9%，标题称 12% 提速）。在 xhigh 档位下，k=16 + Eq. 4 整体达 76.7%，代码子集据称从 30% 升至 55%（+25pp），但 AIME25 出现回退。在专家缩减 k=4 场景下，叠加 Eq. 4 将整体准确率从 51.0% 挽救至 64.3%（+13.3pp），工具 JSON 从 32.5% 升至 75%（+42.5pp）。（⚠️ 原文待核数字：2.8、6.2、3.4、11.9%、13.3、42.5）",
+        "repro_and_reference": "④ 复现门槛极低：无需任何训练算力，仅需在 SGLang 中修改激活专家数 k 并加入 3 行路由范数缩放代码，作者已在 Gist 与 SGLang RFC issue 中公开代码片段。推理门槛取决于权重与显存配置（实测为单卡 96GB NVFP4，k=4 方案亦面向内存卸载部署），但 210 题自建评测集的具体题目清单所给材料未单列，外部复现需在公开标准基准上重新跑测。",
+        "experiment_rows": [
+          {
+            "benchmark": "固定210题评测集（high档位）",
+            "metric": "整体准确率",
+            "value": "74.8% (k=16+Eq.4) / 71.4% (k=16无缩放)",
+            "baseline_delta": "+6.2pp / +2.8pp (对比默认 k=8 的 68.6%)",
+            "setup_note": "分母210题，单卡RTX PRO 6000 96GB，NVFP4；平均词元约1,029→847，总耗时843s→743s",
+            "verified": false,
+            "unverified_numbers": [
+              "6.2",
+              "2.8"
+            ]
+          },
+          {
+            "benchmark": "固定210题评测集（xhigh档位）",
+            "metric": "整体准确率 / 代码子集",
+            "value": "整体 76.7% / 代码 55%",
+            "baseline_delta": "代码 +25pp (对比 30%)；整体默认基线未单列",
+            "setup_note": "分母210题（代码子集题数未单列）；作者注明该档位下 AIME25 出现回退",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "固定210题评测集（k=4专家缩减）",
+            "metric": "整体准确率 / 工具JSON",
+            "value": "整体 64.3% / 工具JSON 75%",
+            "baseline_delta": "整体 +13.3pp (对比51.0%) / 工具JSON +42.5pp (对比32.5%)",
+            "setup_note": "对比对象为未加 Eq. 4 的裸 k=4；工具JSON子集分母与耗时未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "13.3",
+              "42.5"
+            ]
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B-NVFP4（35B总参/3B默认激活的MoE模型，NVFP4量化，详细结构参数原文未单列）",
+        "gpu_and_duration": "无训练开销；推理使用 1× RTX PRO 6000 Blackwell 96GB（FP8 KV cache + CUDA graphs），high 档位 210 题总耗时从 843s 降至 743s（xhigh 与 k=4 耗时未单列）",
+        "seeds_note": "所给材料未单列随机种子数、采样温度及多次运行方差",
+        "verdict_label": "低成本免训改动但样本偏小",
+        "verdict_reason": "免训练 3 行代码在 k=4 专家缩减时把整体准确率从 51.0% 救回 64.3%、工具 JSON 从 32.5% 提到 75%，工程性价比极高；但在 k=16 扩容场景下，增益主力来自增加激活专家本身（71.4%），Eq. 4 的额外收益在 210 题小样本上接近噪声，且所谓 12% 提速实由生成变短掩盖了单词元带宽开销。",
+        "critique_points": [
+          "核心假设是改变激活专家数后仅凭逐词元路由概率和比值 α 就能修复残差流范数漂移，但作者已观察到 xhigh 档位下 AIME25 性能回退，说明强推理难题上该缩放并非单调有益；且本实验仅在 NVFP4 量化版单一模型与 210 题自建集上测试，尚未验证在全精度 BF16、无共享专家 MoE 或更长上下文任务上的泛化边界。",
+          "评测分母仅为 210 题（单题权重约 0.48pp）且未报告随机种子方差，k=16 下叠加 Eq. 4 带来的 +3.4pp（71.4%→74.8%）可能受采样波动影响；更重要的是，社区已指出“总耗时减少 12%（843s→743s）”源于平均生成词元数下降约 17.7%（约 1,029→847），按总时间除以总词元估算，k=16 的单词元生成速度反而因显存带宽压力增加而变慢，必须补充固定输出长度下的吞吐率（tok/s）对照。",
+          "机制上直接复用既有 EMNLP 2026 论文公式 Eq. 4，并非新算法；在控制同一基座后，high 档位总提升（+6.2pp）中有接近一半（+2.8pp）仅靠把计算量从 k=8 翻倍至 k=16 即可获得，Eq. 4 真正清晰可辨的独立贡献集中在 k=4 缩减救场场景，需补充 k∈{4,6,8,12,16} 搭配有无 Eq. 4 的完整网格消融，以剥离“激活参数扩容”与“范数重缩放”的各自贡献。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.8
+    },
+    {
+      "slug": "vlm-infra-d-qwen4-is-the-future-of-llm-architectures-act",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Qwen4-35B-A3B 极高稀疏混合专家架构与效率权衡讨论",
+      "title_en": "[D] Qwen4 is the future of LLM architectures (Activity: 367): The post highlights Qwen4-35B-A3B ",
+      "one_line_pain": "针对超长上下文显存暴涨与推理吞吐受限，Qwen4采用高稀疏专家、混合稀疏注意力与可卸载嵌入降本提速",
+      "metric_badges": [
+        {
+          "text": "1M上下文 9GB HBM",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "单H200投机解码 239→378 tok/s",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/Qwen_AI/comments/1yhqtii/d_qwen4_is_the_future_of_llm_architectures/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "[D] Qwen4 is the future of LLM architectures (Activity: 367): The post highlights Qwen4-35B-A3B as a highly sparse MoE design: ~ 58B total parameters with a 35B backbone, 20.5B offloadable n-gram “Engram” embeddings, and a ~ 2B multi-token-prediction head; each layer reportedly uses 256 routed experts with only 8 active per token plus a shared expert. Key efficiency claims include hybrid Gated DeltaNet + Qwen Sparse Attention with 9 GB HBM footprint at 1M context, NVFP4-aware KV-cache training, gate residuals, and speculative decoding throughput reported as 239 → 378 tok/s on a single H200 at batch size 1. Commenters debated whether future MoEs should increase active expert capacity—e.g. 40B-A5B through 64B-A8B at ~ 8:1 sparsity—to recover more dense-model behavior. Another commenter was concerned that Qwen4’s narrower/shallower attention stack versus Qwen3.8-27B/QFN— 40 vs 64 layers, 2048 vs 5120 hidden size, fewer heads, and only 10 sparse-attention layers—may hurt long-codebase coherence despite the larger nominal context window. \n One commenter suggested experimenting with larger active-parameter MoE variants such as 40B-A5B , 48B-A6B , 56B-A7B , and 64B-A8B , targeting an 8:1 sparsity ratio. The technical argument is that increasing active expert size may recover some dense-model advantages while preserving MoE inference efficiency.",
+      "four_elements": {
+        "pain_point": "① 传统稠密模型和常规全注意力架构在百万级上下文（1M）下键值缓存（KV cache）显存开销极大，单卡难以承载；同时高激活参数量拉低单路解码吞吐，导致长上下文与高响应速度难以兼得。",
+        "mechanism": "② 该讨论帖梳理了 Qwen4-35B-A3B 的四项核心架构拆解：第一，总参数约 58B，拆分为 35B 主干、20.5B 可卸载到主机内存的 n-gram “Engram”嵌入表以及约 2B 的多词元预测（MTP）头；第二，主干采用极高稀疏度的混合专家（MoE），每层 256 个路由专家中每词元仅激活 8 个加 1 个共享专家；第三，注意力栈采用混合 Gated DeltaNet（线性/状态空间类结构）搭配 Qwen 稀疏注意力（全模型 40 层、隐藏维度 2048，其中仅 10 层为稀疏注意力），并结合门控残差（gate residuals）；第四，在训练期引入 NVFP4 感知的键值缓存训练，推理端结合投机解码放大吞吐。",
+        "experiments_summary": "③ 本条目为社区讨论帖而非正式评测报告，所给材料无任何任务准确率基准数字，仅转述两项系统效率声明：一是混合注意力栈在 1M 上下文下的高带宽显存（HBM）占用为 9 GB（未单列该数值是否仅计 KV 缓存、所处量化精度及测算框架）；二是单张 H200 在 batch size=1 下开启投机解码的吞吐从 239 tok/s 提升至 378 tok/s（绝对提升 +139 tok/s，相对增幅约 +58.2%，未单列测试任务分布、提示长度、草稿接受率及多次运行方差）。训练卡数、训练耗时、数据量与种子数均未单列。（⚠️ 原文待核数字：139、58.2%）",
+        "repro_and_reference": "④ 该帖子不含官方技术报告、训练代码或评测脚本链接，仅属公开架构参数拆解与社区设计思辨。由于总参约 58B（含 20.5B 可卸载 Engram）且依赖专属混合注意力与 NVFP4 感知 KV 缓存训练，从零复现训练门槛极高；若仅做推理端吞吐与显存核验，则需等待对应开源权重与推理引擎（如支持 Engram 卸载和 Gated DeltaNet 的框架）完备后在单卡 H200 或同类设备上实测。",
+        "experiment_rows": [
+          {
+            "benchmark": "1M 上下文显存占用",
+            "metric": "HBM 占用",
+            "value": "9 GB",
+            "baseline_delta": "",
+            "setup_note": "Gated DeltaNet + Qwen Sparse Attention；是否仅计KV缓存、batch size及精度口径原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "单卡投机解码吞吐",
+            "metric": "生成速度",
+            "value": "378 tok/s",
+            "baseline_delta": "+139 tok/s (相对 +58.2%，对比基线 239 tok/s)",
+            "setup_note": "1× H200、batch size=1；提示词分布、上下文长度、接受率及方差原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "139",
+              "58.2%"
+            ]
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B（总参约58B：35B主干 + 20.5B可卸载Engram n-gram嵌入 + 约2B多词元预测头；40层、2048隐藏维度、每层256选8路由专家+1共享专家、含10层稀疏注意力）",
+        "gpu_and_duration": "训练卡数与耗时所给材料未单列；推理吞吐报告基于单张 H200（batch size=1），测试时长未单列",
+        "seeds_note": "所给材料未单列随机种子数及多次测量波动",
+        "verdict_label": "架构讨论帖缺实测精度验证",
+        "verdict_reason": "条目清晰概括了 Qwen4-35B-A3B 通过极高稀疏 MoE、20.5B 可卸载 Engram 与混合稀疏注意力压低 1M 显存（9 GB）和提升单卡吞吐（239→378 tok/s）的工程思路，但本质是二手社区讨论，既无官方一手消融数据也无长文本/代码精度实测，适合作为架构动向跟踪而非决策依据。",
+        "critique_points": [
+          "核心假设是用 40 层、2048 隐藏维度且仅含 10 层稀疏注意力的轻量化混合栈即可支撑有效 1M 上下文推理；但社区已明确指出，相较 Qwen3.8-27B/QFN（64 层、5120 隐藏维度、更多注意力头），大幅缩窄变浅的注意力容量可能在长代码库跨文件一致性与复杂多跳检索上失效，亟需用真实长代码库修复任务而非名义窗口长度验证有效上下文。",
+          "文中仅给出单卡 H200、batch size=1 下的投机解码吞吐（239→378 tok/s）与 9 GB HBM 占用两项孤立系统数，既无同硬件下的基线质量对照，也未交代 9 GB HBM 的统计边界（是否计入权重与 Engram CPU-GPU 通信延迟）以及投机解码在不同任务、不同上下文长度和更大批次下的接受率与方差，难以据此评估端到端服务性价比。",
+          "所给材料未提供控制相同训练数据与算力预算后的任何架构消融，无法独立识别 20.5B 可卸载 Engram 嵌入、门控残差、NVFP4 感知 KV 缓存训练与 Gated DeltaNet 各自的边际收益；针对社区提出的“提高激活参数至 8:1 稀疏比（如 40B-A5B 至 64B-A8B）以找回稠密模型能力”的假设，亦需固定训练 FLOPs 与词元数做稀疏比与注意力层数的对照消融才能得出结论。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-software-optimization",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Zyphra ZOE 优化 MI300X 推理速度至原版 vLLM 四倍",
+      "title_en": "Software optimization",
+      "one_line_takeaway": "针对 DeepSeek-V4.1-Flash 实现软件栈深度优化，显著提升单用户尾延迟吞吐。",
+      "url": "https://x.com/ZyphraAI/status/2131514878871642205",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-release-v0-29-10",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "阿里通义 Qwen CLI 发布 v0.29.10 版本",
+      "title_en": "Release v0.29.10",
+      "one_line_takeaway": "常规小版本迭代，主要调整 Web Shell 中活跃拉取请求的列表排序展示。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.10",
+      "published_date": "2026-12-12",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen-code-desktop-v0-29-10",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen Code Desktop 发布 v0.29.10 桌面端更新",
+      "title_en": "Qwen Code Desktop v0.29.10",
+      "one_line_takeaway": "常规补丁版本发布，包含托管智能体测试补充、遥测修复及核心解码微调。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.10",
+      "published_date": "2026-12-12",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-positive-notes-from-martin-casado-mustafasul",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "多模态与计算机使用方向业界人士正面观点集锦",
+      "title_en": "Positive notes from @martin_casado , @mustafasuleyman , @AravSrinivas (multimodal + computer use",
+      "one_line_takeaway": "汇总多位业界高管关于多模态与计算机操控的简短表态，信息密度较低。",
+      "url": "https://x.com/martin_casado/status/2131493721279738163",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-i-ran-qwen4-35b-a3b-on-one-rtx-4070-ti-su",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "I Ran Qwen4-35B-A3B on one RTX 4070 Ti Super (16 GB)…",
+      "title_en": "I Ran Qwen4-35B-A3B on one RTX 4070 Ti Super (16 GB): approx 200 tok/s with Strata, at a 256K wi",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1yi6hjg/i_ran_qwen435ba3b_on_one_rtx_4070_ti_super_16_gb/",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-easing-power-grid-congestion",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "利用 CANOS 毫秒级缓解电网拥堵",
+      "title_en": "Easing power grid congestion",
+      "one_line_takeaway": "DeepMind 在电力调度领域的应用进展，虽有工程价值但偏离视觉与智能体主线。",
+      "url": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/",
+      "published_date": "2026-12-11",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-how-mazda-and-openai-are-rethinking-autom",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "马自达与 OpenAI 探索利用 Astra 重构汽车仿真设计",
+      "title_en": "How Mazda and OpenAI are rethinking automotive design with Astra",
+      "one_line_takeaway": "车企结合智能体进行碰撞与气动仿真的商业合作宣传，缺乏公开技术细节。",
+      "url": "https://openai.com/index/mazda-openai-automotive-design-astra",
+      "published_date": "2026-12-09",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-openai-and-moonshot-partner-to-introduce",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI 与 Moonshot 合作引入暴力伤害早期干预机制",
+      "title_en": "OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm",
+      "one_line_takeaway": "在对话中增加风险警告与临时账号暂停等安全护栏，偏产品合规运营动态。",
+      "url": "https://openai.com/index/violence-interventions-in-chatgpt",
+      "published_date": "2026-12-09",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-millennium-expands-access-to-openai-model",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Millennium 扩大对 OpenAI 模型及工程支持的采购合作",
+      "title_en": "Millennium expands access to OpenAI models and expertise",
+      "one_line_takeaway": "投资机构续签并扩大商业模型接入协议的商务新闻，无技术或基建增量。",
+      "url": "https://openai.com/index/millennium-expands-openai-access",
+      "published_date": "2026-12-08",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-51",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen TypeScript SDK 发布 v0.1.51 版本",
+      "title_en": "SDK TypeScript Release v0.1.51",
+      "one_line_takeaway": "例行打包绑定 CLI v0.29.10 的自动化版本更新，无独立功能或性能突破。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.51",
+      "published_date": "2026-12-12",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-50",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen TypeScript SDK 发布 v0.1.50 版本",
+      "title_en": "SDK TypeScript Release v0.1.50",
+      "one_line_takeaway": "例行跟随 CLI v0.29.9 源码构建的日常版本发布，属于冗余更新通知。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.50",
+      "published_date": "2026-12-10",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-49",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen TypeScript SDK 发布 v0.1.49 版本",
+      "title_en": "SDK TypeScript Release v0.1.49",
+      "one_line_takeaway": "例行跟随 CLI v0.29.8 源码构建的日常版本发布，无实质性技术更新。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.49",
+      "published_date": "2026-12-09",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-investing-in-san-francisco",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI 向旧金山住房加速基金提供一亿美元贷款",
+      "title_en": "Investing in San Francisco",
+      "one_line_takeaway": "企业本地社区公益投资新闻，与计算机视觉、大模型基建及智能体研究完全无关。",
+      "url": "https://openai.com/index/investing-in-san-francisco-housing",
+      "published_date": "2026-12-10",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-honoring-human-rights-defenders",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "人权日分享 AI 账户安全与数据管理资源",
+      "title_en": "Honoring human rights defenders",
+      "one_line_takeaway": "面向特定群体的账号安全与隐私使用指南宣传，无任何科研或工程参考价值。",
+      "url": "https://openai.com/index/honoring-human-rights-defenders",
+      "published_date": "2026-12-10",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-additional-privacy-information-for-austra",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "针对澳大利亚用户的补充隐私政策说明",
+      "title_en": "Additional privacy information for Australian users",
+      "one_line_takeaway": "区域性合规与个人数据使用条款更新公告，属于纯法务文档，与技术研发无关。",
+      "url": "https://openai.com/policies/au-privacy-information",
+      "published_date": "2026-12-10",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-nvidia-rubin-nvl72",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "NVIDIA Rubin NVL72 推理性能提升 1.89 倍",
+      "title_en": "NVIDIA Rubin NVL72",
+      "one_line_takeaway": "依托 Dynamo TRT-LLM 与 Mooncake 传输键值缓存，单位成本性能大幅超越前代。",
+      "url": "https://x.com/SemiAnalysis_/status/2131222567939707105",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-huawei-oceanstor-m900",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "华为 OceanStor M900 共享键值缓存存储方案",
+      "title_en": "Huawei OceanStor M900",
+      "one_line_takeaway": "基于超节点互联架构实现单机柜 13.8PB 共享键值缓存池，直击长上下文显存瓶颈。",
+      "url": "https://x.com/SemiAnalysis_/status/2131522069892374561",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-guide-running-qwen4-35b-a3b-at-up-to-195",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "单张 RTX 3060 高速运行 Qwen4-35B-A3B 部署指南",
+      "title_en": "guide: running Qwen4-35B-A3B at up to 195 tok/s generation and 2300 tok/s prefill on a single RT",
+      "one_line_takeaway": "提供可复现的低显存量化推理配置，实现生成 195 词元每秒，具备较高实用价值。",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yi5so0/guide_running_qwen435ba3b_at_up_to_195_toks/",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-a3b-unbound-v1",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B-A3B-Unbound v1",
+      "title_en": "Qwen4-35B-A3B-Unbound v1",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 21%, 0%）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yic15z/qwen435ba3bunbound_v13_is_out_no_more_empty/",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-anthropic-s-internal-model-4-s-base-model",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Anthropic's internal Model 4's base model spontaneously invented a secret…",
+      "title_en": "Anthropic's internal Model 4's base model spontaneously invented a secret language to prevent An",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/singularity/comments/1yh72xv/anthropics_internal_model_4s_base_model/",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

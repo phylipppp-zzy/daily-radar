@@ -1,0 +1,856 @@
+{
+  "date": "2026-12-15",
+  "weekday_zh": "周二",
+  "generated_at_cst": "2026-12-15 09:22:55 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 5 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 4 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] Qwen-Image-2.1：统一文生图…；[GUI-RL] ColorGUI技术报告：基于模型与执行框架协同演化的真机移动端G…。",
+    "近期顶会关键节点提醒：ICLR 2027（1 天后 2026-12-16）、CHI 2027（2 天后 2026-12-17）。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] 阿里通义 Qwen：Qwen-Image-2.1：统一文生图、编辑与透明图生成的快速开源基座模型（8参考图1024px端到端加速6.70x ⚠️ 原文待核）",
+    "• [GUI-RL] 上海交大：ColorGUI技术报告：基于模型与执行框架协同演化的真机移动端GUI智能体（MobileWorld GUI-only 86.32%）",
+    "• [VLM/RL底座] Interconnects：开源模型月度盘点（#26）：DeepSeek V4.1、Thinking Machines、Qwen 4 与开源监管动向（DeepSeek-V4.1 550B MoE (MIT)）"
+  ],
+  "special_conference_banner": null,
+  "source_health_alerts": [],
+  "llm_channel_used": "gemini-agy-primary",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "gemini-agy-primary",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-2612-18943",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [
+        "lab-qwen"
+      ],
+      "institution_tags": [
+        "阿里通义 Qwen",
+        "Qwen"
+      ],
+      "title_zh": "Qwen-Image-2.1：统一文生图、编辑与透明图生成的快速开源基座模型",
+      "title_en": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+      "one_line_pain": "针对开源生图偏科、透明图缺奖励且多图推理慢，用潜空间对齐解耦后训练与混合因果KV缓存实现统一加速",
+      "metric_badges": [
+        {
+          "text": "8参考图1024px端到端加速6.70x",
+          "verified": false,
+          "unverified_numbers": [
+            "8"
+          ]
+        },
+        {
+          "text": "7B参数 / Qwen-Image-Bench 60.28",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Shengming Yin",
+        "Zhening Liu",
+        "Ningyuan Tang",
+        "Zekai Zhang",
+        "Yanran Zhang",
+        "Chenyang Zhu",
+        "Kun Yan",
+        "Xiao Xu",
+        "Jiahao Li",
+        "Kaiyuan Gao",
+        "Yuxiang Chen",
+        "Jie Zhang",
+        "Xiaoyue Chen",
+        "Zikai Zhou",
+        "Lihan Jiang",
+        "Donghao Zhou",
+        "Shuo Cao",
+        "Zihao Liu",
+        "Binxuan Zhao",
+        "Jiahao Wang",
+        "Qihang Ai",
+        "Rui Song",
+        "Yitong Wang",
+        "Zhendong Wang",
+        "Yan Shu",
+        "Zhouyang Li",
+        "Niantong Li",
+        "Weixu Qiao",
+        "Guangzheng Hu",
+        "Hu Wei",
+        "Yanan Wang",
+        "Bing Zhao",
+        "Yunfei Mao",
+        "Siyu Wang",
+        "Hongqing Chen",
+        "Chang Si",
+        "Zhixiang Ruan",
+        "Xing Wang",
+        "Langshi Chen",
+        "Man Yuan",
+        "Deqing Li",
+        "Yujia Wu",
+        "Keyue Jiang",
+        "Xingrui Wang",
+        "Kuan Zhou",
+        "Yu Wu",
+        "Hao Meng",
+        "Xiaofei Sun",
+        "Na Ni",
+        "Zenan Liu",
+        "Tingkun Wen",
+        "Xiaoxiao Xu",
+        "Lin Qu",
+        "Dayiheng Liu",
+        "An Yang",
+        "Fei Zong",
+        "Hongzhu Shi",
+        "Hai Xu",
+        "Wei Wang",
+        "Yichang Zhang",
+        "Jiamang Wang",
+        "Lionel M. Ni",
+        "Heung-Yeung Shum",
+        "Bo Zheng",
+        "Chenfei Wu"
+      ],
+      "published_date": "2026-12-11",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2612.18943",
+      "url_pdf": "https://arxiv.org/pdf/2612.18943",
+      "url_arxiv_html": "https://arxiv.org/html/2612.18943",
+      "url_github": "https://github.com/qwenlm/qwen-image-2.1",
+      "url_hf": "https://huggingface.co/papers/2612.18943",
+      "arxiv_id": "2612.18943",
+      "doi": "",
+      "github_stars": 2353,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Existing open image generation models excel in specific verticals such as text rendering, portraits, and aesthetics. Although proprietary models demonstrate preliminary general-purpose generation capability, their pipelines are opaque, often agentic, and computationally heavy. This leaves the open-source community in need of a general, fast, and strong foundation model. To this end, we present Qwen-Image-2.1, a foundation model that unifies text-to-image generation, single- and multi-image editing, and transparent image generation in a single framework. To support general image generation, we use latent-aligned RGB and RGBA VAEs, allowing a model trained in the RGB latent space to adopt the RGBA decoder without retraining. Building on this alignment, we propose Decoupled RGB--RGBA Post-Training: raster-centric reinforcement learning and transparency-aware continual training proceed separately, and on-policy distillation unifies their capabilities, preserving RGB quality gains without RGBA-specific rewards. For fast inference, we design a hybrid-granularity causal attention: textual tokens follow a token-level causal mask to preserve semantic coherence, while image tokens use a chunk-level causal mask, which allows the input images and editing instructions to be pre-computed once as a static KV cache and reused across all denoising steps, thereby reducing inference latency. For 1024x1024 generation with eight same-resolution reference images, this yields a 6.70x end-to-end speedup over the full-attention baseline. The resulting model delivers strong performance, ranking first among open-source models on both text-to-image and single-image editing in LMArena.",
+      "four_elements": {
+        "pain_point": "现有开源生图模型高度偏科，文字渲染、编辑、人像、美学和透明图层各做各的，难以一模通用；闭源系统链路不透明（可能依赖多模型编排或工具调用）且延迟极高（如 GPT Image 2 单图需 123 秒），无法满足交互式设计需求。若强行把透明图（RGBA）纳入统一模型，又面临透明图数据稀缺（尤其无透明图编辑数据）且缺乏 RGBA 奖励模型做强化学习的死结；同时多参考图编辑在全注意力下每步去噪都要重算参考图，推理开销随参考图数量急剧膨胀。",
+        "mechanism": "① 潜空间对齐的 RGB 与 RGBA 变分自编码器（VAE）：对齐两套编码器的潜空间，使在 RGB 潜空间训练好的主干无需重训即可直接接 RGBA 解码器输出透明图。② 解耦式 RGB–RGBA 后训练：从同一 RGB 预训练基座分叉，一支用现有光栅图奖励模型做强化学习（各专家 10 步、每步 80 提示×48 轨迹、40 步去噪）拉高画质，另一支以 19:1 混合光栅与透明数据做 7.8K 步继续训练学透明能力；最后通过在线策略蒸馏（90 步、每步 160 提示按 11:3:3:2:1 从五个教师集采样、学生单轨迹 40 步去噪）将两支能力合并进单一学生模型，绕开缺乏 RGBA 奖励模型的限制。③ 混合粒度因果注意力与静态键值（KV）缓存复用：文本 token 用逐 token 因果掩码保持语义连贯，图像 token 用分块（chunk-level）因果掩码，使输入参考图与编辑指令仅在第一步去噪前计算一次并缓存，后续去噪步直接复用。",
+        "experiments_summary": "模型规模为 7B 参数；训练与推理所用显卡型号、卡数、耗时以及随机种子数和波动在所给材料中均未单列。已给出的数据包括：① Qwen-Image-Bench 文生图总分 60.28，列参评开源第一，领先 MOSS-Image-SFT（58.07）绝对 2.21 分，全部 5 个维度占优（其中美学 +3.04、真实感 +1.91），总分超过部分闭源模型（GPT Image 1.5、Nano Banana 2），但片段未列出样本量分母、具体评分器及另外 3 维分数；② LMArena 文生图与单图编辑在总 Elo 及全部 7 个类别列开源第一，但未给具体 Elo 分数、对局分母与置信区间；③ 1024×1024 分辨率配 8 张同分辨率参考图时，相对全注意力基线获得 6.70 倍端到端加速，但未单列绝对耗时、硬件条件、去噪步数及单图场景加速比。（⚠️ 原文待核数字：5、8）",
+        "repro_and_reference": "已给出 GitHub 仓库（qwenlm/qwen-image-2.1），但所给材料未说明是否开源训练代码、奖励模型、对齐 VAE 及底层数据集。从零复现门槛极高：RGB 预训练含 45K 步（批大小 4K，512/1024 分辨率）与 9.7K 步（批大小 1.5K，混合至 2048 分辨率），强化学习每步需采样 3,840 条 40 步去噪轨迹，透明继续训练 7.8K 步（批大小 1,200），且所给正文片段缺失各阶段学习率具体数值及私有数据集（Qwen-Image-2.0 与 Qwen-Image-Layered 1.5）。一般研究团队更适合基于开源权重做推理/微调，或独立复用其“分块因果 KV 缓存”与“解耦 RL+在线蒸馏”思路。",
+        "experiment_rows": [
+          {
+            "benchmark": "Qwen-Image-Bench (文生图)",
+            "metric": "Overall / Aesthetics / Real-world Fidelity",
+            "value": "总分 60.28",
+            "baseline_delta": "+2.21 vs MOSS-Image-SFT (58.07)；美学 +3.04，真实感 +1.91",
+            "setup_note": "7B 参数；总分超过 GPT Image 1.5 与 Nano Banana 2；样本数分母、评分器及推理预算在所给材料未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "LMArena (文生图 & 单图编辑)",
+            "metric": "Overall Elo & 7 categories 排名",
+            "value": "开源第 1（总分与全部 7 类）",
+            "baseline_delta": "",
+            "setup_note": "具体 Elo 数值、对战样本分母、置信区间与推理步数在所给材料未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "多参考图推理效率基准",
+            "metric": "端到端推理加速比",
+            "value": "6.70x",
+            "baseline_delta": "相对全注意力（full-attention）基线",
+            "setup_note": "1024x1024 生成 + 8 张同分辨率参考图；绝对耗时、硬件型号、去噪步数及质量对比在所给材料未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "8"
+            ]
+          }
+        ],
+        "backbone_and_params": "7B 参数（原文 5.3.1 提及）；具体网络架构细节与 RGB/RGBA VAE 参数量在所给材料中未单列",
+        "gpu_and_duration": "所给材料未单列（训练与推理的显卡型号、卡数、总耗时及单图绝对推理延迟均未提供）",
+        "seeds_note": "所给材料未单列（未报告随机种子数、多次采样方差或 Elo 置信区间）",
+        "verdict_label": "工程扎实但消融证据待补",
+        "verdict_reason": "7B 模型在 Qwen-Image-Bench 达 60.28（超 MOSS-Image-SFT 2.21 分）、LMArena 两项居开源第一，且 8 参考图下实现 6.70 倍端到端加速，直击多图推理慢与透明图缺奖励的痛点。但所给材料缺少关键消融、具体 Elo 数值与透明/多图编辑量化指标，且训练数据与算力口径未公开，尚难独立剥离机制贡献与数据规模红利。",
+        "critique_points": [
+          "混合粒度因果注意力将输入参考图与指令冻结为静态 KV 缓存，在需要参考图与生成区域强双向空间耦合的复杂多图编辑下，单向分块掩码截断反向信息流可能导致画质或对齐退化；此外在完全缺乏透明图编辑训练数据的前提下，仅靠潜空间对齐与 19:1 混合蒸馏能否泛化到复杂半透明物体及毛发边缘编辑，所给材料缺乏定量评测，需补充边界场景对照测试。",
+          "现有比较的公平性与统计显著性在所给材料中难以核验：Qwen-Image-Bench 属作者体系内基准，存在与 Qwen-Image-2.0 训练分布或裁判模型偏好耦合的风险，且未列出样本量分母、随机种子方差与各模型推理步数预算；LMArena 仅给排名未给 Elo 差值与置信区间；6.70 倍加速测于 8 张 1024×1024 参考图的重负载极端场景，不能直接代表单图或少量参考图时的实际加速。",
+          "由于直接复用大规模专有数据集（Qwen-Image-2.0 与 Qwen-Image-Layered 1.5）并进行了 54.7K 步大批次预训练，仅看最终榜首分数无法区分收益来自数据/算力扩张还是新机制本身；必须控制相同基座与数据补充消融：(a) 混合粒度因果掩码对比全注意力的质量-速度权衡，(b) 解耦 RL 叠加在线蒸馏对比直接联合训练在 RGB 保真度与 RGBA 透明质量上的净增益。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 10.4
+    },
+    {
+      "slug": "gui-rl-2612-18323",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl",
+        "gui-env"
+      ],
+      "lab_tags": [
+        "lab-sjtu"
+      ],
+      "institution_tags": [
+        "上海交大"
+      ],
+      "title_zh": "ColorGUI技术报告：基于模型与执行框架协同演化的真机移动端GUI智能体",
+      "title_en": "ColorGUI Technical Report: A Robust Real-Device Mobile GUI Agent Built on Model-Harness Co-Evolution",
+      "one_line_pain": "针对真机弹窗断网、长程执行阻塞与训推脱节，以异步记忆压缩框架协同离线/在线RL及验证SOP闭环演化",
+      "metric_badges": [
+        {
+          "text": "MobileWorld GUI-only 86.32%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "步均延迟降28.4%-50.2%",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Teng Wang",
+        "Qiqiang Lin",
+        "Hongjiang Chen",
+        "Jinxiang Xia",
+        "Jiamu Zhou",
+        "Xiaoyun Mo",
+        "Junjie Wu",
+        "Jiaye Wang",
+        "Yingyun Cui",
+        "Heyuan Huang",
+        "Jihong Wang",
+        "Xiangmou Qu",
+        "Jiaxin Yin",
+        "Mingzhi Wang",
+        "Jiadeng Huang",
+        "Yin Zhao",
+        "Haoyu Zhang",
+        "Weiwen Liu",
+        "Zhuosheng Zhang",
+        "Weinan Zhang",
+        "Xingyu Lou",
+        "Jun Wang"
+      ],
+      "published_date": "2026-12-11",
+      "venue_or_source": "arXiv cs.AI",
+      "url_primary": "https://arxiv.org/abs/2612.18323",
+      "url_pdf": "https://arxiv.org/pdf/2612.18323",
+      "url_arxiv_html": "https://arxiv.org/html/2612.18323",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.18323",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Building reliable mobile GUI agents for real-world deployment requires not only strong model capabilities but also continuous adaptation to evolving application environments and execution requirements. We present ColorGUI, a production-oriented mobile GUI agent system built on the co-evolution of the model and Harness. The Harness coordinates knowledge-conditioned planning, stepwise action generation, and asynchronous memory compression, while automated failure-driven knowledge evolution improves task execution through validated standard operating procedures (SOPs) without updating model parameters. To align training and deployment, we establish a Harness-aware data flywheel that collects real-device trajectories across more than 100 applications and continuously adapts training data to model and Harness updates. Our post-training pipeline combines decision-level offline RL, which optimizes the Operator using more than 150K training samples without additional application execution, with online RL, which jointly optimizes the Operator and Compressor through real-device rollouts on about 1.5K verifiable tasks across real applications and trace-grounded mock apps. To assess real-world capabilities and guide system evolution, we construct a user-oriented internal benchmark of 1,000 manually authored tasks across more than 80 applications, with multi-dimensional evaluation and structured failure analysis. Built on a 27B backbone, ColorGUI achieves success rates of 76.7% on our internal benchmark and 86.32% on the GUI-only split of MobileWorld without SOP assistance, outperforming all compared models and agents on both benchmarks. In a separate evaluation on 206 tasks selected through automated failure detection, SOP guidance improves success rate by 4.85 percentage points. Asynchronous dual-screenshot memory compression reduces mean step latency by 28.4%-50.2% over synchronous execution.",
+      "four_elements": {
+        "pain_point": "商业手机应用在真实设备上充斥意外弹窗、网络中断与非预期状态跳转，长程任务需要目标拆解、跨屏进度追踪与错误恢复，单靠逐屏预测动作的视觉语言模型极易早停、晚停、陷入动作死循环或漏掉需用户接管的界面。此外，应用界面与执行框架上线后会持续变化，若运行时框架、数据管线、仿真环境与后训练各自割裂，训练数据很快与部署上下文错位；同时真机环境难以稳定复现与自动判定结果（阻碍在线强化学习），同步压缩历史记忆又会明显拖慢每步响应速度。",
+        "mechanism": "① 三组件执行框架与异步记忆压缩：由规划器（初始化时检索应用知识生成计划）、执行器（逐步输出界面动作）和压缩器（后台异步压缩双截图交互历史，不阻塞动作生成）协同工作，并并行运行轻量视觉分类器识别需用户干预的页面。② 失败驱动的免训练知识演化：用结果奖励模型（ORM）自动发现疑似失败轨迹，结合用户请求与应用知识生成候选标准操作规程（SOP），通过带与不带 SOP 的重跑对比校验，仅将通过验证的 SOP 入库，不改模型权重即可提升后续执行。③ 框架感知数据飞轮与离线+在线两阶段强化学习：用部署框架在超 100 款真实应用采集真机轨迹，框架更新时同步重构历史样本以对齐上下文；离线 RL 在超 15 万条决策级样本上结合规则奖励与大模型分组语义裁判（按动作可接受性、证据一致性、反思恢复、状态确认四维联合评分）优化执行器；在线 RL 解耦轨迹采集与策略更新，在 27 款真机应用与 12 款由人类轨迹重建的可控模拟应用的约 1,500 条可验证任务上联合优化执行器与压缩器。",
+        "experiments_summary": "基座为 Qwen3.8-27B（27B 参数）；训练与评测所用显卡型号、卡数、训练总时长、单步绝对耗时以及随机种子数和波动在所给材料中均未单列。主要实测结果：① 自建内部基准（1,000 条人工编写任务，覆盖超 80 款应用、含超 100 条跨应用任务，真机人工评测；无 SOP 辅助）：成功率 76.7%，领先全部对比模型与智能体，但所给片段未列出基线具体分数以及里程碑完成率、效率的具体数值；② MobileWorld（GUI-only 切分，无 SOP 辅助）：成功率 86.32%，领先全部对比智能体，但未单列任务数分母与基线具体数值；③ 在线 RL 相对离线 RL 消融：整体成功率绝对提升 2.2 个百分点，其中域内任务大涨 7.93 个百分点，域外（OOD）任务轻微下降 1.1 个百分点；④ SOP 专项评测（自动失败检测选出的 206 条任务）：SOP 指导使成功率绝对提升 4.85 个百分点；⑤ 延迟对比：异步双截图记忆压缩较同步执行降低平均步延迟 28.4%–50.2%（相对降幅）。",
+        "repro_and_reference": "所给材料未提供 GitHub 仓库或 Hugging Face 链接，核心代码、27B 权重、超 15 万条决策样本、12 款模拟应用及 1,000 条内部基准均未开源。复现门槛极高：除 27B 模型离线与在线强化学习算力外，还需维护覆盖超 100 款商业应用的真机集群、轨迹重建模拟应用、ORM 与语义裁判链路以及真机人工评测团队。外部研究者难以完整复现，主要可借鉴其“异步压缩+采样/优化解耦+重跑校验 SOP”的系统工程范式。",
+        "experiment_rows": [
+          {
+            "benchmark": "内部真机基准 (Internal Benchmark)",
+            "metric": "任务成功率 (Success Rate, 无 SOP)",
+            "value": "76.7%",
+            "baseline_delta": "在线 RL 较离线 RL 整体 +2.2 pp（域内 +7.93 pp，域外 -1.1 pp）",
+            "setup_note": "分母为 1,000 条人工编写任务（>80 应用，含 >100 跨应用任务），真机人工评测；Qwen3.8-27B；对比基线具体分值与种子数未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "MobileWorld (GUI-only split)",
+            "metric": "任务成功率 (Success Rate, 无 SOP)",
+            "value": "86.32%",
+            "baseline_delta": "",
+            "setup_note": "无 SOP 辅助，领先所有对比智能体；Qwen3.8-27B；任务数分母、步数上限及基线具体分值在所给材料未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "自动失败检测筛选任务集",
+            "metric": "任务成功率增幅 (有 SOP vs 无 SOP)",
+            "value": "+4.85 百分点",
+            "baseline_delta": "+4.85 pp vs 无 SOP 基线",
+            "setup_note": "分母为 206 条经自动失败检测选出的任务；基线绝对成功率与重跑预算未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "记忆压缩效率对比",
+            "metric": "平均步延迟降幅 (Mean Step Latency)",
+            "value": "降低 28.4%–50.2%（相对降幅）",
+            "baseline_delta": "-28.4% 至 -50.2% vs 同步执行",
+            "setup_note": "异步双截图记忆压缩对比同步执行；绝对耗时、测试任务分母及成功率变化在所给材料未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Qwen3.8-27B（27B 参数）；规划器、压缩器、结果奖励模型（ORM）、轻量用户干预分类器及分组语义裁判模型的参数量与具体选型在所给材料中未单列",
+        "gpu_and_duration": "所给材料未单列（训练与推理的显卡型号、卡数、总耗时及步均绝对毫秒数均未提供）",
+        "seeds_note": "所给材料未单列（未报告训练或真机评测的随机种子数、多次运行均值与波动区间）",
+        "verdict_label": "重工程闭环但外部难复现",
+        "verdict_reason": "基于 27B 基座在 1,000 任务真机内部基准拿到 76.7%、MobileWorld GUI-only 达 86.32%，并实证了异步压缩降步延迟 28.4%–50.2% 及在线 RL 域内涨 7.93 pp 但域外降 1.1 pp 的权衡，工程系统性突出。但代码、权重、数据与内部基准均未开源，且片段缺少对比基线具体数值、算力开销与细粒度消融，外部难以独立核验各模块净贡献。",
+        "critique_points": [
+          "在线 RL 相对离线 RL 虽在域内任务提升 7.93 个百分点，但在域外（OOD）任务反降 1.1 个百分点，直接暴露出依赖 27 款真机应用与 12 款模拟应用的在线优化存在向训练域过拟合的风险；同时异步双截图记忆压缩在界面高频连续跳转时可能因后台摘要滞后提供过期上下文，而外部 SOP 知识库在商业应用 UI 改版后易失效，需对照实验量化异步延迟对长程高动态任务成功率的负面影响及跨版本 UI 变更下的 SOP 失效率。",
+          "对比公平性与统计显著性在所给材料中难以核实：76.7% 测于作者自建的 1,000 任务商业应用基准，其任务分布与 150K 真机数据飞轮及执行框架高度同源，存在结构性主场优势；离线 RL 所用 LLM 分组语义裁判与失败检测 ORM 的标定准确率未披露；且未列出对比基线的模型规模、步数预算、单次或多次尝试分母，亦无真机弹窗与网络抖动下的多种子方差，难以判断 2.2 pp 或 4.85 pp 的增幅是否显著高于评测噪声。",
+          "系统同时叠加了 Qwen3.8-27B 基座、超 100 款应用的 150K 决策数据飞轮、离线/在线 RL、三组件执行框架与 SOP 知识库，但所给材料仅给出了在线 vs 离线 RL 与 206 条失败集上的 SOP 对比，缺少控制相同基座与数据后的关键消融：例如同模型换不同 Harness 的增益、LLM 分组语义裁判相对纯规则奖励的增益、12 款轨迹模拟应用相对纯真机在线 RL 的贡献，以及异步压缩相对同步压缩的成功率损失。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.4
+    },
+    {
+      "slug": "vlm-infra-latest-open-artifacts-26-new-deepseek-today-th",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Interconnects"
+      ],
+      "title_zh": "开源模型月度盘点（#26）：DeepSeek V4.1、Thinking Machines、Qwen 4 与开源监管动向",
+      "title_en": "Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty",
+      "one_line_pain": "针对开源模型面临的合规监管施压与本地部署算力瓶颈，盘点最新高效开源权重、循环架构与安全探针动向",
+      "metric_badges": [
+        {
+          "text": "DeepSeek-V4.1 550B MoE (MIT)",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "Qwen4-35B-A3B / Inkling-2",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Interconnects"
+      ],
+      "published_date": "2026-12-14",
+      "venue_or_source": "Interconnects",
+      "url_primary": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "155 days after I (Nathan) wrote my warning for coming regulatory attacks on the prospects of an open model economy, called 6 months to live for open models , we’re seeing the biggest wave of anti-open source AI regulation in the last few years. It’s important to note that this isn’t dramatically more egregious behavior, as there have been many seasons with proposals that would harm the open ecosystem in the past (e.g. the SB 1047 debate , which is now well more than two years old).\nTwo federal bills led the conversation last week and rallied open-source supporters to action. It’s going to be a busy year in DC in 2027 if you care about maintaining a vibrant open model economy — and one where we need proactive action showing how open models can be made safely and create a safer ecosystem overall. New lawmakers feel an urgency to do something, so telling them to just carve out open models won’t work. The two bills of note were:\n SAFE AI Act ( Safe and Accountable Federal Evaluations on Artificial Intelligence Act, an in-discussion draft): Pushes liability for finetunes and modifications to open-weight models back to the original model developer (for models above a certain training FLOPs threshold, again 10 26 ). Also includes a mandatory safety framework, which seems likely to become a licensing regime for models through a permanently funded CAISI.\n TRACE Act (no backronym, a formally introduced bill in the House): Among other things, requires know your customer for open-weight models downloaded from Hugging Face and GitHub. It would also signify models coming from China and other “countries of concern” as being automatically slotted into this KYC regime.\n Share \nThe SAFE AI Act would be a much more direct attack on the open model economy, as open model makers have far less established DC presences and/or the option of higher safety standards for open-weight models. Both are frankly bad, early attempts at regulating open models. They don’t attempt to understand the trade-offs inherent to open models.\nI take the most minuscule amount of solace in the fact that these bills are very unlikely to pass with the current administration. Still, controlling AI is a very bipartisan position, so federal action isn’t impossible. Many states will likely follow in the footsteps of these federal proposals, making the open model regulatory debate much harder to follow (and faster, more time consuming, etc.).\nDespite all this, I have been caught off guard by just how fast the opinion of prominent political observers has soured on open-weight models. It seems like many people with influence have rocketed right past the period of deliberation on the trade-offs, right to the assumption that they’ll be banned (and subsequent joking about their null prospects). Here’s one such exchange I stumbled across on X:\nMeanwhile, some expected actions are filtering their way through the administration, such as a ban on DeepSeek models in DoD contractors . The thing to watch carefully is if this a) expands to all Chinese models (it likely will) and b) to all Federal agencies (and then public sector). It’s a slippery slope.\nSpeaking of DeepSeek, when preparing to send out this post, we got their latest model!\n New DeepSeek!!!\n DeepSeek-V4.1-Flash-1214 dropped today ( X thread ), with the usual open licensed (MIT) 550B parameter MoE architecture, improving moderately across the board of key benchmarks. It’s likely to come in as the second or third smartest open model across benchmark indices, while being meaningfully smaller. Note that while MiniMax M4 was announced and available via API on December 3, 2026 with a promise of open-weights “soon”, we still don’t know the timeline.\nAstute observers of the benchmarks note that the gains relative to the top closed models on coding benchmarks are much more rapid, where the model lags on scientific tasks (highlighted on Terminal Bench Science). This is very reasonable, as the frontier labs are investing incredible amounts on data and personnel to improve (and utilize) their models there.\nDeepSeek also noted a steady improvement with their latest model on internal RSI tasks: \nWe expect this model to be beloved and quickly rocket in adoption across every open model platform. DeepSeek has been the most consistent open model builder in China this fall, with Kimi’s large models seeing slower adoption and Zhipu’s GLM 5.4 looped transformer being seen as a underwhelming release.\nOnto the standard roundup! View all the models we cover, in this and previous issues, on our Artifacts Hub .\n Our Picks \n Ripple-65B-Preview by ricursiveAI : A dense, 65B model trained on 12T tokens by the startup Ricursive AI, which is a newcomer to the open ecosystem. The model got a lot of downloads, especially considering that they are new to the space and that (relatively) big dense models are hard to run for tinkerers.\nP.S. The model was built on the Olmo 3 recipe (with lots of advancements and hard work by the team!).\n Inkling-2-Small by thinkingmachines : The second model from TML: multimodal and smaller (594B-A17B), with strong performance across the board, coming close to DeepSeek V4.1-Flash 1017 in a lot of benchmarks. It is released under Apache 2.0, thus making it the strongest American open model with a non-restrictive license!\n Inkling-2-Mini by thinkingmachines : Inkling 2 Small is not the only release by Thinky: They also released a tiny (26.4B-A3.4B) model for people running it on their devices at home. Furthermore, it is a looped transformer, which means that during inference, the middle layers are run multiple times, thus giving it more (effective) depth by spending additional compute. This is the “next” architecture change many labs are converging on.\nThey also released the base model (pre mid-training)! This makes it a really compelling package to foster research in all kinds of directions, as the size makes it really attractive for academia and Nathan’s work at Trillium Labs . It also comes with a free tier on Tinker , their post-training API. \nAll together, Thinking Machines has massive momentum today among open models and open research fans. We hope they continue to deliver.\n Iris-Cyber-Probe by reflection : Safety artifacts are infrequent occurrences in our open ecosystem roundups, despite many AI safety research organizations relying on open models to do their work. This probe, a small classifier for the activations inside a model, detects offensive cyber activations for the Beam 1.0 model by Reflection. Open-source probes are relatively rare — this is the first probe released by a model creator itself.\n Qwen4-35B-A3B by Qwen : The long-awaited release of the next version of Qwen, which adopts the architecture of Qwen3.8-Flash-Next , i.e., a MoE with big (20B) n-gram embeddings. This makes it relatively fast for VRAM-constrained environments. Its GGUF variant is the fastest-growing model of all time , showing once more that people love to run small models locally, a trend we are clearly seeing in our data.\n Language & Reasoning Models \n Kimi-K3.1-Pro by moonshotai : An update to K3, boosting its performance across the board. They also explicitly excluded cyber-related tasks from post-training to not advance the (open) frontier. From the release blog :\nDuring development, we observed vulnerability research performance improving steadily as post-training scaled. Tracing the source of this trend, we found that cyber-related content was embedded within the general mid-training corpus, and cyber-related tasks were present in the RL environment mix — a natural byproduct of training on broad data. In preliminary experiments on internal models, we found that without data removal at either the mid-training or the RL stage, downstream cyber capability would increase substantially. These findings gave us a concrete lever for control. For the open-weight release of K3.1 Pro, we identified and removed cyber-related data from both training stages, while retaining the general-purpose coding tasks needed for model usefulness. We will continue to apply appropriate controls at every training stage, of which cyber-related data identification and restriction is one example.\nThis, a few weeks old, is still the top scoring open-weight model on most benchmarks.\n Read more",
+      "four_elements": {
+        "pain_point": "开源模型生态正遭遇政策与技术双重挤压：监管端美国出现 SAFE AI Act（拟对超过 10^26 FLOPs 的模型将下游微调责任追责回原开发者并设立强制安全许可框架）与 TRACE Act（拟要求从 Hugging Face/GitHub 下载开源权重实行实名 KYC，且自动覆盖中国等受关注国家模型），同时国防部承包商已出现禁用 DeepSeek 的行政举措；技术端闭源前沿实验室在科学推理等任务上靠高额数据与人力持续拉开差距，而社区开发者在显存受限设备上难以运行大型稠密模型，且开源生态长期缺乏模型方自研的安全检测探针与可控风险过滤方案。",
+        "mechanism": "本文为开源生态动态综述而非单一技术论文，未提出新方法，核心汇总了本期几条值得跟踪的工程与架构路线：① 面向显存受限与端侧推理的新架构——Qwen4-35B-A3B 沿用 Qwen3.8-Flash-Next 架构，在混合专家（MoE）中配置 20B 大规模 n-gram 嵌入以提升低显存推理效率；Thinking Machines 的 Inkling-2-Mini（26.4B 总参 / 3.4B 激活）采用循环 Transformer（推理期重复运行中间层以额外计算换取更高有效深度），并同步开源中期训练前基座权重；② 宽松许可大 MoE 竞争——DeepSeek-V4.1-Flash-1214（550B MoE，MIT 协议）与 Inkling-2-Small（594B-A17B 多模态，Apache 2.0 协议）推进开源性能边界；③ 开源安全与能力管控实践——Reflection 为 Beam 1.0 开源首个模型方自研内部激活探针 Iris-Cyber-Probe 用于监测攻击性网络行为；Moonshot AI 在 Kimi-K3.1-Pro 开源版的中期训练与强化学习阶段主动剔除漏洞研究数据，同时保留通用编程数据。",
+        "experiments_summary": "本文系行业周报汇总，所给材料不含任何定量基准测试分数、任务分母、训练卡数、耗时或随机种子统计，仅包含定性转述：DeepSeek-V4.1-Flash-1214 在主要基准上全面温和提升，预计位列开源第 2 或第 3，在编程基准上相对闭源追赶更快，但在科学任务（如 Terminal Bench Science）仍落后，内部自我改进（RSI）任务稳步提升；Inkling-2-Small 在多项基准接近 DeepSeek V4.1-Flash 1017；Kimi-K3.1-Pro 在多数基准仍居开源权重榜首；Zhipu GLM 5.4 的循环 Transformer 反响平平。（⚠️ 原文待核数字：1）",
+        "repro_and_reference": "本文本身不提供代码库或评测脚本，但汇集了多批可公开获取的开源模型与安全工具（DeepSeek-V4.1-Flash-1214、Inkling-2-Small/Mini 及预中期训练基座、基于 Olmo 3 配方训练的 Ripple-65B-Preview、Qwen4-35B-A3B 及 GGUF 量化版、Iris-Cyber-Probe、Kimi-K3.1-Pro）。其中 550B–594B MoE 与 65B 稠密模型部署与微调算力门槛高；而 Inkling-2-Mini（26.4B-A3.4B，附带 Tinker 免费后训练 API）与 Qwen4-35B-A3B（GGUF）对学术实验室与本地研究者最具直接复现和二次实验价值。",
+        "experiment_rows": [],
+        "backbone_and_params": "涉及多款模型：DeepSeek-V4.1-Flash-1214（550B MoE）、Ripple-65B-Preview（65B 稠密，12T tokens）、Inkling-2-Small（594B-A17B）、Inkling-2-Mini（26.4B-A3.4B 循环 Transformer）、Qwen4-35B-A3B（含 20B n-gram 嵌入的 MoE）；Kimi-K3.1-Pro 与 Beam 1.0 参数量原文未单列",
+        "gpu_and_duration": "所给材料未单列（综述未报告各开源模型的训练显卡型号、卡数、时长或实测推理吞吐）",
+        "seeds_note": "所给材料未单列（综述无实测实验数字及随机种子波动报告）",
+        "verdict_label": "高信息量开源生态情报综述",
+        "verdict_reason": "作为行业观察周报而非学术论文，本文高效梳理了美国开源监管法案风险以及 DeepSeek-V4.1、Inkling-2 循环架构、Qwen4-35B-A3B 与安全探针等关键开源动向，适合快速跟踪选型。但全文仅有二手定性描述，缺少任何实测分数、评测口径与对照实验，不可直接作为性能或架构结论的实证依据。",
+        "critique_points": [
+          "文中将循环 Transformer（Inkling-2-Mini）视作多家实验室趋同的下一代架构，但同文又指出 Zhipu GLM 5.4 的循环 Transformer 反响平平，恰恰说明“推理期重复中间层以计算换深度”对参数规模、训练配方和延迟约束高度敏感，并非普适稳赚；此外 Kimi-K3.1-Pro 在中期训练与 RL 两阶段过滤网安数据的做法，在缺乏通用编程保留率与微调抗恢复测试数据前，无法确认其安全性边界与能力折损。",
+          "文中所有跨模型排位（如 DeepSeek-V4.1 开源第 2/3、Kimi-K3.1-Pro 多数榜单第一、Inkling-2-Small 逼近 DeepSeek）均为定性转述，未提供基准名称清单、样本分母、测试时推理算力预算（如循环步数与输出长度）及随机种子方差，也未核查不同厂商自报榜单的提示词与裁判模型差异，存在明显二手汇总偏差。",
+          "对 Qwen4-35B-A3B 的 20B n-gram 嵌入、Inkling-2-Mini 的循环层与 Ripple-65B 对 Olmo 3 配方的改进，本文均未呈现控制同基座、同数据与同算力后的消融结果；研究者若计划跟进选型，需回溯各模型原始技术报告，并在统一显存与延迟预算下自行对照评测标准 MoE 与新架构的净收益。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.3
+    },
+    {
+      "slug": "vlm-infra-2603-12893",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "multimodal-base"
+      ],
+      "lab_tags": [
+        "lab-berkeley"
+      ],
+      "institution_tags": [
+        "UC Berkeley",
+        "UC Berkeley BAIR"
+      ],
+      "title_zh": "有限差分流优化（FDFO）：面向流匹配生图模型的强化学习后训练",
+      "title_en": "Finite Difference Flow Optimization: RL Post-Training for Flow-Based Image Generators",
+      "one_line_pain": "针对流模型去噪MDP信度噪声大、网格伪影与反传梯度失真，用同初噪配对有限差分全噪声步直接更新流速度",
+      "metric_badges": [
+        {
+          "text": "免CFG可对齐 / 适配不可微奖励",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "3200对人工反馈单节点4小时",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "UC Berkeley BAIR"
+      ],
+      "published_date": "2026-12-13",
+      "venue_or_source": "UC Berkeley BAIR",
+      "url_primary": "https://bair.berkeley.edu/blog/2026/12/13/fdfo/",
+      "url_pdf": "https://arxiv.org/pdf/2603.12893",
+      "url_arxiv_html": "https://arxiv.org/html/2603.12893",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2603.12893",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "/* Figures of this post. Captions use the blog's caption format. */\n.fdfo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 0; }\n.fdfo-pairs { display: grid; gap: 20px; margin: 18px 0 0; }\n.fdfo-frame { position: relative; }\n.fdfo-frame img, .fdfo-grid4 img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin: 0; }\n.fdfo-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 20px 0 0; }\n.fdfo-plot { display: block; width: 100%; height: auto; border: 0; aspect-ratio: 100 / 42; touch-action: manipulation; }\n.fdfo-plot--square { aspect-ratio: 100 / 70; }\n.fdfo-plot--pipeline { aspect-ratio: 100 / 20; }\n.fdfo-cfg { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0 0; }\n.fdfo-row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; }\n.fdfo-row3 img { display: block; width: 100%; border-radius: 4px; margin: 0; }\n.fdfo-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 24px 0 0; }\n.fdfo-videos video { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; background: #000; }\n.fdfo-label { margin-top: 6px; font-family: var(--bm-caption, serif); font-size: 13px; line-height: 1.35; text-align: center; color: #666; }\n.fdfo-shot { float: right; width: 46%; margin: 6px 0 16px 24px; }\n.fdfo-shot img { display: block; width: 100%; border-radius: 10px; margin: 0; }\n.fdfo-algorithm { border: 2px solid #333; border-radius: 8px; padding: 16px 24px; margin: 24px auto; max-width: 600px; background: rgba(0,0,0,0.02); }\n.fdfo-algorithm-title { margin: 0 0 12px; font-weight: bold; font-size: 20px; }\n.fdfo-algorithm ol { margin: 0; padding-left: 20px; line-height: 1.7; }\n.fdfo-details { border: 1px solid rgba(0,0,0,0.1); border-radius: 8px; padding: 0 16px; margin: 24px 0; background: rgba(0,0,0,0.015); }\n.fdfo-details summary { padding: 12px 0; cursor: pointer; font-size: 1.5rem; font-weight: 700; }\n.fdfo-refs { font-size: 0.9em; }\n@media (max-width: 640px) {\n .fdfo-plot { aspect-ratio: 100 / 70; }\n .fdfo-plot--square { aspect-ratio: 100 / 110; }\n .fdfo-plot--pipeline { aspect-ratio: 100 / 20; }\n .fdfo-grid4, .fdfo-videos { grid-template-columns: repeat(2, minmax(0, 1fr)); }\n .fdfo-cfg { grid-template-columns: 1fr; }\n .fdfo-shot { float: none; width: 100%; margin: 16px 0; }\n}\n Epoch 0\n Epoch 50\nResults from before and after our human preference RL post-training. No CFG is used in either image.\nWe set out to find a simple, grounded RL post-training method for diffusion image generators. We made a few observations about the structure of diffusion flows that lead to Finite Difference Flow Optimization (FDFO), a new online RL algorithm that reduces variance in the model updates by sampling paired trajectories and pulling the flow velocity in the direction of the more favorable image. In our experiments, FDFO converges faster, reaches higher rewards, and produces fewer artifacts than current solutions.\nDiffusion models fit the distribution of their training data conservatively. This means they assign non-zero likelihood to images that are near the data manifold but not on it, resulting in a distribution that envelops the natural image manifold but produces many low-quality samples [ 1 ] . This sort of smoothing isn’t entirely bad, since it allows the model to generate unseen generalizations of training images, but it also produces the washed-out, artifacted outputs you get from a base model.\nLeft: the true data distribution (a fractal tree). Right: the conservatively fit distribution learned by a diffusion model, which assigns non-zero density to regions near but not on the data manifold.\nSamples from Stable Diffusion 3.5 Medium without CFG or post-training.\nThis motivates the use of methods to sharpen the distribution. The dominant approach is classifier-free guidance (CFG) [ 2 ] that concentrates mass toward higher-density modes at inference time. This gives you a knob to trade diversity for sample quality. But it’s a crude band-aid: you can adjust its strength but not the style or quality it imparts on the images, typically it results in an over-saturated look. RL-based post-training is an appealing alternative that produces the same useful tradeoff while steering the model toward reward-specified behavior.\n Why Apply RL to Image Generation?\nIn LLMs, RL post-training is a standard tool today. Pretraining produces a model with broad coverage but a loose, unfocused output distribution. Post-training techniques like RLHF [ 3 ] and RLVR [ 4 ] then tighten that distribution onto useful outputs, which has driven major wins in alignment and reasoning. In image generation, CFG analogously concentrates mass from a pretrained distribution into desirable regions. Because of CFG’s dominance, RL adoption in image generation has been slower than in language models. However, RL has recently been gaining popularity [ 5 , 6 ] since it can be steered with arbitrary rewards from learned models or human preferences.\nIt isn’t obvious how to apply RL to diffusion and flow models. Standard RL machinery was built for domains where model likelihoods are easily accessible, but these are notoriously difficult to estimate in continuous flows. Most existing approaches work around this by forcing the flow into a Markov decision process (MDP) framework with ungrounded proxy likelihoods. A natural question is whether we can ascend the reward gradient, the stated goal of policy gradient methods, in a more flow-native way.\nPreviously, I (David) worked on applying policy gradients to flow matching for continuous control with FPO [ 7 ] , and for this project I joined the NVIDIA Helsinki team, which has recently focused on analyzing and improving the pretraining recipe for diffusion image generators (EDM [ 8 ] , EDM2 [ 9 ] ). FDFO is a simple first step toward an improved recipe for RL post-training of image generators.\n Setup: Image Generator Post-Training\nTo introduce our method, let’s establish the pieces of our post-training loop. A flow matching [ 10 ] model generates images by starting from random noise and taking a sequence of denoising steps to arrive at a clean image. Suppose we have a reward model, say, a vision-language model (VLM) that we ask Does this image match the caption [CAPTION]? Answer Yes or No. We can then use the likelihood of the ‘Yes’ token as a scalar reward. Our goal is to update the flow model so that it produces images that score higher under this reward (i.e., match the caption). By optimizing this reward, we’re pushing the model’s output distribution to concentrate on images that match the prompt, which is exactly the kind of distribution sharpening we’re hoping to get from post-training. This is natural to formulate as an RL problem.\nA post-training epoch. Prompt and noise are sampled, the current flow model generates an image, a reward function scores it, and FDFO updates the model.\n Background: The Denoising MDP \nCurrently, the most popular algorithm for RL post-training image generators is the denoising Markov decision process (MDP). Introduced in DDPO [ 11 ] and adopted by Flow-GRPO [ 12 ] and DanceGRPO [ 13 ] , it casts the multi-step sampling process as an MDP, where each denoising step is a separate action. While sampling images (rollouts), stochastic noise is injected at each step. If the corresponding image scores well, the random perturbations along that trajectory are reinforced. This means pulling the flow toward the perturbations if the image received high reward and away if it received low reward.\nIllustration of differences between denoising MDPs (DDPO, Flow-GRPO) and our method. Our method provides consistent reward-ascending updates across the sampling chain. See the paper for more details.\nStandard policy gradient methods like PPO [ 14 ] require likelihoods for each action. In a flow model, the velocity at each step is continuous, and computing its exact likelihood under the flow is infeasibly expensive. The denoising MDP recasts each step’s perturbation as a sample from a Gaussian, which provides a proxy likelihood for PPO. This is simple, but it doesn’t reflect how likelihoods actually evolve under the flow (e.g., how the flow expands and contracts volume locally).\nCredit assignment is also challenging under this formulation. When a trajectory leads to high reward, each perturbation along it gets reinforced, even though most were irrelevant to increasing reward. Much of the update is noise that pushes the flow in reward-neutral directions.\nWe decided to build an algorithm outside the denoising MDP framework and started by just looking for the most direct way to push a flow model’s outputs toward higher reward.\n The Direct Approach\nFor now, let’s assume the reward is differentiable (we’ll relax this later). Then, we can backpropagate through the VLM to get a gradient in image space. This represents the direction to shift the output image to produce greater reward. Flow models generate images through multiple denoising steps, each with its own predicted velocity, so we need to translate our image-space gradient into update directions for every velocity prediction along the sampling chain. The obvious way to do this is to backpropagate through the chain itself.\nIt’s worth analyzing what the backpropagation is doing mechanically. Each step’s Jacobian transforms the gradient one step backward through the chain. Composing all of them brings the image-space gradient all the way up to the initial noise.\nThe plot below shows this for a 2D flow, where we can visualize how different gradient directions transform along the chain. We sample an initial noise $x_0$ and transport it to the data distribution (in this case, a fractal distribution) by integrating the flow step-by-step. A reward gradient (computed through a differentiable reward) is defined at the data sample and then carried up the sampling chain by multiplying by each step’s Jacobian.\nExisting methods [ 15 , 16 , 17 ] have explored and refined variants of this for finetuning flow models, but problems remain. The gradient has to traverse up each denoising step via the chain rule. Each step’s Jacobian stretches, squeezes and rotates the gradient in poorly controlled ways. By the time it reaches early steps, high frequencies are suppressed exponentially and some axes have exploded while others have vanished. Many of these effects cannot be seen in a 2D toy figure but make the optimization extremely difficult on real image generators. Also, this assumes access to a differentiable reward model, which is a subset of the general RL case. In practice, this rules out rewards extracted from the real world, including human feedback.\nThe chain of Jacobians is useful despite its flaws, since it gives us update directions for the velocity at every step, which we can train into the model. We propose a simple approximation that produces these per-step updates while avoiding the gradient problems, based on the following observations about the geometry of the optimization and underlying flow:\n An update doesn’t have to exactly match the gradient to be useful. More precisely, a valid ascent direction is any direction at an angle of less than 90° from the true gradient, i.e., it lies in the same half-space. These ascent directions will still locally improve the reward, albeit less than the steepest direction. In fact, it’s a standard practice to update along directions that deviate from the true gradient even when it’s available. Adam rescales the gradient per-coordinate, while Muon rebalances its principal components. Both lead to better optimization properties than naive SGD.\n Flow matching models are tuned to produce flows with minimal curvature, since those require fewer steps at inference time. This straightness property is useful for us. Intuitively, if the flow is straight, then a gradient computed on the final sample will be a valid ascent direction for intermediate steps along the trajectory. Mathematically, this corresponds to the Jacobian of the flow being positive semi-definite: it can stretch and scale, but it doesn’t rotate a gradient more than 90°. Optimal transport flows, the theoretical ideal, have exactly positive semi-definite Jacobians. While learned flows aren’t equivalent to optimal transport, it is still a reasonable approximate mental model.\n A Simple Alternative\nThis motivates a simple alternative: instead of backpropagating through the sampling chain, just copy the image-space gradient up to all earlier steps. The argument from the previous section suggests this is a valid direction at each step, as long as the flow isn’t too rotational. Here we show the backpropagated gradient next to a simple copy:\nPerhaps surprisingly, we find this works better than the exact backpropagated gradient. The copied gradient is biased, but it has dramatically better conditioning. It preserves the full frequency spectrum at every step, providing a clean image-aligned training signal, just like in pretraining. Our ablations confirm this. Using the true reward gradient applied uniformly to all steps (light brown in the figure below and row I in paper figure 8) performs comparably to our full method. However, backpropagating that gradient through the sampling trajectory (dark brown, row J figure 8) is significantly worse.\n Extending to Non-Differentiable Rewards\nEverything so far still requires a differentiable reward model to compute the image-space gradient. We want to make our method compatible with any scalar reward, including human feedback, external tools and black-box metrics, which is the general RL scenario.\nSo far, we’ve assumed that the reward is differentiable. To handle any scalar reward, we use a simple mechanism: generate a pair of images from the same starting noise but introduce stochasticity during sampling so that they diverge into two similar, counterfactual images.\nA pair of counterfactual images generated from the same initial noise with slight stochasticity. The two images share overall composition but differ in their details. We can estimate a reward gradient direction by comparing them head-to-head.\nOne image typically yields a higher reward than the other. The difference between the two images, weighted by their reward difference, gives us a direction that points from the worse image toward the better one. This is effectively a finite difference that tells us how reward varies along the direction the two images differ. We use this as our update direction and apply it uniformly across the flow, just as we did with the differentiable reward gradient. The paper analyzes this more rigorously, but the method itself is as simple as that.\nFDFO Algorithm\n Sample two images from the same initial noise with slight stochasticity.\n Evaluate the reward for each image.\n Multiply the image difference by the reward difference.\n Update the model's velocity prediction toward this direction at each noise level.\n Highlighted Results\nWe tested FDFO by post-training Stable Diffusion 3.5 [ 18 ] on three rewards: PickScore [ 19 ] , VLM alignment, and their combination. PickScore is the easiest to optimize and both methods do well. VLM alignment is a noticeably harder reward, however, and FDFO pulls ahead significantly. On VLM alignment and the combined reward, FDFO reaches reward levels that Flow-GRPO [ 12 ] is unable to attain.\nReward convergence curves (adapted from Fig. 2 in the paper). FDFO (blue) converges faster and to higher reward than Flow-GRPO (red) across all three reward types. Use the tabs to switch between Combined, PickScore-only, and VLM-only reward. Hover for exact values.\nThe quality of training also differs. Flow-GRPO periodically produces grid-like artifacts during extended training which fade in and out but can be severe. We don’t observe these with our method, even after equally long training. Flow-GRPO also shows consistent style drift across prompts, which we attribute to its noisier updates causing random mutation in reward-irrelevant dimensions.\nBefore post-training, the base model’s output quality without CFG is poor. Enabling CFG dramatically improves alignment and quality, which is why it’s standard practice. After post-training with our method, the model produces high-quality, well-aligned images on its own, without CFG. Re-enabling CFG at that point mainly reduces diversity and introduces the characteristic high-contrast look, with debatable benefit. Interestingly, our method reaches similar reward levels regardless of CFG scale.\n (a) Original model, no CFG\n (b) Original model, CFG enabled\n (c) 80 epochs of post-training, no CFG\n (d) 80 epochs of post-training, CFG enabled\nPrompt: \"A cat wearing ski goggles is exploring in the snow.\" (a) Without CFG, the original model has high diversity but poor quality and alignment. (b) Enabling CFG flips those axes. (c) Our RL post-training achieves similar diversity and alignment with more detail. (d) Enabling CFG simplifies images and reduces diversity slightly.\nIndependent metrics support these findings. OneIG-Bench [ 20 ] has its own prompt alignment metric, so it measures the same goal without being directly hackable by the RL. Here, the combined reward significantly outperforms PickScore alone, and FDFO outperforms Flow-GRPO under both. HPSv2 [ 21 ] human preference scores tell a similar story, with the combined reward and FDFO coming out on top. Across all rewards, RL post-training consistently reduces output diversity, just as CFG does. Both are trading diversity for alignment and quality. The difference is that RL gives you full control over this tradeoff through reward design.\n Grad Student Reward Function\nEverything so far has used VLM rewards, which tend to prefer a very “AI” look when you ask them to score images quality. We wanted to try something more interesting: human preferences, directly on-policy.\nScreenshot of the simple interface used to compare each pair of generated images for interactive RL.\nFDFO is well-suited to this. It doesn’t require differentiable rewards, and humans aren’t differentiable. It’s on-policy and sample-efficient, so you can watch the model respond to your feedback in near real-time. And because the method already compares pairs of images, it maps naturally onto a simple UX: show the rater two images at a time, and let them pick the better one.\nWe built a simple web GUI that generates a batch of image pairs, lets the user select their preferred image from each pair (or indicate no preference), and then trains on the batch for about 30 seconds before serving the next round. Starting from Stable Diffusion 3.5 Medium with a LoRA [ 22 ] adapter and no CFG, we ran 50 epochs of this, which took about four hours for training and labeling on a single node. The images began as expected for a base model without CFG. That is, washed out and with poor structure. Over the epochs, they evolved into sharp, realistic images that adhered to the prompt. I tend to prefer a photorealistic style, and the model learned to match that. The videos below show seed-matched generations across the 50 training epochs.\n A vase of flowers\n The little prince and the fox\n Friendly owl on a pile of books\n Drawing of a smiling cat\n Baby bird\n Dog at an open door\nEach video fixes the initial sampling noise and shows how the resulting image changes over RL training time.\nOne practical finding from this experiment: updating the model uniformly at all noise levels is important. It allows the RL to correct both low-frequency structure (composition, layout) and high-frequency detail (textures, sharpness) simultaneously. We observed this with VLM rewards too, but it showed up much more prominently with this higher quality reward signal. Here are some enlarged images where you can see details added during post-training:\n Before\n After\n Before\n After\nSelected images generated from the same seed for the base model (left) and RL post-trained model (right).\nWhat made this work well in practice was the on-policy RL loop: at every step, I was looking at what the current model actually produces and nudging it in the direction I preferred. The model’s outputs improved visibly between rounds, which made the process feel manageable even over hundreds of decisions. This kind of iterative shaping of a model’s output distribution is one of the things RL is uniquely good at. In total, this required labeling just 3,200 pairs of images and imparted a visual style on the model that matched my preferences. It’s exciting to think about how this could be extended to shape a model’s aesthetic at scale, or even personalized to individual users.\n// Keeps the six videos on the same frame, as on the authors' page.\ndocument.addEventListener(\"DOMContentLoaded\", function () {\n var gallery = document.getElementById(\"fdfo-videos\");\n if (!gallery) return;\n var videos = Array.prototype.slice.call(gallery.querySelectorAll(\"video\"));\n if (videos.length 0.08) v.currentTime = t;\n if (lead.paused) v.pause(); else if (v.paused) play(v);\n });\n busy = false;\n }\n function loaded() {\n ready += 1;\n if (ready === videos.length) videos.forEach(function (v) { v.currentTime = 0; play(v); });\n }\n videos.forEach(function (v) {\n if (v.readyState >= 2) loaded(); else v.addEventListener(\"loadeddata\", loaded, { once: true });\n });\n [\"play\", \"pause\", \"seeking\", \"timeupdate\", \"seeked\"].forEach(function (e) { lead.addEventListener(e, sync); });\n window.setInterval(sync, 250);\n});\n Takeaways\nOur main takeaway from this project is that the structure of the generative process matters for how you do RL on it. We found that working with this structure rather than against it led to a simpler algorithm that performs better.\nA specific instance of this: policy gradient methods rely on the gradient of the log-likelihood, not the likelihood itself. Likelihoods are notoriously hard to estimate in flow models, so we decided not to try. This opened up a more direct path to the reward gradient. We suspect there are more wins like this, where the properties of flows make certain things easier than the imported RL framework assumes.\nThere are still important open questions. Retaining diversity during RL optimization is difficult, and KL regularization isn’t a satisfying solution. Also, aspects of image quality not covered by the reward can quietly degenerate, so making rewards comprehensive enough to avoid early stopping is a challenge in its own right. We see FDFO as a clean starting point for working on these problems.\n References\n Tero Karras et al. Guiding a Diffusion Model with a Bad Version of Itself . 2024.\n Jonathan Ho, Tim Salimans. Classifier-Free Diffusion Guidance . 2022.\n Long Ouyang et al. Training language models to follow instructions with human feedback . 2022.\n DeepSeek-AI et al. DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning . 2025.\n Chenfei Wu et al. Qwen-Image Technical Report . 2025.\n Z-Image Team et al. Z-Image: An Efficient Image Generation Foundation Model with Single-Stream Diffusion Transformer . 2025.\n David McAllister et al. Flow Matching Policy Gradients. CoRR, 2025.\n Tero Karras et al. Elucidating the Design Space of Diffusion-Based Generative Models. Proc. NeurIPS, 2022.\n Tero Karras et al. Analyzing and Improving the Training Dynamics of Diffusion Models. Proc. CVPR, 2024.\n Yaron Lipman et al. Flow Matching for Generative Modeling . 2023.\n Kevin Black et al. Training Diffusion Models with Reinforcement Learning. Proc. ICLR, 2024.\n Jie Liu et al. Flow-GRPO: Training Flow Matching Models via Online RL. Proc. NeurIPS, 2025.\n Zeyue Xue et al. DanceGRPO: Unleashing GRPO on Visual Generation. CoRR, 2025.\n John Schulman et al. Proximal Policy Optimization Algorithms . 2017.\n Jiazheng Xu et al. ImageReward: Learning and Evaluating Human Preferences for Text-to-Image Generation. Proc. NeurIPS, 2023.\n Kevin Clark et al. Directly Fine-Tuning Diffusion Models on Differentiable Rewards (DRaFT). Proc. ICLR, 2024.\n Xiaoshi Wu et al. Deep Reward Supervisions for Tuning Text-to-Image Diffusion Models. Proc. ECCV, 2024.\n Patrick Esser et al. Scaling rectified flow transformers for high-resolution image synthesis. Proc. ICML, 2024.\n Yuval Kirstain et al. Pick-a-Pic: An Open Dataset of User Preferences for Text-to-Image Generation. Proc. NeurIPS, 2023.\n Jingjing Chang et al. OneIG-Bench: Omni-dimensional Nuanced Evaluation for Image Generation. Proc. NeurIPS, 2025.\n Xiaoshi Wu et al. Human Preference Score v2: A Solid Benchmark for Evaluating Human Preferences of Text-to-Image Synthesis. CoRR, 2023.\n Edward J. Hu et al. LoRA: Low-Rank Adaptation of Large Language Models . 2021.\n Citation\n @article { mcallister2026fdfo , \n title = {Finite Difference Flow Optimization for RL Post-Training of Text-to-Image Models} , \n author = {David McAllister and Miika Aittala and Tero Karras and Janne Hellsten and Angjoo Kanazawa and Timo Aila and Samuli Laine} , \n year = {2026} , \n eprint = {2603.12893} , \n archivePrefix = {arXiv} , \n primaryClass = {cs.CV} , \n url = {https://arxiv.org/abs/2603.12893} \n }",
+      "four_elements": {
+        "pain_point": "预训练扩散与流匹配模型对数据分布拟合保守，会在自然图像流形外分配非零概率，关闭无分类器引导（CFG）时画面发灰、结构崩坏；而依赖 CFG 锐化分布只能粗调强度，常导致过饱和与多样性流失，且无法按任意风格或偏好定向控制。若改用主流去噪马尔可夫决策过程（如 DDPO、Flow-GRPO）做强化学习后训练，不仅高斯近似似然脱离真实流体积变化，还因信度分配噪声大，长训易冒出周期性网格伪影和跨提示词风格漂移；而沿采样链反向传播可微奖励又会受多层雅可比矩阵挤压扭曲，早期步高频信号指数衰减，且天然排斥人类偏好等不可微奖励。",
+        "mechanism": "① 免链式反传的几何近似：流匹配模型趋向近直线轨迹（理想最优传输流的雅可比矩阵半正定，只伸缩不将梯度旋转超 90°），因此无需乘雅可比链反传，直接把图像空间上升方向复制到所有噪声步的速度预测上，虽有偏但条件数更好且保留全频谱信号。② 同初噪配对有限差分（FDFO 四步）：首先从同一初始噪声出发并施加轻微采样随机性，生成一对构图相近、细节有别的反事实图像；其次用任意标量奖励（VLM、偏好模型或人工二选一）打分；再次将两张图像的差值乘以奖励差值，得到从低分图指向高分图的有限差分方向；最后在每个噪声层级统一将流速度预测拉向该方向，从而无需对数似然或梯度反传即可同时修正低频构图与高频细节。",
+        "experiments_summary": "主实验基于 Stable Diffusion 3.5（人工在线偏好实验明确用 Stable Diffusion 3.5 Medium + LoRA 且关闭 CFG；自动奖励实验未单列具体子版本与参数量），显卡型号、卡数及随机种子方差在所给博客材料中均未单列。由于交互图表数值未随正文导出，材料中无具体基准分数，仅给出定性结果与训练规模：① 在 PickScore、VLM 对齐及组合奖励上，FDFO 均比 Flow-GRPO 收敛更快、奖励上限更高（后两项达到 Flow-GRPO 无法企及的水平），且长训无周期性网格伪影与风格漂移；② 在独立指标 OneIG-Bench 与 HPSv2 上，组合奖励优于单用 PickScore，且 FDFO 均胜过 Flow-GRPO；③ 消融（引述论文图 8 行 I/J）显示均匀复制真梯度至各步效果接近完整 FDFO，而沿采样链反传明显更差；④ 人工在线偏好实验在单节点 4 小时内完成 50 epoch（每批训约 30 秒，累计标注 3,200 对），在无 CFG 下将基础模型塑造成清晰且贴合标注者写实偏好的生成分布，但作者指出所有 RL 后训练仍会降低多样性。",
+        "repro_and_reference": "所给材料未提供 GitHub 代码或 Hugging Face 权重链接，仅给出 arXiv:2603.12893 引用。方法本身极度精简，不需维护价值网络、策略比率裁剪或长链雅可比反传，且已在单节点 4 小时内用 LoRA 跑通 SD3.5 Medium 50 epoch 在线人工反馈，说明算力与工程复现门槛对高校实验室相对友好；但采样随机扰动幅度、学习率、批大小与防多样性坍塌细节在博客中未完整列出，复现前需查阅原论文补全。",
+        "experiment_rows": [],
+        "backbone_and_params": "Stable Diffusion 3.5（人工偏好实验明确为 Stable Diffusion 3.5 Medium + LoRA；具体参数量与自动奖励实验子版本在所给材料未单列）",
+        "gpu_and_duration": "人工在线偏好实验：单节点运行 50 epoch，含标注与训练共约 4 小时（每批训练约 30 秒）；自动奖励主实验的显卡型号、卡数及训练/推理耗时所给材料未单列",
+        "seeds_note": "所给材料未单列（未报告训练或评测随机种子数、多次运行均值与方差；人工实验仅展示固定初始噪声的同种子对比）",
+        "verdict_label": "思路极简优雅但缺正文数值",
+        "verdict_reason": "跳出强套去噪 MDP 近似似然的定式，利用流匹配近直线特性提出“同初噪配对有限差分 + 全噪声步统一更新”，机制干净且单节点 4 小时 3,200 对人工反馈即可实现无 CFG 交互对齐。但所给博客材料缺失所有基准的具体数值、样本分母、算力对齐细节与多样性定量折损，需精读 arXiv 原文核实真实增益幅度与失效边界。",
+        "critique_points": [
+          "核心机制依赖“流轨迹近似直线、雅可比矩阵接近半正定”，从而将终态像素差分直接复制到各噪声步仍与真梯度夹角小于 90°；但在高曲率非最优传输流、少步蒸馏模型或采样扰动导致配对图构图剧烈分叉时，像素直接相减易产生重影伪方向而失效。此外作者坦承 RL 会持续压缩输出多样性且奖励未覆盖维度可能暗中退化，所给材料缺少多样性量化指标及跨非 SD3.5 基座的泛化验证。",
+          "对比公平性与统计稳健性在当前材料中无法核验：博客未给出 FDFO 与 Flow-GRPO 在 PickScore、VLM 对齐、OneIG-Bench 及 HPSv2 上的具体分数、提示词分母、采样次数与总计算量对齐情况（FDFO 需全噪声层级速度回归，未交代是否对齐总前向/反向 FLOPs 与超参调优预算），也缺失多种子方差；且人工偏好实验仅由作者单人标注 3,200 对并展示精选样图，缺乏第三方盲评。",
+          "虽然正文提及了“均匀复制真梯度 vs 沿链反传”（论文图 8 行 I/J）的消融结论，但所给材料未给出完整消融表，无法独立量化“同初噪配对采样”相对独立随机噪声配对的方差缩减收益、采样随机扰动强度的敏感性区间，以及全噪声步均匀更新相对分阶段加权更新在构图与高频细节上的权衡，需查原论文对照实验逐项确认。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    },
+    {
+      "slug": "vlm-infra-2612-18018",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "InferGen：无需推理引擎手工适配，将任意PyTorch训练模型自动编译为高速增量推理",
+      "title_en": "No More Engine Support Required: Turning Any PyTorch Model into Fast LLM Inference",
+      "one_line_pain": "针对新架构缺引擎适配、手写增量解码动辄千行代码，InferGen从训练前向图自动合成增量执行与状态管理",
+      "metric_badges": [
+        {
+          "text": "9模型编译<30秒 / 几何均值1.00x vLLM",
+          "verified": false,
+          "unverified_numbers": [
+            "9"
+          ]
+        },
+        {
+          "text": "无适配架构吞吐最高789.1x",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Ting Sun",
+        "Yixuan Qiu",
+        "Yanru Li",
+        "Quzhe Huang",
+        "Miaolei Zhang",
+        "Guangrong He",
+        "Xupeng Miao",
+        "ChonLam Lao"
+      ],
+      "published_date": "2026-12-11",
+      "venue_or_source": "arXiv cs.DC",
+      "url_primary": "https://arxiv.org/abs/2612.18018",
+      "url_pdf": "https://arxiv.org/pdf/2612.18018",
+      "url_arxiv_html": "https://arxiv.org/html/2612.18018",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.18018",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Efficient inference is essential to both developing and deploying large language models (LLMs). However, existing inference engines rely on model-specific implementations that struggle to keep pace with rapidly evolving model architectures, leaving many models without efficient inference support even when their definitions and trained weights are available. This calls for ad hoc inference: the ability to run efficient inference on demand without developing a dedicated inference implementation for each model. We present InferGen, a compiler and runtime for model-agnostic ad hoc inference. By analyzing operator semantics and dependencies, InferGen automatically transforms the forward computation used for training into incremental execution, derives state management semantics, and lowers the resulting program to existing inference engines including vLLM, SGLang, and HuggingFace Transformers, as well as a standalone native runtime. InferGen requires no modifications to the original model implementation. Across nine diverse models, InferGen generates efficient inference implementations in under 30 seconds. For models without native engine support, InferGen improves throughput by up to 789.1x over compiled full-prefix execution. For models already supported by vLLM, InferGen achieves 1.00x native vLLM throughput on geometric average; the same compiled plans also transfer to SGLang and Transformers, tracking native Qwen3-8B within 1% and reaching 1.09x-1.18x native SGLang throughput on hybrid LFM2-2.6B.",
+      "four_elements": {
+        "pain_point": "训练框架（PyTorch）凭借自动微分天然支持任意新架构，但推理引擎（vLLM、SGLang 等）却依赖逐模型手写增量解码与状态管理逻辑（作者统计 10 个模型的 13 个 vLLM PR 动辄改动数百至数千行代码）。结果是差分 Transformer、循环 Transformer 或编程智能体高频迭代出的新变体即便已有权重也缺乏高效推理，甚至曾受支持的模型（如 Ouro）也会被移出引擎；而现有 ML 编译器只优化单次前向无法消除跨步重算，流式库仍需定制接口，时间编译器则要求开发者手动显式标注时间依赖。",
+        "mechanism": "给定未修改的 PyTorch 训练模型、样例输入与轻量输入契约，InferGen 分三步自动产出高速推理实现：① 增量程序合成——在算子级别分析反向读取需求、前缀稳定性与代数可分性，判定每个新 token 需算哪些节点、哪些历史结果保持有效、以及何时把增长的历史压缩为固定大小的循环状态，在严格保语义下将训练前向改写为增量程序；② 自动状态管理——沿全图分析状态生产者–消费者依赖，自动推导保留窗口边界、跨层存储共享与跨请求联合前缀恢复条件；③ 推理引擎下沉集成——将合成程序与状态语义直接映射到 vLLM、SGLang、HuggingFace Transformers 或独立原生运行时，复用分页显存管理、连续批处理、优化算子核与分布式执行，零模型定制代码。",
+        "experiments_summary": "评测涵盖 9 款架构（6 款 vLLM 原生支持的成熟拓扑，含注意力、MoE、线性注意力、状态空间模型、短卷积与 KV 共享，文中明列 Qwen3-8B 与混合架构 LFM2-2.6B；3 款无原生支持架构，含两版仅用于训练的 Modded-NanoGPT #41 与 #85）、3 种负载、3 代 GPU 与 3 个推理引擎；所给材料未单列具体 GPU 型号、卡数、绝对吞吐/延迟数值、负载序列长度与重复运行方差。已给出数字包括：① 全部 9 款模型冷编译均在 30 秒以内；② 6 款已支持模型上，InferGen-vLLM 达到原生手写 vLLM 吞吐的 1.00x（几何均值）且 6 模型均持平；③ 同一编译计划下沉至 vLLM、SGLang 与 Transformers，Qwen3-8B 与各原生引擎差距在 1% 以内，LFM2-2.6B 达原生 SGLang 的 1.09x–1.18x；④ 3 款未支持模型上，相对 torch.compile SDPA 全前缀重算（仅算末位 logits）吞吐最高提升 789.1x，且优于编译后的手写串行增量解码器（具体倍数片段缺失）。（⚠️ 原文待核数字：9）",
+        "repro_and_reference": "所给材料未提供 GitHub 仓库或开源链接。作为编译器与推理运行时工作，验证本身无需大模型训练算力（评测含 2.6B/8B 与 NanoGPT 级别模型），单机 GPU 即可复现 30 秒编译与吞吐测试；但若官方未开源代码，从零重建算子级增量规则、全图代数可分性与状态生命周期分析、以及对接 vLLM/SGLang/Transformers 三引擎下沉层的工程门槛相当高。",
+        "experiment_rows": [
+          {
+            "benchmark": "vLLM 已支持架构吞吐对比（6 款成熟拓扑）",
+            "metric": "相对原生 vLLM 吞吐比（几何均值）",
+            "value": "1.00x",
+            "baseline_delta": "与原生手写 vLLM 持平",
+            "setup_note": "6 款覆盖注意力/MoE/线性注意力/SSM/短卷积/KV共享的模型，跨 3 负载与 3 代 GPU；批大小、序列长度与绝对 tok/s 未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "无原生支持架构吞吐对比（3 款模型）",
+            "metric": "相对编译全前缀重算的最大吞吐加速比",
+            "value": "最高 789.1x",
+            "baseline_delta": "vs torch.compile SDPA 全前缀重算（仅算末位 logits）",
+            "setup_note": "含 Modded-NanoGPT #41/#85 等 3 款模型；该极值对应的具体模型、上下文长度与批大小未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "跨引擎迁移（Qwen3-8B）",
+            "metric": "相对各原生引擎吞吐偏差",
+            "value": "误差在 1% 以内",
+            "baseline_delta": "vs 原生 vLLM / SGLang / HF Transformers",
+            "setup_note": "同一编译计划下沉至三引擎并跨 3 代 GPU；具体并发数与序列长度未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "跨引擎迁移（混合架构 LFM2-2.6B）",
+            "metric": "相对原生 SGLang 吞吐比",
+            "value": "1.09x–1.18x",
+            "baseline_delta": "+9% 至 +18% vs 原生 SGLang",
+            "setup_note": "同一编译计划下沉至 SGLang；区间两端的具体负载/GPU 平台口径在所给材料未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "9%",
+              "18%"
+            ]
+          },
+          {
+            "benchmark": "全 9 模型冷编译耗时",
+            "metric": "编译生成引擎就绪实现耗时",
+            "value": "<30 秒",
+            "baseline_delta": "",
+            "setup_note": "分母为全部 9 款评测模型；宿主机 CPU 配置未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "9"
+            ]
+          }
+        ],
+        "backbone_and_params": "共 9 款模型：明列 Qwen3-8B（8B）、混合架构 LFM2-2.6B（2.6B）及两版 Modded-NanoGPT（#41、#85，参数量未单列）；其余 4 款成熟拓扑与第 3 款未支持模型的名称及参数量在所给片段中未单列",
+        "gpu_and_duration": "全部 9 款模型冷编译均 <30 秒；跨 3 代 GPU 平台评测但具体显卡型号、卡数、绝对吞吐与评测总耗时在所给材料中未单列",
+        "seeds_note": "所给材料未单列（未报告吞吐评测的重复次数、预热步数及方差）",
+        "verdict_label": "直击系统痛点且实测亮眼",
+        "verdict_reason": "零改动 PyTorch 模型 30 秒内自动合成增量推理与状态管理，在 6 款成熟架构上几何均值 1.00x 追平原生手写 vLLM，并在 LFM2-2.6B 上反超原生 SGLang 1.09x–1.18x，对架构快速迭代极具工程价值。但所给片段尚未开源代码、缺失具体序列长度/并发与数值等价误差，且动态控制流下的编译边界有待核查。",
+        "critique_points": [
+          "核心前提是局部增量规则可在算子级表达并通过样例输入与轻量契约静态捕获全图依赖；面对数据依赖动态控制流（如按输入动态决定步数的自适应循环 Transformer、早期退出或黑盒自定义 Triton/CUDA 核函数），静态依赖与代数可分性分析可能失效或退回局部重算。所给片段未报告编译失败边界与长序列下增量推理相对原前向的数值误差上限，需补充覆盖率与数值一致性测试。",
+          "789.1x 的最高加速比以“全前缀重算”为基线，其数值极度依赖生成长度与批大小，片段未公布该极值对应的序列长度/并发分母以及相对“手写增量解码器”的具体倍数；此外 3 代 GPU 型号、分布式卡数与多次运行方差均未单列，在 LFM2-2.6B 上反超原生 SGLang 1.09x–1.18x 也需核实原生 SGLang 是否开启同等 CUDA Graph 与算子融合配置。",
+          "正文提及 §8.3 对编译器与状态管理机制做了隔离消融，但所给片段未包含具体消融数字；需通过对照实验清晰剥离：在同模型与同引擎底座下，端到端吞吐究竟有多少源于直接复用 vLLM/SGLang 现成的连续批处理与分页显存，有多少来自增量程序合成中的代数可分性压缩及自动状态共享推导。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.3
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-gui-rl-2612-17984",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PACE：面向免训练GUI定位的基于证据渐进式点击仲裁",
+      "title_en": "PACE: Progressive Arbitration of Clicks with Evidence for Training-Free GUI Grounding",
+      "one_line_takeaway": "针对专业桌面密集小元素，以渐进式证据仲裁改进有限视觉token下的免训练GUI定位。",
+      "url": "https://arxiv.org/abs/2612.17984",
+      "published_date": "2026-12-11",
+      "venue_or_source": "9 pages, 3 figures. Accepted to the AAAI-27 Main Technical Track (arXiv cs.CV)",
+      "arxiv_id": "2612.17984"
+    },
+    {
+      "slug": "fold-vlm-infra-meet-skydive",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI发布实时Mac桌面操作智能体Skydive",
+      "title_en": "Meet Skydive",
+      "one_line_takeaway": "支持实时看屏并操控Mac桌面，可通过文本或语音交互引导执行，属重要桌面GUI智能体发布。",
+      "url": "https://openai.com/index/meet-skydive",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2604-21691",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Scaling Laws for Rosetta Neurons: Universality, Superposition…",
+      "title_en": "Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization",
+      "one_line_takeaway": "属「GUI 在线/离线 RL / 轨迹判分与过程奖励」方向的边际/常规增量动态（来源：UC Berkeley BAIR，原文报告 95%）",
+      "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/",
+      "published_date": "2026-12-14",
+      "venue_or_source": "UC Berkeley BAIR",
+      "arxiv_id": "2604.21691"
+    },
+    {
+      "slug": "fold-vlm-infra-qwen-code-desktop-v0-29-9",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen Code Desktop发布v0.29.9版本",
+      "title_en": "Qwen Code Desktop v0.29.9",
+      "one_line_takeaway": "修复Hook大输入分片并支持远程SSH Docker临时运行器控制，属常规桌面端迭代更新。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/desktop-v0.29.9",
+      "published_date": "2026-12-10",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-release-v0-29-9",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "阿里通义Qwen发布v0.29.9补丁版本",
+      "title_en": "Release v0.29.9",
+      "one_line_takeaway": "新增Web Shell磁盘空间定期告警与服务端会话排序等小幅改进，属常规补丁维护版本。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/v0.29.9",
+      "published_date": "2026-12-10",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-17741",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "SwingState: Benchmarking How AI Forecasters Search…",
+      "title_en": "SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.17741",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.17741"
+    },
+    {
+      "slug": "fold-gui-rl-2612-18985",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "title_en": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 20%）",
+      "url": "https://arxiv.org/abs/2612.18985",
+      "published_date": "2026-12-11",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.18985"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-17669",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "将分布外检测投入临床实践：守护代表性不足患者的跌倒风险预测",
+      "title_en": "Putting Out-of-Distribution Detection into Clinical Practice: Safeguarding ADFICE_IT Fall Risk Predictions for Underrepresented Patients",
+      "one_line_takeaway": "在临床跌倒风险预测模型中落地OOD检测以识别代表性不足患者，偏应用验证而非方法创新。",
+      "url": "https://arxiv.org/abs/2612.17669",
+      "published_date": "2026-12-10",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.17669"
+    },
+    {
+      "slug": "fold-gui-rl-2612-17965",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Owl-AuraID 2.0：面向科学理解与闭环仪器控制的智能系统",
+      "title_en": "Owl-AuraID 2.0: An Intelligent System for Scientific Understanding and Closed-Loop Instrumentation",
+      "one_line_takeaway": "将多模态基础模型用于科学表征测量与闭环仪器调度，但与通用GUI强化学习关联较弱。",
+      "url": "https://arxiv.org/abs/2612.17965",
+      "published_date": "2026-12-11",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.17965"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-18324",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large…",
+      "title_en": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
+      "one_line_takeaway": "属「开放词表与码本对齐」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.18324",
+      "published_date": "2026-12-11",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.18324"
+    },
+    {
+      "slug": "fold-gui-rl-microsoft-tokeneconomizer-experience-driven",
+      "section": "opensource",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "microsoft/TokenEconomizer: Experience-Driven Black-Box Cost Control for…",
+      "title_en": "microsoft/TokenEconomizer: Experience-Driven Black-Box Cost Control for Coding Agents",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "published_date": "2026-12-15",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-18226",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use…",
+      "title_en": "CoWISE: Jointly Training LLM Agents and World Models to Express and Use World Information",
+      "one_line_takeaway": "属「开放词表与码本对齐」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.18226",
+      "published_date": "2026-12-11",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.18226"
+    },
+    {
+      "slug": "fold-vlm-infra-preserving-human-understanding-in-the-age",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "在超级智能时代保持人类对AI研发的理解与主导",
+      "title_en": "Preserving human understanding in the age of superintelligence",
+      "one_line_takeaway": "阐述OpenAI保持人类主导AI研究及不追求完全递归自我改进的路线立场，偏战略宣示。",
+      "url": "https://openai.com/index/preserving-human-understanding",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-ollive-ai-keeps-agents-in-check-with-the",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Ollive AI基于Decisions API与Codex构建智能体合规风控",
+      "title_en": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "one_line_takeaway": "Ollive AI借助Decisions API标记违规并用Codex测试修复，属常规生态应用案例。",
+      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-how-teams-across-mixi-build-software-with",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "MIXI团队如何借助Codex推进游戏测试与工具开发",
+      "title_en": "How teams across MIXI build software with Codex",
+      "one_line_takeaway": "介绍MIXI内部用Codex开展手游测试与工具开发的客户案例，属常规商业推广软文。",
+      "url": "https://openai.com/business/customer-stories/mixi-codex",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-gemma-4-31b-persona-voice-open-cascade-open",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Gemma-4-31B与open-cascade：全本地开源类人语音对语音方案",
+      "title_en": "Gemma-4-31B-Persona-Voice + open-cascade: open-source humanlike speech-to-speech, fully local al",
+      "one_line_takeaway": "开源全本地低延迟语音对话方案在盲测中击败闭源竞品，为多模态交互智能体提供新底座。",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yide9i/gemma431bpersonavoice_opencascade_opensource/",
+      "published_date": "2026-12-12",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-17179",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog…",
+      "title_en": "From Coverage to Checking: A Post-Training Recipe for SystemVerilog Testbench Stimulus and Checking",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 36.2%, 12.8%）",
+      "url": "https://arxiv.org/abs/2612.17179",
+      "published_date": "2026-12-10",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.17179"
+    },
+    {
+      "slug": "fold-vlm-infra-is-insurance-the-answer",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "保险机制能否成为前沿AI失控风险的解法",
+      "title_en": "Is insurance the answer?",
+      "one_line_takeaway": "探讨保险机构利用独立评估为实验室前沿AI智能体失控风险定价的可行性，属政策讨论。",
+      "url": "https://openai.com/index/is-insurance-the-answer",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-at-coderabbit-a-designer-turns-ideas-into",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "CodeRabbit设计师如何用Codex将创意落地为生产软件",
+      "title_en": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "one_line_takeaway": "讲述设计师使用Codex完成代码提交与产品动效落地的个案故事，属常规产品宣传案例。",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-small-model-edits-can-remove-ai-refusal-beha",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "微小模型编辑可削弱拒答机制，但基于训练的防御仍具韧性",
+      "title_en": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "one_line_takeaway": "揭示微小参数编辑即可绕过安全护栏，同时验证基于训练的防御机制具备更强的抗编辑鲁棒性。",
+      "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "published_date": "2026-12-14",
+      "venue_or_source": "Microsoft Research",
+      "arxiv_id": ""
+    }
+  ]
+}

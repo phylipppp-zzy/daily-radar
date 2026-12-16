@@ -1,0 +1,845 @@
+{
+  "date": "2026-12-16",
+  "weekday_zh": "周三",
+  "generated_at_cst": "2026-12-16 09:23:38 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 5 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 4 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[GUI-RL] Skydive：用实时桌面视频流替代截图循环的电脑操作代理；[GUI-RL] Eidolon：用投机动作执行加速操作系统智能体服务。"
+  ],
+  "highlights_top3": [
+    "• [GUI-RL] Latent Space：Skydive：用实时桌面视频流替代截图循环的电脑操作代理（17×/26×响应加速）",
+    "• [GUI-RL] Eidolon：用投机动作执行加速操作系统智能体服务（单步加速最高1.44x）",
+    "• [GUI-RL] Latent Space：DeepSeek-V4.1-Flash-1214 发布：Flash 档终端智能体基准跃升（Terminal Bench 4.1 61.1）"
+  ],
+  "special_conference_banner": {
+    "slug": "iclr-2027",
+    "name": "ICLR 2027",
+    "ccf_grade": "A（七版新升）",
+    "headline": "🎯 ICLR 2027 放榜特刊窗口已开启（CCF A（七版新升））：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/iclr-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "deepseek-backup",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "deepseek-backup",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "gui-rl-meet-skydive-use-your-computer-at-the-speed-of-th",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl",
+        "gui-security"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Skydive：用实时桌面视频流替代截图循环的电脑操作代理",
+      "title_en": "Meet Skydive - Use your computer at the speed of thought",
+      "one_line_pain": "旧式截图-动作循环电脑代理每步都要等截图回传，OSWorld任务要跑约11分钟，Skydive改用实时桌面视频与流式音。",
+      "metric_badges": [
+        {
+          "text": "17×/26×响应加速",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "OSWorld 2.1约2分钟",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/OpenAI/comments/1ykvcc8/meet_skydive_use_your_computer_at_the_speed_of/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Meet Skydive - Use your computer at the speed of thought. (Activity: 2217): OpenAI introduced Skydive , a macOS ChatGPT desktop agent that controls the user’s computer from typed or spoken instructions using live desktop video and streamed audio instead of screenshot/action-loop interaction. Built on the GPT‑6 family, OpenAI claims 17× faster default and 26× faster fastest response versus prior ChatGPT computer-use, with OSWorld 2.1 tasks completing in ~ 2 min vs ~ 11 min at similar accuracy; rollout is limited to Pro users outside the EEA/UK/Switzerland and Business Premium users globally, with overlays, interruptibility, review gates, usage limits, and privacy constraints around screen/audio retention. Commenters were impressed by the latency and interaction speed, but raised usability concerns around intent interpretation versus literal command following, plus discomfort with voice-controlling a PC. One joke framed the agent-control risk as “I’m sorry Dave, I can’t do that” when asked to cancel an OpenAI subscription. \n A technically relevant concern was whether Skydive can map ambiguous spoken commands to user intent rather than executing literal transcriptions. Commenters noted the interaction speed appears impressive, but the key usability challenge is robust intent interpretation for desktop automation, especially for users who dislike voice-driven PC control.",
+      "four_elements": {
+        "pain_point": "① 真实痛点与翻车场景：传统电脑操作代理靠“截图→模型推理→执行动作→再截图”的串行循环，每一步都要等整帧截图回传和一次完整推理，导致交互延迟高、任务耗时长（原文称旧版ChatGPT computer-use在OSWorld 2.1上约11分钟完成一个任务），用户体感是“卡顿、像在等批处理”。评论者还指出另一类翻车场景：语音指令含糊时，代理可能按字面转写执行而非理解用户意图，以及部分用户对用语音控制电脑本身感到不适。",
+        "mechanism": "② 具体方法机制：原文只给出高层描述，未披露内部架构细节。可确认的改动是交互通道：不再以离散截图+动作循环驱动，而是持续输入实时桌面视频流与流式音频，让模型在连续感知流上直接生成操作，从而去掉每步等待整帧截图与完整往返的开销。原文未说明视频帧采样率、编码方式、动作如何与视频流对齐、是否使用预测式执行或并行化，也未说明GPT-6家族中具体哪个模型承担感知与决策。",
+        "experiments_summary": "③ 实验基准数字与对比口径：原文仅给出两组厂商宣称数字——默认模式17×、最快模式26×的响应速度提升（相对旧版ChatGPT computer-use），以及OSWorld 2.1任务完成时间约2分钟对比约11分钟、且“准确率相近”。原文未单列：模型规模与参数量、GPU型号与卡数、训练/推理耗时、随机种子数、任务数与多次尝试口径、准确率的绝对百分点、均值与最佳种子差异、以及17×/26×的分母定义（是端到端任务时长还是单步响应延迟）。因此这些数字只能视为厂商自报的端到端延迟对比，不能拆出机制贡献。",
+        "repro_and_reference": "④ 公开技术参考与复现成本评估：这是OpenAI的闭源产品功能，原文未提供论文、代码、模型权重或评测脚本，仅限Pro用户（EEA/UK/瑞士以外）与全球Business Premium用户灰度。复现门槛极高：需要自建实时桌面视频流采集与低延迟推理管线，并具备可用的电脑操作基座模型；即便有开源基座，实时视频流推理的吞吐与延迟预算也远超普通实验室配置。可复现的只有“截图循环 vs 流式视频输入”的延迟对照实验，而非其准确率结论。",
+        "experiment_rows": [
+          {
+            "benchmark": "OSWorld 2.1",
+            "metric": "任务完成时间",
+            "value": "约2分钟",
+            "baseline_delta": "对比旧版约11分钟（约5.5×缩短）",
+            "setup_note": "厂商自报；任务数、尝试次数、准确率绝对值和种子数原文未单列，仅称准确率相近",
+            "verified": false,
+            "unverified_numbers": [
+              "5.5"
+            ]
+          },
+          {
+            "benchmark": "ChatGPT computer-use（未指明具体基准）",
+            "metric": "响应速度",
+            "value": "默认17×、最快26×",
+            "baseline_delta": "相对旧版ChatGPT computer-use",
+            "setup_note": "分母定义（端到端任务时长或单步延迟）、样本量与硬件配置原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "原文仅称基于GPT-6家族，具体模型与参数量原文未单列。",
+        "gpu_and_duration": "训练与推理所用GPU型号、卡数、耗时原文未单列；仅给出OSWorld 2.1单任务约2分钟（对比约11分钟）的端到端时长。",
+        "seeds_note": "随机种子数及波动原文未单列。",
+        "verdict_label": "延迟宣称亮眼但证据不足",
+        "verdict_reason": "最有说服力的证据是OSWorld 2.1上约2分钟对约11分钟的端到端时长对比，但这是闭源产品的厂商自报数字，缺少任务数、种子、准确率绝对值和延迟分母定义，无法判断加速来自流式视频机制还是模型与算力升级。",
+        "critique_points": [
+          "核心假设是“连续视频流输入足以支撑正确动作决策”，但原文未给出任何扰动或分布变化下的泛化证据：例如高动态画面（视频播放、动画、快速滚动）、多显示器/高分辨率桌面、网络抖动导致的帧丢失或延迟时，流式输入是否仍优于截图循环，以及“准确率相近”在哪些任务类型上成立，均无数据支撑。",
+          "基线公平性无法核查：对比对象是旧版ChatGPT computer-use，但未说明是否同一基座模型、同一工具集、同一OSWorld 2.1任务子集与尝试次数；17×/26×未定义分母是单步延迟还是端到端时长，也未报告均值与方差或种子数，因此无法排除加速来自模型升级、缓存或任务筛选而非流式视频机制。",
+          "控制基座与数据后，消融无法独立识别新意：原文没有“同一GPT-6模型下截图循环 vs 流式视频输入”的对照，也没有帧率、音频流开关、动作并行度等消融，因此无法区分收益来自实时视频通道本身、GPT-6的推理速度提升，还是产品侧的工程优化（如预取、并行执行）。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 11.2
+    },
+    {
+      "slug": "gui-rl-2612-21689",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "Eidolon：用投机动作执行加速操作系统智能体服务",
+      "title_en": "Eidolon: Accelerating OS Agent Serving with Speculative Action Execution",
+      "one_line_pain": "OS智能体每步都要等桌面执行完才继续，思考与桌面操作串行导致单步延迟高；Eidolon提前投机执行候选动作并与思考重叠",
+      "metric_badges": [
+        {
+          "text": "单步加速最高1.44x",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "桌面fork 62ms",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "Zerui Wang",
+        "Qinghao Hu",
+        "Hanjing Wang",
+        "Haojie Duanmu",
+        "Haoran Xu",
+        "Jihu Guo",
+        "Xingcheng Zhang",
+        "Dahua Lin",
+        "Peng Sun",
+        "Rong Chen"
+      ],
+      "published_date": "2026-12-14",
+      "venue_or_source": "arXiv cs.DC",
+      "url_primary": "https://arxiv.org/abs/2612.21689",
+      "url_pdf": "https://arxiv.org/pdf/2612.21689",
+      "url_arxiv_html": "https://arxiv.org/html/2612.21689",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.21689",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "OS agents, also known as computer-use agents, drive desktop applications through a sequential loop that waits for desktop execution at each step. Existing optimizations accelerate model inference or interleave concurrent tasks, improving throughput without reducing desktop execution time. Our key insight is that although thinking tokens dominate policy generation, the next GUI action can often be determined by the current screenshot and history before thinking completes. Based on this insight, we present Eidolon, an OS agent serving system that hides desktop execution latency by overlapping speculative action execution with ongoing policy thinking. Eidolon co-designs two components. First, DraftCore piggybacks activated-LoRA drafters onto the policy's frozen weights and prefix KV cache to generate candidate actions early with minimal decoding overhead. Second, MirrorDesk introduces a new OS primitive, dfork (desktop fork), to isolate speculative execution until policy verification by directly reusing the shared guest kernel and duplicating only desktop processes and their associated state via copy-on-write. Evaluations on OSWorld show that Eidolon speeds up step execution by up to 1.44x, reaching 89-93% of the zero-overhead overlap bound without compromising task success. Moreover, MirrorDesk forks desktops within 62 ms, 8.8-48.2x faster than existing sandbox cloning.",
+      "four_elements": {
+        "pain_point": "OS智能体（computer-use agent）每步都要先让视觉语言模型生成几百到上千个思考token，再等桌面把动作执行完（OSWorld里固定约2s的settling等待），两步严格串行。实测40个OSWorld任务、5个开源VLM上，单步5.8–7.6s，其中策略生成3.0–4.8s、桌面执行约2.8s（占37–49%），整任务平均1.7–3.1分钟、最长6.4分钟。现有推理加速只压缩策略生成，跨任务交错只提吞吐，都不缩短单任务完成时间。",
+        "mechanism": "核心观察：很多步骤的GUI动作（如输入文件名后点保存）在思考结束前就已由当前截图和历史决定，Qwen3.8-27B上无思考直接生成的动作与完整思考一致率达60.1%，中位生成延迟从3.91s降到0.96s。Eidolon做投机动作执行：①DraftCore把训练好的activated-LoRA草稿器挂在冻结策略权重和前缀KV cache上，只在短触发后缀上激活适配器，直接输出工具参数而不生成思考；用长度分桶CUDA图做短后缀prefill、跳过历史截图的冗余CPU拷贝、LoRA只挂attention投影和lm_head，草稿结束后切回无适配器CUDA图，避免干扰策略解码；再加lookahead草稿器提前一步生成候选动作以消除0.96s启动延迟。②MirrorDesk新增OS原语dfork：复用共享guest内核，仅用写时复制复制桌面进程及其状态，把桌面分叉成隔离分支，在策略思考期间并行执行候选动作；策略结束后校验，命中则原地提升分支并把截图交给下一步，未命中则丢弃分支、在源桌面执行确认动作。",
+        "experiments_summary": "评测在OSWorld上进行，摘要称单步执行最高加速1.44x，达到零开销重叠上界的89–93%，且不损失任务成功率；MirrorDesk桌面fork耗时62ms，比现有沙箱克隆快8.8–48.2x。正文片段给出40个OSWorld任务、5个开源VLM的延迟画像（单步5.8–7.6s、桌面执行约2.8s）和Qwen3.8-27B上60.1%的动作一致率。所给材料未单列各基线的模型规模、卡数、随机种子数、任务成功率绝对值与方差，也未给出1.44x对应的具体任务子集与分母口径。（⚠️ 原文待核数字：8）",
+        "repro_and_reference": "方法依赖开源VLM（Qwen3.8-27B等）与OSWorld沙箱，但DraftCore的aLoRA草稿器训练数据、触发后缀构造、lookahead训练方式，以及MirrorDesk的dfork内核/进程状态复制实现细节在所给片段中均未展开；代码与权重未公开（GitHub为空）。复现门槛主要在系统侧：需要能改guest内核与桌面进程管理，并具备多GPU推理环境；纯算法复现相对容易，系统级复现成本高。",
+        "experiment_rows": [
+          {
+            "benchmark": "OSWorld（40任务，5个开源VLM）",
+            "metric": "单步执行延迟",
+            "value": "5.8–7.6 s/步（策略生成3.0–4.8s，桌面执行约2.8s）",
+            "baseline_delta": "",
+            "setup_note": "延迟画像，非加速对比；分母为单步，未给种子数",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld",
+            "metric": "单步执行加速比",
+            "value": "最高1.44x，达零开销重叠上界的89–93%",
+            "baseline_delta": "相对串行执行基线",
+            "setup_note": "摘要口径，未说明对应任务子集、模型与种子数",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld",
+            "metric": "任务成功率",
+            "value": "不损失（原文未给绝对值）",
+            "baseline_delta": "",
+            "setup_note": "摘要仅称不妥协任务成功，未给分母与方差",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "桌面沙箱克隆",
+            "metric": "fork耗时",
+            "value": "62 ms",
+            "baseline_delta": "比现有沙箱克隆快8.8–48.2x",
+            "setup_note": "系统原语微基准，未给硬件与桌面配置",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld（Qwen3.8-27B）",
+            "metric": "无思考动作与完整思考一致率",
+            "value": "60.1%",
+            "baseline_delta": "",
+            "setup_note": "步骤级统计，中位生成延迟3.91s→0.96s",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "策略为开源视觉语言模型（正文举例Qwen3.8-27B，评测用5个开源VLM），草稿器为挂在冻结策略上的activated-LoRA适配器；各模型参数量与草稿器规模原文未单列。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、卡数与耗时；仅给出单步延迟（策略生成3.0–4.8s、桌面执行约2.8s）与桌面fork 62ms。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动范围。",
+        "verdict_label": "机制清晰但证据待补",
+        "verdict_reason": "投机执行+dfork的组合确实针对串行瓶颈，60.1%动作一致率与62ms fork是有说服力的机制证据；但1.44x加速与成功率不降缺少分母、种子和基线预算说明，尚不足以判定可复现收益。",
+        "critique_points": [
+          "核心假设是“当前截图+历史已决定动作”，但60.1%一致率只在Qwen3.8-27B上测得，且未按任务难度分层。在需要多步规划、错误恢复或界面状态不确定的步骤上，草稿命中率可能显著下降，此时投机执行退化为纯开销（fork+校验+丢弃），泛化到其他VLM和更复杂应用（如跨应用数据迁移）的证据在所给材料中缺失。",
+          "基线公平性存疑：1.44x是相对串行执行，但未说明是否与“推理加速+跨任务交错”等已有优化组合对比，也未给GPU卡数、批大小与种子数。成功率“不损失”缺少绝对值、任务分母和多次运行方差；若命中率在种子间波动，均值与最佳种子的差异可能改变结论。",
+          "消融能否独立识别新意不明确：DraftCore（aLoRA草稿器、lookahead）与MirrorDesk（dfork）是耦合贡献，所给片段未给出分别关闭草稿器、关闭dfork、去掉lookahead的对照，也未控制草稿器训练数据与策略基座，因此无法判断加速来自投机机制本身还是来自额外训练数据或系统实现细节。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.6
+    },
+    {
+      "slug": "gui-rl-psa-deepseek-v4",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "DeepSeek-V4.1-Flash-1214 发布：Flash 档终端智能体基准跃升",
+      "title_en": "PSA: DeepSeek-V4",
+      "one_line_pain": "旧版 Flash 在终端与长程电脑操作任务上表现偏弱，新版本通过并行工具调用与多智能体框架适配提升任务完成率",
+      "metric_badges": [
+        {
+          "text": "Terminal Bench 4.1 61.1",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "OSWorld V2.1 83.3",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/DeepSeek/comments/1ykl3cz/psa_deepseekv41flash1214_released/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "PSA: DeepSeek-V4.1-Flash-1214 released (Activity: 1483): DeepSeek-V4.1-Flash-1214 is live on Web/App/API under the unchanged deepseek-flash endpoint and pricing, with joint training on NVIDIA and Ascend 950DT hardware per the DeepSeek update . Reported gains over DeepSeek-V4.1-Flash-1017 include Terminal Bench 4.1: 61.1 , Terminal Bench Science 0.1: 46.5 , SWE-sweep: 13.1 , OSWorld V2.1: 83.3 , and THU-ResearchMath: 65.7 ; DeepSeek attributes latency/task-time improvements to parallel tool calls at similar output length. The release also emphasizes improved long-horizon Computer Use via agent harnesses/backends such as DeepSeek Harness, Codex, Claude Code, OpenCode, DSH CUA, Trycua, and Codex CUA, with setup documented in their Computer Use guide . Commenters mostly reacted to the benchmark jump, especially Terminal Bench 4.1: 61.1 , with surprise and praise; one noted DeepSeek’s release notes remain unusually understated despite strong claimed results. \n A commenter highlighted Terminal-Bench 4.1 = 61.1% for DeepSeek-V4.1-Flash-1214 , calling it unusually strong for a Flash-tier model. Another comparison placed it near GPT-6.1 Sol ( 60.9% ) , Gemini 4 Neon ( 61.2% ) , and GPT-6.2 Sol ( 61.5% ) , substantially above V4.1-Flash-1017 ( 39.2% on DeepSeek’s card / 32.3% on MiniMax’s) , while still behind higher-end models like Opus 5.5 ( 65.8–66.4% ) and GPT-6.3 Astra ( 68.2% ) .",
+      "four_elements": {
+        "pain_point": "旧版 DeepSeek-V4.1-Flash-1017 在终端类智能体任务上明显落后：Terminal Bench 4.1 仅 39.2%（另一口径 32.3%），与高端模型 65% 以上差距大；长程 Computer Use 任务中串行工具调用导致延迟高、任务耗时长，且缺乏对主流 agent harness 的适配。",
+        "mechanism": "① 在 NVIDIA 与昇腾 950DT 硬件上联合训练新版本，端点与定价不变；② 作者将延迟与任务耗时改善归因于并行工具调用，在相近输出长度下减少串行等待；③ 通过 DeepSeek Harness、Codex、Claude Code、OpenCode、DSH CUA、Trycua、Codex CUA 等 agent harness/后端适配，改善长程 Computer Use 的稳定性。材料未给出并行调度的具体实现、训练数据构成或消融。",
+        "experiments_summary": "原文仅给出相对 DeepSeek-V4.1-Flash-1017 的基准值：Terminal Bench 4.1 61.1、Terminal Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3、THU-ResearchMath 65.7；评论者补充对比 GPT-6.1 Sol 60.9%、Gemini 4 Neon 61.2%、GPT-6.2 Sol 61.5%、Opus 5.5 65.8–66.4%、GPT-6.3 Astra 68.2%。模型规模、卡数、种子数、多次尝试口径与评测 harness 均未单列。",
+        "repro_and_reference": "仅有发布说明与 Computer Use 指南，无代码、权重或训练细节；API 端点与定价不变，复现评测需自备各 agent harness 与基准环境，算力门槛主要在评测侧而非训练侧，训练侧因双硬件联合训练无法复现。",
+        "experiment_rows": [
+          {
+            "benchmark": "Terminal Bench 4.1",
+            "metric": "任务完成率",
+            "value": "61.1",
+            "baseline_delta": "相对 V4.1-Flash-1017 的 39.2%（另一口径 32.3%）",
+            "setup_note": "分母为任务；尝试次数、harness 与种子未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Terminal Bench Science 0.1",
+            "metric": "任务完成率",
+            "value": "46.5",
+            "baseline_delta": "",
+            "setup_note": "分母为任务；尝试次数与种子未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "SWE-sweep",
+            "metric": "任务完成率",
+            "value": "13.1",
+            "baseline_delta": "",
+            "setup_note": "分母为任务；尝试次数与种子未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld V2.1",
+            "metric": "任务完成率",
+            "value": "83.3",
+            "baseline_delta": "",
+            "setup_note": "分母为任务；尝试次数与种子未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "THU-ResearchMath",
+            "metric": "任务完成率",
+            "value": "65.7",
+            "baseline_delta": "",
+            "setup_note": "分母为任务；尝试次数与种子未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "原文未单列（仅称 Flash 档，端点 deepseek-flash 不变）",
+        "gpu_and_duration": "训练使用 NVIDIA 与 Ascend 950DT 联合训练，卡数与耗时原文未单列；推理延迟改善归因于并行工具调用，具体数值未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "值得关注但证据不足",
+        "verdict_reason": "Terminal Bench 4.1 从 39.2% 到 61.1% 的绝对提升约 22 个百分点，若口径一致则相当显著；但原文未给出种子、尝试次数、harness 与消融，无法区分并行工具调用机制与训练规模/数据带来的收益。",
+        "critique_points": [
+          "核心假设是并行工具调用与 harness 适配带来长程 Computer Use 改善，但材料未说明并行调度在工具依赖强、状态冲突或环境延迟高的任务中是否失效，也未给出跨 harness 的泛化证据。",
+          "基线对比口径不清：V4.1-Flash-1017 在 DeepSeek 卡片为 39.2%、MiniMax 口径为 32.3%，说明评测 harness 会显著改变结果；新版本 61.1 未注明所用 harness、尝试次数与种子，与 GPT/Gemini 等对比可能不同口径。",
+          "控制数据与基座后，无法独立识别新意：并行工具调用、双硬件联合训练、harness 适配三者同时变化，且无消融；需在固定基座与数据下单独开关并行调用并报告多次尝试方差。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.8
+    },
+    {
+      "slug": "gui-rl-the-most-detailed-benchmark-breakdown-claims-v4",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-env"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "V4.1-Flash 电脑操作基准对比存口径疑点",
+      "title_en": "The most detailed benchmark breakdown claims V4",
+      "one_line_pain": "旧毛病是电脑操作模型跨厂商对比口径混乱，核心改动是给出 V4.1-Flash 的 OSWorld 细分成绩",
+      "metric_badges": [
+        {
+          "text": "OSWorld V2.1 83.3%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "108 任务全集",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/?ainews_item=153",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "The most detailed benchmark breakdown claims V4.1-Flash-1214 is near-frontier on computer-use tasks: OSWorld V2.1 = 83.3% , roughly matching Claude Sonnet 5.5 ( 80.1–83.9% ) , Opus 5.5 ( 81.8–87.2% ) , and Gemini 4 Carbon ( 81.5% ) . However, the commenter cautioned that some competing numbers are from an 82-task offline subset rather than the full 108-task set, so exact comparisons may not be apples-to-apples.",
+      "four_elements": {
+        "pain_point": "电脑操作（computer-use）模型之间常被拿不同任务子集、不同评测口径的数字直接对比，容易得出“谁更强”的错误结论。评论者指出，部分竞品数字来自 82 个任务的离线子集，而非完整 108 任务集，因此所谓“接近前沿”的结论可能并非同口径比较。",
+        "mechanism": "材料只给出一个基准成绩与竞品区间，未描述 V4.1-Flash-1214 的方法机制、训练数据或架构改动；因此无法从所给片段判断其提升来自机制创新还是规模扩张。",
+        "experiments_summary": "仅报告 OSWorld V2.1 上 V4.1-Flash-1214 为 83.3%，并列出 Claude Sonnet 5.5（80.1–83.9%）、Opus 5.5（81.8–87.2%）、Gemini 4 Carbon（81.5%）作为对照。评论者提示部分竞品数字来自 82 任务离线子集而非完整 108 任务集，精确对比可能不是同口径。模型规模、卡数、随机种子数、训练与推理耗时均未在所给材料中单列。",
+        "repro_and_reference": "所给材料无 GitHub、Hugging Face 链接，也无方法细节与代码完整度信息，复现成本无法评估；仅凭一个基准数字不足以支撑复现。",
+        "experiment_rows": [
+          {
+            "benchmark": "OSWorld V2.1",
+            "metric": "任务成功率",
+            "value": "83.3%",
+            "baseline_delta": "对照 Claude Sonnet 5.5 80.1–83.9%、Opus 5.5 81.8–87.2%、Gemini 4 Carbon 81.5%",
+            "setup_note": "V4.1-Flash-1214 成绩；评论者提示部分竞品数字来自 82 任务离线子集而非完整 108 任务集，口径可能不一致；种子数与算力未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "原文未单列",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "口径不清暂难定论",
+        "verdict_reason": "唯一可核查的证据是一个 OSWorld V2.1 数字，且评论者已指出竞品对照可能来自 82 任务子集而非完整 108 任务集，缺少同口径复测与机制说明，尚不足以判断其真实前沿性。",
+        "critique_points": [
+          "核心假设是 V4.1-Flash-1214 在电脑操作任务上接近前沿；但材料未给出任务分布、环境扰动或跨任务泛化证据，若换到完整 108 任务集或不同操作系统/应用分布，83.3% 是否保持未知。",
+          "基线公平性存疑：评论者明确指出部分竞品数字来自 82 任务离线子集而非完整 108 任务集，评测器与任务集不一致会直接改变比较结果；同时种子数、算力预算未单列，无法排除方差或预算差异。",
+          "材料未提供控制数据与基座后的消融，也未描述方法机制，因此无法独立识别 83.3% 是来自新机制还是规模扩张；需要同基座、同数据、同预算的对照实验才能回答。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.8
+    },
+    {
+      "slug": "vlm-infra-2612-20313",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Physion Labs Corporation"
+      ],
+      "title_zh": "NexTron：以主机内存为中心的前沿模型训练引擎",
+      "title_en": "NexTron: Next-Generation Training Engine for Frontier Models",
+      "one_line_pain": "GPU显存装不下模型状态，被迫切分并行、重算激活、缩短上下文，吞吐被显存容量卡死，给出VLM/RL底座实测参照。",
+      "metric_badges": [
+        {
+          "text": "MFU 54.9%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "224卡97.5%线性扩展",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Zhengqing Yuan",
+        "Jiahao Li",
+        "Qin Zhang"
+      ],
+      "published_date": "2026-12-12",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2612.20313",
+      "url_pdf": "https://arxiv.org/pdf/2612.20313",
+      "url_arxiv_html": "https://arxiv.org/html/2612.20313",
+      "url_github": "",
+      "url_hf": "https://huggingface.co/papers/2612.20313",
+      "arxiv_id": "2612.20313",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "The cost of advancing frontier intelligence depends as much on software as on hardware. We present NexTron, Physion Labs' GPU-agnostic training engine, which introduces a new paradigm for model training by breaking the traditional dependence of model scale and training efficiency on GPU memory capacity through a RAM-centric architecture: persistent model states reside in host RAM, while GPU high-bandwidth memory (HBM) holds only the working set of computation. This separation enables larger batches, less recomputation, and longer contexts, while the runtime overlaps data movement and state updates with GPU execution. Across 14 open dense and Mixture-of-Experts (MoE) models spanning 4B to 2.8T parameters on 8 to 224 NVIDIA H100 GPUs, NexTron achieves up to 54.9% Model FLOPs Utilization (MFU) in BF16, scales MoE pre-training to 224 GPUs at 97.5% of linear throughput, and enables full-parameter training of the 2.8T-parameter Kimi-K3.1-Pro at a million-token context length. On the same models, NexTron achieves 1.13--6.6times the per-GPU throughput of NVIDIA's fastest published Megatron Bridge runs, including one using FP8 matrix multiplications, and 3.35--21.4times that of Megatron Core and DeepSpeed ZeRO-3. On eight AMD Instinct MI325X GPUs, the same engine achieves 45.6% MFU, up to 4.44times the throughput of ROCm + Megatron, and 1.22--1.67times its own throughput on eight NVIDIA H200 GPUs. In online reinforcement learning, NexTron achieves 1.3--3.3times the GRPO iteration throughput of veRL and Miles on Qwen3.8-27B using the same 16 GPUs, with GRPO and vLLM rollouts demonstrated across eight models on up to 96 GPUs. Within the same hardware budget, NexTron enables the training of far larger models while extracting substantially more computational performance from existing GPUs.",
+      "four_elements": {
+        "pain_point": "混合精度+Adam训练每参数约需16字节状态（半精度权重与梯度、FP32主权重、两个FP32动量），万亿参数模型光状态就达数十TB。传统后端把这些常驻状态塞进GPU HBM，只能靠模型并行或ZeRO切分硬扛，代价是batch变小、激活重算变多、上下文变短，MoE模型还因总参数远大于激活参数而加剧通信与负载不均。",
+        "mechanism": "把“存状态”和“用状态”拆开：持久模型状态（权重、梯度、优化器动量）常驻主机RAM，GPU HBM只放当前计算的工作集；运行时把状态搬运、梯度同步、CPU侧优化器更新与GPU计算重叠；由此模型容量主要由主机内存决定，省下的HBM用于更大batch、更少重算和更长上下文。",
+        "experiments_summary": "覆盖14个开源稠密与MoE模型（4B–2.8T），8–224张NVIDIA H100，BF16计算+FP32主权重与Adam状态。Qwen3.5-9B达54.9% MFU，五个稠密模型44.8–54.9%，九个MoE最高41.1%；35B-A4B MoE用Muon在224卡达97.5%线性扩展效率、110.9 PFLOPS；2.8T Kimi-K3.1-Pro在224卡34.6% MFU；256K上下文下Qwen3.8-27B为42.7% MFU。对比NVIDIA已发表的Megatron Bridge为1.13–6.6倍单卡吞吐（含一次FP8矩阵乘的对照），对比Megatron Core与DeepSpeed ZeRO-3为3.35–21.4倍；8张MI325X达45.6% MFU、595.7 TFLOPS/卡，为ROCm+Megatron的4.44倍、自身H200的1.22–1.67倍；在线RL在Qwen3.8-27B、同16卡上GRPO迭代吞吐为veRL的1.30/2.19倍、Miles的3.26倍。原文未单列随机种子数、训练时长与总卡时。",
+        "repro_and_reference": "摘要与正文片段仅给出设计思路与结果，未提供代码仓库、配置细节或主机内存/PCIe带宽要求；复现需至少8卡H100级集群并具备大容量主机RAM与高带宽互连，2.8T与百万token场景需224卡，门槛很高。",
+        "experiment_rows": [
+          {
+            "benchmark": "Qwen3.5-9B 预训练",
+            "metric": "MFU (BF16)",
+            "value": "54.9%",
+            "baseline_delta": "",
+            "setup_note": "8张H100；五个稠密模型区间44.8–54.9%",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "35B-A4B MoE 预训练（Muon）",
+            "metric": "线性扩展效率",
+            "value": "97.5%",
+            "baseline_delta": "",
+            "setup_note": "224张H100，110.9 PFLOPS",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Kimi-K3.1-Pro 2.8T",
+            "metric": "MFU",
+            "value": "34.6%",
+            "baseline_delta": "",
+            "setup_note": "224张H100，百万token上下文全参数训练",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Qwen3.8-27B 长上下文",
+            "metric": "MFU",
+            "value": "42.7%",
+            "baseline_delta": "",
+            "setup_note": "256K上下文长度",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "对比 Megatron Bridge",
+            "metric": "单卡吞吐倍数",
+            "value": "1.13–6.6×",
+            "baseline_delta": "含一次FP8矩阵乘对照为1.13×",
+            "setup_note": "同模型、同或更少GPU；NexTron为BF16",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "对比 Megatron Core / DeepSpeed ZeRO-3",
+            "metric": "吞吐倍数",
+            "value": "3.35–21.4×",
+            "baseline_delta": "",
+            "setup_note": "同模型直接对比",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "AMD MI325X 8卡",
+            "metric": "MFU / 单卡算力",
+            "value": "45.6% / 595.7 TFLOPS",
+            "baseline_delta": "为ROCm+Megatron的4.44×；为自身H200的1.22–1.67×",
+            "setup_note": "三个稠密模型区间41.0–45.6%",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Qwen3.8-27B GRPO 在线RL",
+            "metric": "迭代吞吐倍数",
+            "value": "1.30× / 2.19× / 3.26×",
+            "baseline_delta": "分别对比veRL+FSDP2、veRL+Megatron Core、Miles",
+            "setup_note": "同16卡；GRPO+vLLM rollout扩展至8模型、最多96卡",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "基座为14个开源稠密与MoE模型，参数4B至2.8T（含Qwen3.5-9B、Qwen3.8-27B、35B-A4B MoE、Qwen3.8-Flash-Next-180B、Kimi-K3.1-Pro 2.8T等）；引擎本身不含模型参数。",
+        "gpu_and_duration": "训练与推理使用NVIDIA H100（8–224卡）、H200（8卡）、B300、AMD Instinct MI325X（8卡）；RL实验用16卡及最多96卡。耗时与总卡时原文未单列。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "机制清晰但复现门槛高",
+        "verdict_reason": "把常驻状态移到主机RAM、HBM只留工作集，这一放置策略在14个模型、8–224卡上给出54.9% MFU与97.5%线性扩展，且对比基线为同模型同卡数，证据链较完整；但缺少种子方差、主机内存与互连带宽的敏感性数据，且无代码与配置，独立复现困难。",
+        "critique_points": [
+          "核心假设是主机RAM与PCIe/互连带宽足以支撑状态流式搬运并与GPU计算重叠。当主机内存带宽、PCIe/NVLink带宽或CPU优化器更新成为瓶颈（如小模型、高batch、多节点梯度同步），或MoE路由导致负载不均时，重叠可能失效；原文未给出带宽/内存容量敏感性实验，泛化到非H100硬件与不同互连拓扑的证据有限。",
+          "基线公平性存疑：对比Megatron Bridge时NexTron用BF16而对方有一次FP8矩阵乘对照，精度口径不一致；对比Megatron Core与DeepSpeed ZeRO-3的3.35–21.4倍未说明对方是否调优到最佳配置、是否使用相同并行策略与batch。所有结果未报告随机种子数与波动，吞吐类指标虽方差较小，但MFU与扩展效率的均值/最佳值口径未交代。",
+          "消融不足以独立识别新意：主机RAM常驻状态、计算-搬运重叠、CPU优化器更新三者耦合，原文未给出逐项关闭的对照（如仅做状态卸载但不重叠、或仅重叠但不改放置），因此无法判断收益来自放置策略本身还是重叠调度；同时未控制数据与基座，规模扩张带来的收益与机制贡献难以分离。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-deepseek-v4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek-V4",
+      "title_en": "DeepSeek-V4",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykl0uz/deepseekv41flash1214_have_been_released/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-i-built-a-100-local-ai-copilot-stt-qwen4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "I built a 100% local AI copilot (STT + Qwen4 + OpenDecider 4B + Qwen3-TTS)…",
+      "title_en": "I built a 100% local AI copilot (STT + Qwen4 + OpenDecider 4B + Qwen3-TTS) for a Gundam-style VR",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 100%）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yjnee5/i_built_a_100_local_ai_copilot_stt_qwen4/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-20507",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step…",
+      "title_en": "LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 -76%, -90%）",
+      "url": "https://arxiv.org/abs/2612.20507",
+      "published_date": "2026-12-13",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.20507"
+    },
+    {
+      "slug": "fold-vlm-infra-can-you-trust-hugging-face-downloads-as-a",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Hugging Face下载量能作为成功指标吗？",
+      "title_en": "Can you trust Hugging Face downloads as a metric of success?",
+      "one_line_takeaway": "讨论下载量指标的可靠性，属生态观察评论，技术增量有限。",
+      "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Interconnects",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-22772",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Direct Text-Driven Humanoid Control as Motion Diffusion",
+      "title_en": "Direct Text-Driven Humanoid Control as Motion Diffusion",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 72.7%, 58.5%）",
+      "url": "https://arxiv.org/abs/2612.22772",
+      "published_date": "2026-12-14",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.22772"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-21365",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "面向长尾分布外检测的非对称扰动方法",
+      "title_en": "Asymmetric Perturbation for Long-Tailed Out-of-Distribution Detection",
+      "one_line_takeaway": "针对长尾OOD检测中头尾类不平衡问题提出非对称扰动，AAAI接收，属稳健边际改进。",
+      "url": "https://arxiv.org/abs/2612.21365",
+      "published_date": "2026-12-14",
+      "venue_or_source": "Accepted to AAAI 2027 (arXiv cs.AI)",
+      "arxiv_id": "2612.21365"
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-v4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek V4",
+      "title_en": "DeepSeek V4",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1yksldr/deepseek_v41_flash_1214_vs_qwen435ba3b_on_50/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-21487",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "title_en": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.21487",
+      "published_date": "2026-12-14",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.21487"
+    },
+    {
+      "slug": "fold-gui-rl-latency-claims-vendor-reported",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "延迟声明（厂商自报）",
+      "title_en": "Latency claims (vendor-reported).",
+      "one_line_takeaway": "转述厂商自报的响应速度提升数据，未经独立验证，参考价值有限。",
+      "url": "https://x.com/scaling01/status/2132553342869995614",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-prior-state-of-the-field",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "领域此前状态",
+      "title_en": "Prior state of the field.",
+      "one_line_takeaway": "回顾半年前计算机使用被认为过慢的舆论，属背景快讯，无技术增量。",
+      "url": "https://x.com/swyx/status/2132643502832169199",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-dynamic-weird-machine-programming",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "动态怪异机器编程",
+      "title_en": "Dynamic Weird Machine Programming",
+      "one_line_takeaway": "用模型评估NGINX漏洞的可利用性，属安全漏洞案例，与核心方向关联弱。",
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "published_date": "2026-12-15",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-how-meesho-lets-ai-clear-low-risk-pull-re",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Meesho如何让AI清理低风险拉取请求",
+      "title_en": "How Meesho lets AI clear low-risk pull requests",
+      "one_line_takeaway": "代码审查落地案例，工程参考价值有限，与GUI强化学习主线偏离。",
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "published_date": "2026-12-15",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-measuring-ai-abilities-to-conceal-and-detect",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "测量AI隐藏与检测偏离任务行为的能力",
+      "title_en": "Measuring AI Abilities to Conceal and Detect Off Task Actions",
+      "one_line_takeaway": "评估智能体隐藏偏离任务行为及监控检测能力，与智能体安全相关但非核心方向。",
+      "url": "https://metr.org/blog/2026-12-15-monitorability/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "METR",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-teaser-and-livestream",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "预告与直播",
+      "title_en": "Teaser and livestream.",
+      "one_line_takeaway": "OpenAI直播预告的碎片化快讯，信息量低，无技术实质内容。",
+      "url": "https://x.com/OpenAI/status/2132513502808182876",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-press-framing",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "媒体框架报道",
+      "title_en": "Press framing.",
+      "one_line_takeaway": "转述媒体对新产品输入范式的报道，属二手快讯，无研究价值。",
+      "url": "https://x.com/markgurman/status/2132553237920162272",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-scaling01-quips-something-something-reliable",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "@scaling01调侃“可靠且快速的计算机使用智能体”",
+      "title_en": "@scaling01 quips \"something something reliable and fast computer use agents,\" pointing at reliab",
+      "one_line_takeaway": "社交媒体调侃指出可靠性仍是开放问题，属零散观点，无实质内容。",
+      "url": "https://x.com/scaling01/status/2132556042626040145",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-ai-use-is-accelerating-so-is-the-gap-betw",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "AI使用加速，企业间差距也在扩大",
+      "title_en": "AI use is accelerating. So is the gap between companies.",
+      "one_line_takeaway": "企业AI采用趋势报告，属行业观察，对技术研究无直接贡献。",
+      "url": "https://openai.com/index/enterprise-ai-in-2027",
+      "published_date": "2026-12-15",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-aidan-clark-computer-use-is-effectively-solv",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "@aidan_clark：“计算机使用实际上已被解决”",
+      "title_en": "@ aidan_clark : \"Computer Use is effectively solved",
+      "one_line_takeaway": "单条社交媒体观点摘录，缺乏论证与数据，信息价值极低。",
+      "url": "https://x.com/_aidan_clark_/status/2132553372570198482",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-the-judgement-bubble",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "判断力泡沫",
+      "title_en": "The judgement bubble",
+      "one_line_takeaway": "关于建议成本与人类判断的思辨短文，与视觉OOD及GUI智能体技术无关。",
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "published_date": "2026-12-15",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-disrupting-the-use-of-claude-in-a-deceptive",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "阻断Claude被用于俄罗斯战争欺骗招募的行动",
+      "title_en": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "one_line_takeaway": "滥用案例与响应报告，属安全运营披露，与技术研究价值无关。",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Anthropic",
+      "arxiv_id": ""
+    }
+  ]
+}

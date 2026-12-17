@@ -1,0 +1,682 @@
+{
+  "date": "2026-12-17",
+  "weekday_zh": "周四",
+  "generated_at_cst": "2026-12-17 09:22:24 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 4 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 0 篇、开源与业界前沿 3 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] 系统工程、量化与开源GPU驱动；[GUI-RL] WANDER：把日常操作轨迹蒸馏成可复用动作单元…。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Latent Space：系统工程、量化与开源GPU驱动（MFU 21.5%→29.4%）",
+    "• [GUI-RL] WANDER：把日常操作轨迹蒸馏成可复用动作单元，跨任务检索指导电脑操作智能体（成功率提升13.2个百分点）",
+    "• [VLM/RL底座] Latent Space：哈希表随机性下界与开放强化学习环境（O(1)哈希表随机性下界）"
+  ],
+  "special_conference_banner": {
+    "slug": "iclr-2027",
+    "name": "ICLR 2027",
+    "ccf_grade": "A（七版新升）",
+    "headline": "🎯 ICLR 2027 放榜特刊窗口已开启（CCF A（七版新升））：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/iclr-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "deepseek-backup",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "deepseek-backup",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-systems-engineering-quantization-and-open-gpu",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework",
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "系统工程、量化与开源GPU驱动",
+      "title_en": "Systems engineering, quantization and open GPU drivers",
+      "one_line_pain": "量化检查点宣称与BF16同质、专家并行MFU提升，但缺统一评测口径与消融，难判机制贡献，给出VLM/RL底座实测参照。",
+      "metric_badges": [
+        {
+          "text": "MFU 21.5%→29.4%",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "NVFP4 46.88GB",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://x.com/HuggingPapers/status/2132869423627112522",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Systems engineering, quantization and open GPU drivers : NVIDIA and Red Hat shipped NVFP4 (46.88GB) and MXFP4xFP8 (63.1GB) checkpoints for Qwen4-35B-A3B matching BF16 quality on vLLM ( @HuggingPapers , @vllm_project ), while Marin 535B-A23B revamped expert parallelism mid-pretraining with stock XLA collectives to lift MFU from 21.5% to 29.4% ( @mcmcescher ). \n Correctness and low-level quirks : Horace He (Thinking Machines) published a KL0 correctness follow-up flagging a subtle sliding-window attention bug that has appeared across frameworks like Unsloth and veRL ( @cHHillee , @cHHillee ); open-source nvdriver research found NVIDIA's proprietary driver masking VRAM faults on V100 PCIe cards while unlocking 6.3 GB/s direct peer memory sharing on GTX 1080 Tis ( @QuixiAI , @cha0tik ); Stas Bekman warned PyTorch pin_memory=True can double memory allocation unless PYTORCH_ALLOC_CONF=pinned_max_round_threshold_mb:0 is set on torch>=2.14 ( @StasBekman ); and Prime Intellect added dedicated virtio-passthrough GPUs to Prime Sandboxes microVMs ( @damian_b ).",
+      "four_elements": {
+        "pain_point": "大模型部署与预训练中，量化检查点常被宣称“与BF16同质”，但缺少统一评测口径；专家并行改造常把MFU提升归功于新机制，却未区分规模扩张与实现细节；此外滑动窗口注意力、pin_memory 等底层缺陷会在不同框架间静默传播，导致复现结果漂移。",
+        "mechanism": "①量化侧：NVIDIA与Red Hat为Qwen4-35B-A3B发布NVFP4（46.88GB）与MXFP4xFP8（63.1GB）检查点，在vLLM上运行并宣称与BF16质量一致。②预训练侧：Marin 535B-A23B在预训练中途改用标准XLA集合通信重做专家并行，MFU从21.5%升至29.4%。③正确性侧：Horace He的KL0后续指出滑动窗口注意力存在跨Unsloth、veRL等框架的隐蔽bug；开源nvdriver研究称NVIDIA专有驱动在V100 PCIe上掩盖VRAM故障，并在GTX 1080 Ti上解锁6.3 GB/s点对点显存共享；Stas Bekman提示torch>=2.14下pin_memory=True可能使显存分配翻倍，需设置PYTORCH_ALLOC_CONF=pinned_max_round_threshold_mb:0；Prime Intellect为Prime Sandboxes微虚拟机加入virtio-passthrough专用GPU。",
+        "experiments_summary": "所给材料仅给出两个数字：Marin 535B-A23B的MFU由21.5%升至29.4%（相对提升约36.7%，绝对提升7.9个百分点），以及NVFP4/MXFP4xFP8检查点体积46.88GB/63.1GB。未给出量化质量对比的具体基准、任务数、种子数、卡数与训练时长；“与BF16质量一致”无误差条与分母说明。（⚠️ 原文待核数字：36.7%、7.9）",
+        "repro_and_reference": "量化检查点已公开在Hugging Face，可在vLLM上直接复现推理；Marin的专家并行改造依赖XLA集合通信，复现需同等规模集群与预训练中途切换点，门槛高；nvdriver与pin_memory问题属底层环境，复现成本低但依赖特定硬件与torch版本。",
+        "experiment_rows": [
+          {
+            "benchmark": "Marin 535B-A23B预训练",
+            "metric": "MFU",
+            "value": "29.4%",
+            "baseline_delta": "+7.9个百分点（相对+36.7%）",
+            "setup_note": "预训练中途切换专家并行实现，使用标准XLA集合通信；卡数、时长与种子未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "7.9",
+              "36.7%"
+            ]
+          },
+          {
+            "benchmark": "Qwen4-35B-A3B量化检查点",
+            "metric": "检查点体积",
+            "value": "NVFP4 46.88GB / MXFP4xFP8 63.1GB",
+            "baseline_delta": "",
+            "setup_note": "在vLLM上运行，宣称与BF16质量一致；对比基准、任务数与误差未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Qwen4-35B-A3B（35B总参、A3B激活）；Marin 535B-A23B（535B总参、23B激活）。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用卡型、卡数及耗时。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "MFU提升与量化体积是明确数字，但“与BF16同质”缺基准与误差条，专家并行收益未与规模扩张分离，尚不足以支撑机制层面的结论。",
+        "critique_points": [
+          "核心假设在分布变化下可能失效：量化检查点“与BF16同质”的结论未给出长尾任务、低资源语言或对抗输入下的表现；滑动窗口注意力bug跨框架存在，说明注意力实现差异会直接改变结果，泛化证据不足。",
+          "基线公平性存疑：MFU从21.5%到29.4%未说明是否在相同卡数、相同数据与相同超参下测得，也未给种子波动；量化对比未说明评测器、任务分母与多次尝试口径，算力预算差异可能改变比较结果。",
+          "消融无法独立识别新意：Marin的收益来自“中途切换专家并行+标准XLA集合通信”，未控制数据与基座，无法区分是并行策略本身还是实现细节带来MFU提升；量化侧也未做逐层或逐组件的消融来定位质量保持的来源。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 8.9
+    },
+    {
+      "slug": "gui-rl-2612-24260",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "WANDER：把日常操作轨迹蒸馏成可复用动作单元，跨任务检索指导电脑操作智能体",
+      "title_en": "WANDER: Bridging Human Workflow and Automated Computer Use via Naturalistic Demonstrations and Enhanced Retrieval",
+      "one_line_pain": "旧做法只为已知任务录演示、存成扁平轨迹，换应用或长流程就失效；WANDER把日常轨迹蒸馏成带转移统计的动作单元，运行时。",
+      "metric_badges": [
+        {
+          "text": "成功率提升13.2个百分点",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "平均步数减少9.2",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Yaopeng Yang",
+        "Chuanyi Li",
+        "Jun Jin",
+        "Zhenxi Gao",
+        "Hongli Lin",
+        "Lei Zhang",
+        "Bin Luo"
+      ],
+      "published_date": "2026-12-15",
+      "venue_or_source": "arXiv cs.AI",
+      "url_primary": "https://arxiv.org/abs/2612.24260",
+      "url_pdf": "https://arxiv.org/pdf/2612.24260",
+      "url_arxiv_html": "https://arxiv.org/html/2612.24260",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.24260",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Computer-use agents (CUAs) hold great promise for automating complex desktop workflows by leveraging human demonstrations; however, existing approaches typically collect and curate demonstrations for known target tasks, which limits reuse and demands deliberate user effort. We propose WANDER, which distills naturalistic, task-agnostic traces from human real activities into reusable Action Units (AUs)---typed, parameterized fragments whose Unit Trees retain alternative execution paths for the same intent and whose transition statistics encode how humans chain subgoals across longer workflows. Under state-aware advisory control, dual-channel retrieval matches AUs to the current state and inferred subgoal while using observed AU transitions as a sequential prior, enabling the agent to compose these units for tasks unseen during collection and streamline multi-step execution. On OSWorld and SCUBA, WANDER raises success by up to 13.2 percentage points and cuts average completion steps by up to 9.2, with the largest relative gain on cross-application tasks, approaching task-exactly demonstrations without any target-task exposure.\n[Comment: 28 pages including the technical appendix. Jun Jin and Zhenxi Gao contributed equally]",
+      "four_elements": {
+        "pain_point": "现有电脑操作智能体依赖人工为特定目标任务录制演示，用户得专门停下来录，既麻烦又限制记忆规模；更关键的是演示被存成扁平、任务局部的轨迹，只记录“怎么完成这一个任务”，不记录子目标如何串成长流程，于是遇到没录过的任务、跨应用场景或长链条工作流时，智能体只能从零重新规划，步骤冗长、容易跑偏。",
+        "mechanism": "① 后台透明采集真实用户的日常操作轨迹，无需刻意录制；② 对轨迹做去噪（丢弃误点、快速撤销对、中断），再切分、参数化成“动作单元”（AU）：每个AU是带类型和参数（如目标字段、新值）的可复用片段，含抽象前后置条件，并用“单元树”把同一意图下的多种执行路径（如改文字颜色可点预设、输十六进制或RGB）合并成共享前缀的分支结构；③ 统计相邻AU的共现次数，形成跨AU转移表，编码人类如何把子目标串成长流程；④ 运行时双通道检索：状态—意图通道按当前屏幕与历史推断下一子目标并匹配AU，AU转移通道按刚用过的AU查历史后继，提供流程延续先验；⑤ 轻量反思模块每步输出离散控制状态（继续/受阻/失败），AU只是建议而非硬约束，基座智能体保留完全自主权。",
+        "experiments_summary": "在OSWorld与SCUBA两个基准上做匹配设置对比，报告成功率最高提升13.2个百分点、平均完成步数最多减少9.2步，跨应用任务相对提升12.59%，并称50步预算下WANDER可超过基线100步的表现。摘要与正文片段未单列基座模型规模、GPU卡数、随机种子数、各基准的绝对成功率数值与任务/轨迹分母口径，需查原文实验章节确认。",
+        "repro_and_reference": "无公开GitHub与Hugging Face链接，代码与数据可用性未在材料中说明；方法本身是外部记忆+检索+反思控制，不更新基座参数，复现门槛主要在真实桌面环境（OSWorld/SCUBA）的搭建与自然轨迹采集，算力需求取决于基座智能体推理次数而非训练。",
+        "experiment_rows": [
+          {
+            "benchmark": "OSWorld / SCUBA",
+            "metric": "成功率提升",
+            "value": "最高+13.2个百分点",
+            "baseline_delta": "相对匹配设置基线最高+13.2个百分点",
+            "setup_note": "原文未单列基座规模、种子数与任务分母",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "OSWorld / SCUBA",
+            "metric": "平均完成步数",
+            "value": "最多减少9.2步",
+            "baseline_delta": "相对基线最多-9.2步",
+            "setup_note": "原文未单列步数统计口径与预算设置",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "跨应用任务",
+            "metric": "相对提升",
+            "value": "12.59%",
+            "baseline_delta": "相对基线+12.59%",
+            "setup_note": "原文未单列跨应用任务数量与分母",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "所给材料未单列基座模型与参数量。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、卡数及耗时。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "机制清晰但证据待核",
+        "verdict_reason": "把日常轨迹蒸馏成带转移统计的动作单元、双通道检索加非强制反思控制，思路具体且直击任务特定演示的复用痛点；但所给材料只有摘要级数字，缺少基座、种子、分母与消融细节，尚不足以判断增益来自机制还是规模。",
+        "critique_points": [
+          "核心假设是自然轨迹中的AU与转移统计能泛化到未见任务，但材料未给出分布外扰动（新应用、界面改版、非英语界面）下的泛化证据，跨应用12.59%的相对提升也缺少任务构成与分母说明。",
+          "基线公平性无法核验：摘要称“匹配设置”，但未单列基座模型、是否给基线同等检索/反思预算、随机种子数与多次尝试口径，13.2个百分点是均值还是最佳种子、分母是任务还是轨迹均不明确。",
+          "消融能否独立识别新意存疑：材料提到有组件消融与数据规模分析，但未给出控制数据与基座后，双通道检索、转移先验、反思控制各自贡献的数值，无法区分增益来自AU记忆本身还是检索与反思带来的额外推理预算。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.9
+    },
+    {
+      "slug": "vlm-infra-theoretical-cs-rl-environments-and-model-archi",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "哈希表随机性下界与开放强化学习环境",
+      "title_en": "Theoretical CS, RL environments and model architecture research",
+      "one_line_pain": "旧毛病是哈希表常数时间查找的确定性下界长期悬而未决，核心改动是证明随机性对O(1)哈希表是必要的",
+      "metric_badges": [
+        {
+          "text": "O(1)哈希表随机性下界",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "10x–25x KV缓存压缩",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://x.com/GoogleResearch/status/2132923152879759738",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Theoretical CS, RL environments and model architecture research : Google Research resolved Thorup and Pătraşcu's 35-year-old Problem 1, proving randomness is necessary for O(1) hash tables—no deterministic linear-memory data structure achieves constant-time inserts and lookups even amortized, and forcing O(1) lookups forces polynomial insert time ( @GoogleResearch ). \n Open RL and efficiency papers : Hugging Face released FineEnvs (11 open-source RL environment projects spanning 12M+ tasks) ( @adithya_s_k ); Universal Attention achieved 10x–25x KV-cache compression on a 1B Transformer via learned content-aware decay ( @TheAITimeline ); LoopMax sped up Looped Transformers by 9.9x ( @TheAITimeline ); Patronus AI cut unintended Chinese answers (\"Qwenese\") on Japanese prompts in Qwen4-35B-A3B from 58.3% to 5% by editing just two weight matrices ( @PatronusAI ); and Google DeepMind's AI in Science study (1M Gemini interactions, 185K Antigravity trajectories, 1,600 scientists) found nearly two-thirds of AI-using scientists tackle previously impractical questions, with 12% of Antigravity runs automatically invoking specialized scientific tools ( @alexolegimas ).",
+      "four_elements": {
+        "pain_point": "理论计算机科学里，Thorup与Pătraşcu提出的问题1悬置了35年：能否用确定性、线性内存的数据结构做到常数时间的插入与查找。这个问题直接关系到哈希表在最坏情况下的性能保证，长期没有定论。",
+        "mechanism": "Google Research给出否定性结论：任何确定性、线性内存的数据结构都无法在均摊意义下同时实现常数时间插入与查找；若强行要求O(1)查找，插入时间必然退化为多项式级。该结论把随机性从工程技巧提升为理论上的必要条件。",
+        "experiments_summary": "本条为新闻摘要，未给出可复现实验数字。摘要中出现的量化信息包括：FineEnvs覆盖11个开源RL环境项目、12M+任务；Universal Attention在1B Transformer上实现10x–25x KV缓存压缩；LoopMax将Looped Transformer加速9.9x；Patronus AI将Qwen4-35B-A3B在日语提示下误答中文的比例从58.3%降至5%，仅编辑两个权重矩阵；DeepMind的AI in Science研究基于1M次Gemini交互、185K条Antigravity轨迹和1,600名科学家，其中近三分之二使用AI的科学家处理了此前不切实际的问题，12%的Antigravity运行自动调用专业科学工具。以上均为摘要转述，未单列模型规模、卡数、种子数或对照口径。",
+        "repro_and_reference": "理论证明部分属于数学结果，复现成本在于形式化验证与同行评审，而非算力；FineEnvs为开源RL环境集合，可复现性取决于各子项目代码完整度；Universal Attention、LoopMax与Patronus AI的权重编辑结果需等待论文与代码公开后才能评估复现门槛。摘要未提供GitHub或Hugging Face链接。",
+        "experiment_rows": [],
+        "backbone_and_params": "摘要提及Universal Attention基于1B Transformer，Patronus AI基于Qwen4-35B-A3B；其余工作未单列基座与参数量。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、卡数及耗时。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "哈希表随机性下界是35年悬案的否定性证明，理论价值明确；但其余工程结果仅以新闻摘要形式出现，缺少基线、分母与算力口径，暂不足以支撑精读与复现决策。",
+        "critique_points": [
+          "核心假设的边界：哈希表下界针对确定性、线性内存、均摊时间模型，若放宽到高概率随机化、非均匀访问分布或允许超线性内存，结论的适用性会变化；摘要未说明模型假设的完整条件，需核对论文中的计算模型定义。",
+          "基线公平性：Universal Attention的10x–25x KV缓存压缩、LoopMax的9.9x加速、Patronus AI从58.3%到5%的误答率下降，均未给出对照基线、评测集分母、种子数与算力预算；摘要中的百分比是相对降幅还是绝对百分点、均值还是最佳种子均不明确，需原文实验表核实。",
+          "消融与归因：Patronus AI仅编辑两个权重矩阵即改变语言行为，需控制基座、数据与调参后做消融，确认收益来自权重编辑机制而非提示模板或解码设置；Universal Attention的内容感知衰减也需与固定衰减基线对比，才能独立识别机制贡献。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.5
+    },
+    {
+      "slug": "vlm-infra-nvidia-qwen4-35b-nvfp4-hugging-face-activity-5",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "nvidia",
+        "Latent Space"
+      ],
+      "title_zh": "NVIDIA 发布 Qwen4-35B-A3B 的 NVFP4 量化版",
+      "title_en": "nvidia/Qwen4-35B-NVFP4 · Hugging Face (Activity: 554): NVIDIA released nvidia/Qwen4-35B-A3B-NVFP",
+      "one_line_pain": "大模型权重占显存、部署成本高，NVIDIA 用 NVFP4 量化 MoE 专家与嵌入表，把 113.65GB 压到 4。",
+      "metric_badges": [
+        {
+          "text": "NVFP4 W4A4",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "权重 113.65GB→46.88GB",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_and_weights",
+      "openness_label": "代码+权重已开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLaMA/comments/1yljrqm/nvidiaqwen435bnvfp4_hugging_face/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/nvidia/model-optimizer",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "nvidia/Qwen4-35B-NVFP4 · Hugging Face (Activity: 554): NVIDIA released nvidia/Qwen4-35B-A3B-NVFP4 , a Model Optimizer -quantized build of Alibaba’s Qwen4-35B-A3B , targeting NVIDIA Blackwell/vLLM with NVFP4 W4A4 quantization on routed MoE experts, FP8 E4M3 for the large n-gram embedding table, and BF16 elsewhere. Reported evals show parity or small gains vs BF16 despite checkpoint shrinkage from 113.65 GB to 46.88 GB : e.g. GPQA Diamond 86.53 → 86.70 , IFBench 51.90 → 52.58 , SciCode 45.58 → 46.27 , Terminal-Bench 2.1 83.71 → 85.67 , with MMMU-Pro slightly lower 73.66 → 73.36 . Comments focused on hardware/software ecosystem dynamics: one user argued NVIDIA’s higher cost is partly justified by releasing hardware-optimized quants, contrasting AMD’s lack of equivalent optimized releases, while noting that an Unsloth Q8_0 quant is “fine.” Another noted that the NVFP4 scores appear to beat the base BF16 model, and a commenter asked how this differs from Qwen4-35B-A3B-NVFP4.basalt . \n Commenters noted that NVIDIA’s NVFP4 quantization appears positioned as a hardware-optimized format, with one user contrasting it against the lack of similarly optimized AMD-targeted quant releases. Another pointed out that an Unsloth Q8_0 quant remains a practical alternative, implying the NVFP4 release is mainly valuable when targeting NVIDIA’s optimized inference stack.",
+      "four_elements": {
+        "pain_point": "35B 级 MoE 模型以 BF16 存储时 checkpoint 达 113.65GB，单卡或少量卡部署显存吃紧、推理成本高；同时社区里各家量化格式（Q8_0、basalt 等）质量参差，缺少面向 NVIDIA Blackwell/vLLM 栈的官方优化版本，用户不确定该选哪个。",
+        "mechanism": "按层类型差异化量化：路由 MoE 专家权重与激活用 NVFP4（W4A4，4 比特浮点），大 n-gram 嵌入表用 FP8 E4M3，其余层保持 BF16；通过 NVIDIA Model Optimizer 工具链生成，面向 Blackwell 硬件与 vLLM 推理栈。摘要未给出校准数据、量化粒度（per-tensor/per-channel/block）与是否做 QAT 或仅 PTQ，这些是复现关键。",
+        "experiments_summary": "原文仅给出量化版与 BF16 基座的对比：GPQA Diamond 86.53→86.70、IFBench 51.90→52.58、SciCode 45.58→46.27、Terminal-Bench 2.1 83.71→85.67、MMMU-Pro 73.66→73.36；checkpoint 113.65GB→46.88GB。未说明评测分母（题目数/尝试次数）、随机种子数、采样温度与 pass@k 口径，也未给出延迟、吞吐、显存占用等部署侧实测。",
+        "repro_and_reference": "代码侧有 nvidia/model-optimizer 公开仓库，量化流程可复现；但需要 NVIDIA Blackwell 硬件与 vLLM 支持才能跑 NVFP4 推理，普通 GPU 无法直接验证。复现成本主要在硬件门槛而非算法复杂度；摘要未提供校准集、量化配置文件和评测脚本，完整复现需向作者索取。",
+        "experiment_rows": [
+          {
+            "benchmark": "GPQA Diamond",
+            "metric": "准确率",
+            "value": "86.70",
+            "baseline_delta": "+0.17（BF16 86.53）",
+            "setup_note": "分母与采样次数原文未单列；NVFP4 W4A4 量化版 vs BF16 基座",
+            "verified": false,
+            "unverified_numbers": [
+              "0.17"
+            ]
+          },
+          {
+            "benchmark": "IFBench",
+            "metric": "得分",
+            "value": "52.58",
+            "baseline_delta": "+0.68（BF16 51.90）",
+            "setup_note": "分母与采样次数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.68"
+            ]
+          },
+          {
+            "benchmark": "SciCode",
+            "metric": "得分",
+            "value": "46.27",
+            "baseline_delta": "+0.69（BF16 45.58）",
+            "setup_note": "分母与采样次数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.69"
+            ]
+          },
+          {
+            "benchmark": "Terminal-Bench 2.1",
+            "metric": "得分",
+            "value": "85.67",
+            "baseline_delta": "+1.96（BF16 83.71）",
+            "setup_note": "分母与采样次数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "1.96"
+            ]
+          },
+          {
+            "benchmark": "MMMU-Pro",
+            "metric": "得分",
+            "value": "73.36",
+            "baseline_delta": "-0.30（BF16 73.66）",
+            "setup_note": "分母与采样次数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.30"
+            ]
+          }
+        ],
+        "backbone_and_params": "基座为阿里巴巴 Qwen4-35B-A3B（MoE，35B 总参数，A3B 表示激活约 3B）；量化后 checkpoint 46.88GB。",
+        "gpu_and_duration": "所给材料未单列训练/量化耗时与具体卡型数量；仅提及目标硬件为 NVIDIA Blackwell 与 vLLM 推理栈。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动范围。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "压缩比 2.4 倍且多数基准持平或略升，部署价值明确；但摘要只有单次点估计、无种子方差与延迟数据，且未说明量化配置，无法判断增益是机制还是评测噪声。",
+        "critique_points": [
+          "核心假设是 NVFP4 对路由 MoE 专家足够鲁棒，但摘要只覆盖 GPQA、IFBench、SciCode、Terminal-Bench、MMMU-Pro 五个基准，缺少长上下文、多语言、代码生成与低资源任务；量化误差在激活分布偏移或专家负载不均时更易放大，泛化证据不足。",
+          "基线公平性存疑：量化版在四项上高于 BF16（如 Terminal-Bench 2.1 +1.96），这在纯量化下不合常理，可能来自采样温度、pass@k 口径或评测脚本差异；原文未给种子数、分母与置信区间，无法排除评测器偏差或随机波动。",
+          "缺少控制变量的消融：未分别报告仅量化 MoE 专家、仅量化嵌入表、以及不同量化粒度/校准集的影响，也未与 Unsloth Q8_0、basalt 等第三方量化在同一评测口径下对比，因此无法独立识别 NVFP4 格式本身的新意与硬件栈带来的收益。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-a-benchmark-related-comment-claimed-the-q",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "A benchmark-related comment claimed the Qwen4-35B-A3B-NVFP4 variant “beats…",
+      "title_en": "A benchmark-related comment claimed the Qwen4-35B-A3B-NVFP4 variant “beats out the base b16 mode",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/?ainews_item=57",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-24958",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "BoRSI：面向智能体的脑启发递归自我改进",
+      "title_en": "BoRSI: Brain-Oriented Recursive Self-Improvement for Agents",
+      "one_line_takeaway": "针对任务学习过拟合与记忆泛化问题提出递归自我改进框架，但摘要信息有限，属常规边际贡献。",
+      "url": "https://arxiv.org/abs/2612.24958",
+      "published_date": "2026-12-15",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.24958"
+    },
+    {
+      "slug": "fold-vlm-infra-ukgovernmentbeis-inspect-ai-v0-3-298",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "inspect_ai v0.3.298：Hugging Face评测任务参数安全限制",
+      "title_en": "UKGovernmentBEIS/inspect_ai v0.3.298",
+      "one_line_takeaway": "常规版本发布，仅收紧eval.yaml任务参数安全限制，属维护性小更新。",
+      "url": "https://github.com/UKGovernmentBEIS/inspect_ai/releases/tag/0.3.298",
+      "published_date": "2026-12-16",
+      "venue_or_source": "GitHub Release (0.3.298)",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-21000",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "I-WAM: Data-Efficient In-Context Learning from Human Videos with Supervised…",
+      "title_en": "I-WAM: Data-Efficient In-Context Learning from Human Videos with Supervised Interaction Tokens",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 51.7%, 57.4%）",
+      "url": "https://arxiv.org/abs/2612.21000",
+      "published_date": "2026-12-13",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.21000"
+    },
+    {
+      "slug": "fold-ossl-ood-2612-24829",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "HROD：基于语义变量选择的危险相关分布外检测",
+      "title_en": "HROD: Hazard-Relevant Out-of-Distribution Detection via Semantic Variable Selection",
+      "one_line_takeaway": "用语义变量选择让OOD检测聚焦危险相关偏差，避免对无关异常过度响应，贴合机器人安全需求。",
+      "url": "https://arxiv.org/abs/2612.24829",
+      "published_date": "2026-12-15",
+      "venue_or_source": "arXiv cs.RO",
+      "arxiv_id": "2612.24829"
+    },
+    {
+      "slug": "fold-gui-rl-openai-skydive-stress-tests-and-minecraft-sh",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "OpenAI Skydive压力测试与Minecraft捷径行为",
+      "title_en": "OpenAI Skydive stress tests and Minecraft shortcutting",
+      "one_line_takeaway": "披露语音到计算机使用延迟与云消耗实测，对GUI智能体部署成本有参考价值。",
+      "url": "https://x.com/heystefan_/status/2132701670610215242",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-openai-agents-api-github-copilot-day-and-des",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "OpenAI Agents API、GitHub Copilot日与桌面智能体",
+      "title_en": "OpenAI Agents API, GitHub Copilot Day and desktop agents",
+      "one_line_takeaway": "汇总Agents API新增结果反馈与持久推理等能力，对桌面智能体工程实践有参考。",
+      "url": "https://x.com/stevendcoffey/status/2132646753082146977",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-a3b-running-on-a-2020-oneplus-n",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4-35B-A3B running on a 2020 OnePlus Nord at 12 tok/s…",
+      "title_en": "Qwen4-35B-A3B running on a 2020 OnePlus Nord at 12 tok/s, CPU only (Activity: 798): The post cla",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 87.4%）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ykgrob/qwen435ba3b_running_on_a_2020_oneplus_nord_at_12/",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-vllm-project-vllm-ascend-community-mainta",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "vllm-project/vllm-ascend: Community maintained hardware plugin for vLLM on…",
+      "title_en": "vllm-project/vllm-ascend: Community maintained hardware plugin for vLLM on Huawei Ascend",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/vllm-project/vllm-ascend",
+      "published_date": "2026-12-17",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-24780",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into…",
+      "title_en": "Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.24780",
+      "published_date": "2026-12-15",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.24780"
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-55",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen SDK TypeScript发布v0.1.55",
+      "title_en": "SDK TypeScript Release v0.1.55",
+      "one_line_takeaway": "仅更新内置CLI版本号的常规SDK发布，无实质技术变更。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.55",
+      "published_date": "2026-12-15",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-54",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen SDK TypeScript发布v0.1.54",
+      "title_en": "SDK TypeScript Release v0.1.54",
+      "one_line_takeaway": "仅更新内置CLI版本号的常规SDK发布，属重复性维护记录。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.54",
+      "published_date": "2026-12-15",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-53",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen SDK TypeScript发布v0.1.53",
+      "title_en": "SDK TypeScript Release v0.1.53",
+      "one_line_takeaway": "仅更新内置CLI版本号的常规SDK发布，信息价值极低。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.53",
+      "published_date": "2026-12-15",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-24202",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "FATE-GCD：审计重聚类如何改变广义类别发现的方法比较",
+      "title_en": "FATE-GCD: Auditing How Re-Clustering Changes Method Comparisons in Generalized Category Discovery",
+      "one_line_takeaway": "揭示重聚类并非中性评分步骤，会改变方法比较结论，对GCD评测规范有实质纠偏意义。",
+      "url": "https://arxiv.org/abs/2612.24202",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Accepted by AAAI 2027 (arXiv cs.CV)",
+      "arxiv_id": "2612.24202"
+    },
+    {
+      "slug": "fold-vlm-infra-how-deutsche-telekom-turns-conversation-i",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "德国电信如何将对话转化为连接",
+      "title_en": "How Deutsche Telekom turns conversation into connection",
+      "one_line_takeaway": "企业实时翻译落地案例宣传，缺少方法细节与可迁移技术贡献。",
+      "url": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "published_date": "2026-12-16",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-how-brex-is-testing-daybreak-to-speed-up",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Brex如何测试Daybreak以加速安全审查",
+      "title_en": "How Brex is testing Daybreak to speed up security reviews",
+      "one_line_takeaway": "应用安全审查的产品试用案例，属客户故事，技术信息密度低。",
+      "url": "https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "published_date": "2026-12-16",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-openai-and-norad-bring-more-holiday-magic",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI与NORAD为“追踪圣诞老人”增添节日魔法",
+      "title_en": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
+      "one_line_takeaway": "节日互动活动宣传，与审稿方向无关，属纯营销内容。",
+      "url": "https://openai.com/index/norad-tracks-santa-2026",
+      "published_date": "2026-12-14",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-23625",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Finding scientific opportunities for artificial intelligence",
+      "title_en": "Finding scientific opportunities for artificial intelligence",
+      "one_line_takeaway": "属「GUI 在线/离线 RL」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 47.2%）",
+      "url": "https://arxiv.org/abs/2612.23625",
+      "published_date": "2026-12-15",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.23625"
+    },
+    {
+      "slug": "fold-vlm-infra-reasoning-effort-harness-swings-and-backo",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "推理强度、评测框架波动与BackOfficeBench",
+      "title_en": "Reasoning effort, harness swings and BackOfficeBench",
+      "one_line_takeaway": "指出推理强度设置可使模型指数波动达29分，提醒评测框架敏感性，具方法学警示。",
+      "url": "https://x.com/ArtificialAnlys/status/2132666233858539805",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-v4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek V4",
+      "title_en": "DeepSeek V4",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ylo3cm/deepseek_v41_flash_1214_ranks_higher_than_grok_47/",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}

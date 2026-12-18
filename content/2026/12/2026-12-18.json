@@ -1,0 +1,881 @@
+{
+  "date": "2026-12-18",
+  "weekday_zh": "周五",
+  "generated_at_cst": "2026-12-18 09:24:52 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 6 条高信噪比动态（GUI-RL 论文 1 篇、OSSL/OOD 论文 1 篇、开源与业界前沿 4 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] 为 Molmo 3 的 vLLM 推理接入分割与无文本指向；[VLM/RL底座] Qwen 4 27B 架构泄露：Intel 内核分支里的早期证据。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] Hugging Face：为 Molmo 3 的 vLLM 推理接入分割与无文本指向（分割）",
+    "• [VLM/RL底座] Latent Space：Qwen 4 27B 架构泄露：Intel 内核分支里的早期证据（FP8 32K 首 token 约 22 秒）",
+    "• [VLM/RL底座] Bluesky AI Researchers：Molmo 3 微调代码与 vLLM 指向分割支持（指向能力）"
+  ],
+  "special_conference_banner": {
+    "slug": "iclr-2027",
+    "name": "ICLR 2027",
+    "ccf_grade": "A（七版新升）",
+    "headline": "🎯 ICLR 2027 放榜特刊窗口已开启（CCF A（七版新升））：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/iclr-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "deepseek-backup",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "deepseek-backup",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-adding-segmentation-and-text-free-pointing-to",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Hugging Face"
+      ],
+      "title_zh": "为 Molmo 3 的 vLLM 推理接入分割与无文本指向",
+      "title_en": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "one_line_pain": "旧 vLLM 只能输出文本，Molmo 3 的分割掩码与无文本指向能力无法在推理服务中落地",
+      "metric_badges": [
+        {
+          "text": "分割",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "无文本指向",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Hugging Face"
+      ],
+      "published_date": "2026-12-17",
+      "venue_or_source": "Hugging Face",
+      "url_primary": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "four_elements": {
+        "pain_point": "Molmo 3 这类多模态模型除了生成文字，还能输出分割掩码和“无文本指向”（直接给出坐标/区域而不依赖文字描述）。但 vLLM 作为主流高吞吐推理引擎，其输出路径默认只处理文本 token，导致这些结构化视觉输出无法被服务化部署，研究者只能退回慢速的 Hugging Face 逐样本推理，吞吐与批处理优势丢失。",
+        "mechanism": "材料仅给出标题级信息，未提供实现细节。可推断的改动方向是：在 vLLM 的模型输出解析与后处理环节新增对分割掩码和指向坐标的解码分支，使引擎在批处理生成时能保留并返回非文本的结构化输出，而非在文本解码后被截断或丢弃。具体如何编码掩码、如何与 token 流对齐、是否改动调度器，原文未单列，无法确认。",
+        "experiments_summary": "所给材料只有标题与摘要级描述，未提供任何基准数字、模型规模、卡数、种子数或对比口径，因此无法给出实验摘要。",
+        "repro_and_reference": "材料未提供代码仓库、配置文件或复现脚本，复现成本无法评估。若仅有标题，需自行实现 vLLM 侧的输出解析扩展，工作量取决于 Molmo 3 掩码/指向输出的编码格式是否公开。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（标题指向 Molmo 3，但未给出参数量与具体变体）",
+        "gpu_and_duration": "所给材料未单列",
+        "seeds_note": "所给材料未单列",
+        "verdict_label": "信息不足暂难判断",
+        "verdict_reason": "所给材料仅有标题，缺少任何实验数字、实现细节与复现信息，无法支撑精读或复现决策。",
+        "critique_points": [
+          "核心假设是 vLLM 的文本输出路径可被扩展为承载掩码与坐标；但材料未说明该扩展在变长掩码、多目标指向、批内样本输出长度差异大时是否仍保持正确对齐，也未给出分布外图像或密集小目标场景的泛化证据。",
+          "基线公平性无法核查：材料未说明是否与 Hugging Face 原生推理在同一模型权重、同一精度、同一批大小下对比，也未给出吞吐/延迟的测量口径（分母是请求数还是 token 数）、随机种子与多次运行方差，算力预算亦未单列。",
+          "控制基座与数据后，消融能否独立识别新意无法判断：材料未提供“仅文本输出”与“加入分割/指向输出”的对照，也未说明性能变化是来自引擎改造本身还是来自模型侧解码策略调整，因此无法把机制贡献与规模或实现细节分离。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.1
+    },
+    {
+      "slug": "vlm-infra-qwen-4-27b-is-real-intel-was-running-it-in-oct",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Latent Space"
+      ],
+      "title_zh": "Qwen 4 27B 架构泄露：Intel 内核分支里的早期证据",
+      "title_en": "Qwen 4 27B is real, Intel was running it in October based on their activity in kernels fork (Act",
+      "one_line_pain": "仅凭 Intel 内核仓库的 PR 活动推断未发布模型架构与性能，缺少可复现的模型与评测口径",
+      "metric_badges": [
+        {
+          "text": "FP8 32K 首 token 约 22 秒",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "MTP 4 draft token 匹配常规解码",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLaMA/comments/1ylr5u1/qwen_4_27b_is_real_intel_was_running_it_in/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Qwen 4 27B is real, Intel was running it in October based on their activity in kernels fork (Activity: 459): The image is a technical infographic ( image ) summarizing alleged pre-release evidence for Qwen 4 27B, based on an archived Intel vllm-xpu-kernels PR titled around optimizing qwen4-27b . It claims the model is a dense 27B architecture similar to Qwen 3.8 27B— hidden_size=5120 , 24 Q / 4 KV heads, Gated DeltaNet—but adds Qwen 4 features such as 4 gated residual streams, a sigmoid attention-output gate, and working MTP where 4 draft tokens matched normal decoding over 128 generated tokens. The post also notes FP8/INT4 testing on Intel Arc Pro B70, including a reported ~22s time-to-first-token for a 32K prompt in FP8 on two cards, while caveating that QSA sparse-attention weights were not provided, so final sparse-attention behavior remains unknown. Commenters are skeptical that the October Intel activity proves the final model was ready, suggesting it may have been an early/undercooked checkpoint or implementation sample while Qwen continued training. One technical question raised was why the 27B path apparently does not use n-grams . \n Commenters inferred that Intel may have been running an early Qwen 4 27B checkpoint in October primarily to validate the new architecture in kernel/engine implementations, not because the model was release-ready. This aligns with the claim that training was still ongoing, suggesting October activity may have targeted compatibility and performance plumbing rather than final model quality.",
+      "four_elements": {
+        "pain_point": "社区想提前知道 Qwen 4 27B 的真实架构与推理性能，但现有信息全部来自 Intel vllm-xpu-kernels 仓库中一个围绕 qwen4-27b 优化的归档 PR 和一张信息图。这类“泄露式”证据的翻车场景很典型：把早期未训练完的 checkpoint 或内核适配样例当成最终模型，把单次、单配置的时延数字当成模型能力结论，且缺少权重、评测脚本与基线对照，无法判断这些数字是否代表发布版本。",
+        "mechanism": "据信息图描述，该模型是类似 Qwen 3.8 27B 的 dense 27B 架构：hidden_size=5120，24 个 Q head、4 个 KV head，采用 Gated DeltaNet；在此基础上加入 Qwen 4 特性，包括 4 条门控残差流、sigmoid 注意力输出门，以及可用的 MTP（多 token 预测），其中 4 个 draft token 在生成 128 个 token 时与常规解码持平。推理侧在 Intel Arc Pro B70 上测试 FP8/INT4，双卡 FP8 处理 32K prompt 的首 token 时间约 22 秒。信息图同时说明 QSA 稀疏注意力权重未提供，因此最终稀疏注意力行为未知。",
+        "experiments_summary": "所给材料未单列任何正式基准实验：没有数据集、评测指标、基线模型、随机种子数或多次运行方差。唯一数字是双卡 Intel Arc Pro B70 上 FP8 处理 32K prompt 的首 token 时间约 22 秒，以及 MTP 4 draft token 在 128 个生成 token 上与常规解码持平；两者均为单点报告，未说明分母是单条 prompt 还是批量、是否预热、是否含编译时间，也未与任何基线模型或引擎配置对照。",
+        "repro_and_reference": "无公开权重、无代码、无 Hugging Face 链接，仅有 Intel 仓库中一个归档 PR 的间接痕迹。复现门槛高：需要 Qwen 4 27B 权重、Intel Arc Pro B70 双卡环境、vllm-xpu-kernels 对应分支以及 FP8 量化流程；当前材料不足以复现任何数字。",
+        "experiment_rows": [],
+        "backbone_and_params": "dense 27B，hidden_size=5120，24 Q heads / 4 KV heads，Gated DeltaNet，4 条门控残差流，sigmoid 注意力输出门，MTP；QSA 稀疏注意力权重未提供。",
+        "gpu_and_duration": "推理测试使用 Intel Arc Pro B70 双卡，FP8 下 32K prompt 首 token 约 22 秒；训练卡型与耗时、INT4 具体数字所给材料未单列。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "全部结论来自一个归档 PR 与信息图，没有权重、评测脚本或基线对照，22 秒首 token 与 MTP 持平都是单点数字，无法区分架构贡献与实现细节。",
+        "critique_points": [
+          "核心假设是“Intel 十月活动等于 Qwen 4 27B 已可运行且架构定型”，但评论者已指出这更可能是早期 checkpoint 的内核兼容性验证；若最终模型调整了 QSA 稀疏注意力或门控残差流配置，当前描述的结构与 22 秒时延都会失效，且材料明确说明 QSA 权重未提供，稀疏注意力行为完全未知。",
+          "基线不公平且口径不清：22 秒首 token 未说明是单条还是批量、是否含编译与预热、与哪个引擎或模型对照；MTP 的“4 draft token 匹配常规解码”未给出接受率、吞吐或延迟分母，也没有多次运行方差，单点数字不足以支撑性能结论。",
+          "无法做消融：没有公开权重与代码，无法在控制基座与数据后单独检验 4 条门控残差流、sigmoid 注意力输出门、MTP 各自贡献；评论者提出的“27B 路径为何不用 n-grams”也说明架构选择缺少可验证的对照实验。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    },
+    {
+      "slug": "vlm-infra-this-morning-we-released-molmo-3-s-fine-tuning",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Bluesky AI Researchers"
+      ],
+      "title_zh": "Molmo 3 微调代码与 vLLM 指向分割支持",
+      "title_en": "This morning we released Molmo 3’s fine-tuning code.",
+      "one_line_pain": "旧毛病是视觉语言模型只会说不会指，改动是把指向与分割能力接入 vLLM 推理栈并放出微调代码",
+      "metric_badges": [
+        {
+          "text": "指向能力",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "分割能力",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "blog_or_release",
+      "openness_label": "官方一手报告",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Bluesky AI Researchers"
+      ],
+      "published_date": "2026-12-17",
+      "venue_or_source": "Bluesky AI Researchers",
+      "url_primary": "https://bsky.app/profile/ai2.bsky.social/post/3n4v7knf4uy2q",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "This morning we released Molmo 3’s fine-tuning code. Now, in a new post, Ai2 senior research scientist Christopher Clark explains how we brought Molmo 3's pointing & segmentation capabilities to vLLM—and what it took to make them work. 🧵\nbuff.ly/mpoOrWE",
+      "four_elements": {
+        "pain_point": "多模态模型通常只能输出文字描述，无法给出像素级定位或分割掩码；即便模型本身具备指向能力，也往往只能在研究代码里跑，难以进入 vLLM 这类高吞吐推理服务，工程落地时卡在推理栈不支持。",
+        "mechanism": "材料只说明 Ai2 发布了 Molmo 3 的微调代码，并由资深研究员 Christopher Clark 撰文解释如何把 Molmo 3 的指向与分割能力带到 vLLM、以及为此做了哪些工作。具体改动环节（如输出格式解析、坐标/掩码后处理、推理图改造）在给定片段中未展开，无法分步还原。",
+        "experiments_summary": "所给材料为社交平台发布帖，未包含任何基准数字、模型规模、卡数、种子数或对比口径；无法判断相对增幅与绝对百分点。",
+        "repro_and_reference": "微调代码已公开，但 vLLM 侧的具体实现细节、依赖版本与复现脚本在片段中未给出；算力门槛与代码完整度无法评估。",
+        "experiment_rows": [],
+        "backbone_and_params": "原文未单列（仅提及 Molmo 3 系列）。",
+        "gpu_and_duration": "所给材料未单列。",
+        "seeds_note": "所给材料未单列。",
+        "verdict_label": "信息不足暂缓精读",
+        "verdict_reason": "目前只有发布公告与博客预告，缺少任何可核验的指标、对照与实现细节，无法判断指向与分割接入 vLLM 的实际收益。",
+        "critique_points": [
+          "核心假设是模型输出的指向/分割结果能被 vLLM 推理栈无损解析与后处理；在密集小目标、遮挡或低分辨率输入下坐标与掩码精度是否保持，材料未给出任何泛化证据。",
+          "基线是否公平无法判断：片段未说明与原生研究实现或其他推理框架的对比设置、评测器口径、随机种子与算力预算，因此无法排除吞吐提升来自批处理规模而非机制本身。",
+          "控制基座与数据后，消融能否独立识别新意未知：材料未说明 vLLM 接入是否改变了模型权重或训练数据，也未给出关闭指向/分割分支的对照实验，无法区分工程适配贡献与模型能力贡献。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.8
+    },
+    {
+      "slug": "ossl-ood-2612-26278",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "subtopics": [
+        "ossl-ood-core"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "标签偏移下域对抗训练会静默反转OOD检测",
+      "title_en": "Domain-Adversarial Training Under Label Shift Can Silently Invert Out-of-Distribution Detection",
+      "one_line_pain": "域对抗训练本为去除设备捷径，却在类别分布偏移时把陌生图像排得比测试集更像分布内，OOD监控静默失效",
+      "metric_badges": [
+        {
+          "text": "Mahalanobis AUROC",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "域泄漏探针",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Duc-Vinh Tran",
+        "Quyet-Thang Huynh"
+      ],
+      "published_date": "2026-12-16",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.26278",
+      "url_pdf": "https://arxiv.org/pdf/2612.26278",
+      "url_arxiv_html": "https://arxiv.org/html/2612.26278",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.26278",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Domain-adversarial training (DANN) removes site and device shortcuts in medical imaging. Deployed models also carry out-of-distribution (OOD) monitors for unfamiliar inputs. We show that DANN can invert this monitor. We align ISIC 2019 (lesion-disjoint split) to smartphone images (PAD-UFES-20) with a dual-encoder skin lesion classifier. With gradient reversal, Mahalanobis AUROC on held-out smartphone images falls from 0.825 to 0.381 (95% CI [0.358, 0.404]). The monitor now ranks these images as more in-distribution than the model's test images. Three clinical datasets unseen in training also fall below 0.5 (Fitzpatrick17k 0.405, MED-NODE 0.288, SD-198 0.376). In-distribution balanced accuracy barely changes (paired change -0.009, 95% CI [-0.026, +0.006]), so the usual checks miss it. Confident (>0.9) melanoma-to-nevus errors on unseen datasets rise from 13% to 51-81%, and the monitor accepts nearly all of them. In our runs the inversion on unseen datasets appeared only when the aligned domains differed in class mix and held-out domain leakage was near chance. Giving the adversary the target's class mix raises AUROC on these three datasets by 0.24-0.37; removing only the two classes absent from the target changes it by at most 0.022. These conditions are not sufficient: CORAL reaches the same leakage without inverting, whereas kernel MMD alignment also inverts it on smartphone images. DANN moves unfamiliar images toward the majority class. A standard domain probe then reads chance-level leakage, yet the domain stays readable within class. Evidence comes from one source-target pair and dual-encoder models with two backbones (EfficientNet-B3, DINOv2-S/14). We recommend re-checking OOD detection after domain alignment and measuring leakage within class.\n[Comment: 39 pages. Under review at MIDL 2027]",
+      "four_elements": {
+        "pain_point": "皮肤镜模型常学到墨迹、标尺、皮肤镜型号、采集站点等与诊断相关的伪影，因此常用梯度反转的域对抗训练（DANN）让表征对采集域不变。但部署时模型还要配一个OOD监控器，把不熟悉的输入挑出来交给医生复核。问题在于：当被对齐的两个域类别比例不同（ISIC 2019 以痣为主，手机照片 PAD-UFES-20 类别构成不同），强行对齐边缘特征分布会把某一域的类别放错位置。结果是OOD监控器把未见过的手机照片和三个临床数据集判得比模型自己的测试集更“分布内”，而常规的分布内平衡准确率几乎不变，所以常规检查完全看不出问题。",
+        "mechanism": "① 用双编码器皮肤病变分类器，在ISIC 2019（按lesion_id做病灶不重叠划分）上训练，同时用梯度反转层对PAD-UFES-20的pad_adv子集做域对抗对齐，pad_heldout与四个临床数据集完全不参与训练。② 关键改动是控制对抗分支看到的类别混合：把对抗器看到的ISIC样本按目标域类别比例重采样/重加权，或只移除目标域缺失的两个类别，观察OOD反转是否消失。③ 诊断环节：DANN把与源域不同的图像沿域方向推向多数类，导致不加权的域探针读到接近随机的泄漏，但类内域探针仍能读出域信息（平衡准确率远高于随机）。作者据此建议对齐后重新检查OOD检测，并测量类内泄漏。",
+        "experiments_summary": "原文报告：在held-out手机图像上，梯度反转使Mahalanobis AUROC从0.825降到0.381（95% CI [0.358, 0.404]）；三个训练未见临床数据集也低于0.5（Fitzpatrick17k 0.405、MED-NODE 0.288、SD-198 0.376）。分布内平衡准确率配对变化-0.009（95% CI [-0.026, +0.006]）。未见数据集上置信度>0.9的黑色素瘤→痣错误从13%升到51–81%。把对抗器看到的类别混合设为目标域类别混合后，三个未见数据集AUROC提升0.24–0.37；仅移除目标域缺失的两个类别，变化至多0.022。CORAL达到同样泄漏但不反转，kernel MMD在手机图像上同样反转。证据来自一个源-目标对、双编码器、两个骨干（EfficientNet-B3、DINOv2-S/14）；单编码器梯度反转配置均未达到不变性目标，因此未在该设置下测试反转。",
+        "repro_and_reference": "代码、种子、划分文件与预处理脚本称接收后公开；Fitzpatrick17k、SD-198、SCIN需向提供方申请。复现门槛主要在数据获取与多数据集评测，而非算力：模型为EfficientNet-B3与DINOv2-S/14量级，ISIC 2019约2.5万张、PAD-UFES-20约2,298张，属单机多卡可完成规模。但原文未给出卡数、训练时长与种子数，完整复现需自行补齐这些预算信息。",
+        "experiment_rows": [
+          {
+            "benchmark": "PAD-UFES-20 pad_heldout（手机图像OOD）",
+            "metric": "Mahalanobis AUROC",
+            "value": "0.381（95% CI [0.358, 0.404]）",
+            "baseline_delta": "相对无对抗ERM的0.825下降0.444",
+            "setup_note": "病灶不重叠划分；双编码器；AUROC分母为held-out手机图像；种子数原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.444"
+            ]
+          },
+          {
+            "benchmark": "Fitzpatrick17k（训练未见）",
+            "metric": "Mahalanobis AUROC",
+            "value": "0.405",
+            "baseline_delta": "低于0.5，原文未给ERM对照值",
+            "setup_note": "仅评测，不参与训练；双编码器；种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "MED-NODE（训练未见）",
+            "metric": "Mahalanobis AUROC",
+            "value": "0.288",
+            "baseline_delta": "低于0.5，原文未给ERM对照值",
+            "setup_note": "170张图像（70黑色素瘤/100痣）；仅评测；种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "SD-198（训练未见）",
+            "metric": "Mahalanobis AUROC",
+            "value": "0.376",
+            "baseline_delta": "低于0.5，原文未给ERM对照值",
+            "setup_note": "6,584张、198类；仅评测；种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "ISIC 2019 分布内测试集",
+            "metric": "平衡准确率（配对变化）",
+            "value": "-0.009（95% CI [-0.026, +0.006]）",
+            "baseline_delta": "与同骨干ERM相比几乎不变",
+            "setup_note": "5,067张测试图像；配对比较；种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "未见临床数据集",
+            "metric": "置信度>0.9的黑色素瘤→痣错误比例",
+            "value": "51–81%",
+            "baseline_delta": "相对ERM的13%上升",
+            "setup_note": "分母为高置信错误样本；OOD监控器接受其中几乎全部；种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "三个未见临床数据集（合并AUROC）",
+            "metric": "AUROC提升（对抗器类别混合设为目标域）",
+            "value": "+0.24–0.37",
+            "baseline_delta": "仅移除目标域缺失两类时变化≤0.022",
+            "setup_note": "消融对照；固定域泄漏的回归中效应仍存在；种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "EfficientNet-B3 与 DINOv2-S/14 两个骨干，均为双编码器结构；具体参数量原文未单列。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、卡数与耗时。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动；仅给出部分指标的95%置信区间。",
+        "verdict_label": "机制诊断有价值但证据面窄",
+        "verdict_reason": "最有说服力的是同一模型内OOD AUROC从0.825跌到0.381而分布内准确率几乎不变，说明常规检查确实会漏掉该失效；但证据仅来自一个源-目标对和两个骨干，且单编码器配置未达到不变性目标，泛化性尚未确立。",
+        "critique_points": [
+          "核心假设是“类别混合差异+held-out域泄漏接近随机”导致反转，但作者自己指出这两个条件不充分（CORAL同样泄漏却不反转，kernel MMD在手机图像上同样反转），且高斯玩具模型未能复现反转。因此机制解释仍停留在相关性层面，在类别比例更接近、域差异更小或目标域类别更多时是否仍反转缺乏证据；SCIN仅作OOD集、未做标签分析，也限制了跨病种泛化判断。",
+          "基线公平性方面，反转模型均为双编码器且平衡准确率比同骨干ERM低若干个百分点，作者称在匹配分布内准确率下比较，但未给出ERM的OOD AUROC对照值（仅手机图像给出0.825），三个未见数据集缺少ERM基线数字，无法判断反转幅度是否被准确率下降放大。此外种子数、GPU卡数与训练时长均未单列，95% CI只覆盖部分指标，多次尝试与最佳种子的口径不清，可能影响0.24–0.37这类消融增益的稳健性。",
+          "消融设计上，把对抗器类别混合设为目标域混合确实能移除反转，但仅移除目标域缺失两类几乎无变化（≤0.022），说明效应并非由“缺失类别”驱动，而更可能来自类别先验的整体重加权；然而重加权对抗损失后ID类平均AUROC仍低于0.5（附录E），提示该干预并未真正修复监控器。控制数据与基座后，仍缺少“同一骨干、同一数据、仅改变对抗器类别混合”的完整因子实验，难以独立识别真正的新意是标签偏移机制还是双编码器结构本身。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.4
+    },
+    {
+      "slug": "vlm-infra-2612-26372",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "在线上下文蒸馏：单次前向即学适配器",
+      "title_en": "Online Context Distillation: Learning from a Single Forward Pass",
+      "one_line_pain": "旧法需独立训练管线学上下文适配器，本文在服务推理的同一次前向中在线拟合LoRA，省去训练基础设施",
+      "metric_badges": [
+        {
+          "text": "81.6%准确率",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "约80 MiB显存",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": true,
+      "small_compute_note": "原文标注：LoRA",
+      "authors": [
+        "Jesper Derehag"
+      ],
+      "published_date": "2026-12-16",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2612.26372",
+      "url_pdf": "https://arxiv.org/pdf/2612.26372",
+      "url_arxiv_html": "https://arxiv.org/html/2612.26372",
+      "url_github": "https://github.com/midbrainai/online-context-distillation",
+      "url_hf": "https://huggingface.co/papers/2612.26372",
+      "arxiv_id": "2612.26372",
+      "doi": "",
+      "github_stars": 0,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Context distillation usually requires a separate training pipeline to learn some form of adapter that is then lifecycle-managed and applied to a serving model. We propose a method called online-context-distillation that simultaneously learns a LoRA adapter at the same time as serving inference in an online fashion. Initially we keep a document in-context, then as queries arrive we mask those (document) tokens in the attention computation and use the block-wise residual as the target for ridge regression. By using a fused kernel we are able to simultaneously perform inference with the document in-context but doing direct adapter updates, thus keeping the VRAM and compute to a minimum during the training phase. Thus, we learn the adapter using predominantly a single forward pass (something that would be performed anyway as part of normal inference serving), eliminating the need for a separate training infrastructure. Across 3 classification tasks using Mistral-7B, our method reaches 81.6% accuracy with 10% document-free passes, compared with 81.9% with the document in-context. During training, our fused kernel cost ~4% more compute than the pure inference pass on vLLM. But already after ~50 requests, the model is close to convergence and the document can be removed from in-context and purely be served as an adapter. After which point our method is 26.6%-46.9% cheaper than a statically KV-cached document, and 75.5%-90% cheaper under more realistic production cache-hit scenarios. This means that the training is breaking even already at 3 requests after the switch. Additionally, our LoRA adapter uses about 80 MiB VRAM, as compared to about 1 GiB KV-cache for a 8K token document. That's VRAM that can potentially be used for more KV-cache or larger models.",
+      "four_elements": {
+        "pain_point": "固定文档（示例、指令、文章）反复出现在每个请求前缀里，即使做了KV缓存，每个查询token和生成token仍要在每层attend到这段前缀，且前缀长期占显存；传统上下文蒸馏要另起训练管线收集样本、跑模型、再部署适配器，而服务端其实已经在这些请求上跑过带文档的前向，算力被重复花掉。",
+        "mechanism": "①在带文档的在线推理中，对文档token做注意力掩码并重新归一化剩余权重，得到“去掉文档后”的近似注意力输出；②把该掩码特征作为回归输入、把带文档与掩码输出的差作为目标，在每个注意力输出投影处构造特征-目标对；③用累积岭回归（保留充分统计量、在检查点求解）或直接更新低秩因子，为每个文档拟合一个LoRA适配器；④可选地对少量请求额外跑一次无文档前向（采样无文档pass）以获得更真实的特征；⑤用融合kernel把推理与适配器更新合并，训练开销接近纯推理；收敛后移除文档，仅以适配器服务。",
+        "experiments_summary": "摘要称在Mistral-7B上3个分类任务达到81.6%准确率（10%无文档pass），对照带文档在上下文的81.9%；融合kernel训练比vLLM纯推理多约4%算力；约50个请求后接近收敛；切换后比静态KV缓存文档便宜26.6%–46.9%，在更真实的生产缓存命中场景便宜75.5%–90%，切换后3个请求即回本；LoRA约80 MiB显存对比8K文档约1 GiB KV缓存。正文另报GSM8K上250请求配对流：累积岭使总GPU时间在Mistral降19.2%、Qwen降25.3%，切换后准确率分别从50.0%降到48.6%、从95.1%降到87.5%。种子数、卡数、训练时长原文未单列。",
+        "repro_and_reference": "有GitHub仓库与HF页面，方法依赖vLLM与自定义融合kernel，复现门槛主要在kernel实现与在线服务集成；单卡7B级模型即可跑通，算力门槛不高，但代码完整度与kernel是否开源需核对仓库。",
+        "experiment_rows": [
+          {
+            "benchmark": "3个分类任务（Mistral-7B）",
+            "metric": "准确率",
+            "value": "81.6%",
+            "baseline_delta": "-0.3个百分点（对照带文档在上下文81.9%）",
+            "setup_note": "10%无文档pass；分母为任务/样本口径原文未细列",
+            "verified": false,
+            "unverified_numbers": [
+              "0.3"
+            ]
+          },
+          {
+            "benchmark": "GSM8K（Mistral，250请求配对流）",
+            "metric": "累计GPU时间",
+            "value": "降低19.2%",
+            "baseline_delta": "",
+            "setup_note": "请求流混合新数学题与无关问题；切换后准确率50.0%→48.6%",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "GSM8K（Qwen，250请求配对流）",
+            "metric": "累计GPU时间",
+            "value": "降低25.3%",
+            "baseline_delta": "",
+            "setup_note": "切换后准确率95.1%→87.5%",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "训练开销（vLLM）",
+            "metric": "融合kernel相对纯推理算力",
+            "value": "约+4%",
+            "baseline_delta": "",
+            "setup_note": "单次前向口径",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "显存占用",
+            "metric": "每文档适配器 vs KV缓存",
+            "value": "约80 MiB vs 约1 GiB",
+            "baseline_delta": "",
+            "setup_note": "8K token文档",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "Mistral-7B（正文另涉及Qwen，具体规模未单列）",
+        "gpu_and_duration": "所给材料未单列具体卡型与耗时；仅给出相对算力开销（融合kernel约+4%）与GPU时间节省比例。",
+        "seeds_note": "所给材料未单列随机种子数与波动。",
+        "verdict_label": "机制新颖但证据偏薄",
+        "verdict_reason": "核心卖点（单次前向在线拟合、约4%额外算力、3请求回本）有明确测量，但准确率证据仅3个分类任务且Qwen上切换后掉7.6个百分点，泛化与公平性证据不足。",
+        "critique_points": [
+          "核心假设是“掩码注意力特征近似无文档特征”，但去掉文档会改变token位置与前面各层输出，正文也承认这一点；Qwen在GSM8K上切换后准确率从95.1%掉到87.5%，说明该近似在分布偏移或长文档下可能失效，而泛化证据仅限3个分类任务与GSM8K。",
+          "基线公平性存疑：对照是带文档在上下文与静态KV缓存，但未报告随机种子方差、卡数与调参预算；19.2%/25.3%的GPU时间节省依赖请求流构成与缓存命中假设，且“生产缓存命中场景”的75.5%–90%是投影而非实测，分母（请求数、token数）口径未完全交代。",
+          "消融需区分机制贡献与规模/数据效应：累积岭回归与直接更新低秩因子两种规则、掩码-only与采样无文档pass的对比，在控制基座与数据后能否独立识别“在线单次前向”这一新意，原文未给出完整消融表，需补做同基座同数据下的对照实验。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "gui-rl-2612-26255",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "subtopics": [
+        "gui-online-rl"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "JevAgent：把决策模型装进智能体系统",
+      "title_en": "JevAgent: Bringing Decision Models into Agent Systems",
+      "one_line_pain": "旧智能体靠长思维链逐词生成再选动作，延迟高；改成单次前向直接给候选动作打分，给出GUI-RL实测参照。",
+      "metric_badges": [
+        {
+          "text": "BALROG六游戏四冠",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "AndroidWorld任务成功率",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Tao Zhang",
+        "Ziqi Zhang",
+        "Zongyang Ma",
+        "Kang Rong",
+        "Yuxin Yang",
+        "Nian Liu",
+        "Bing Li",
+        "Chunfeng Yuan",
+        "Dongnuan Cai",
+        "Yifan Sun",
+        "Fengyun Rao",
+        "Jing Lyu",
+        "Weiming Hu"
+      ],
+      "published_date": "2026-12-16",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.26255",
+      "url_pdf": "https://arxiv.org/pdf/2612.26255",
+      "url_arxiv_html": "https://arxiv.org/html/2612.26255",
+      "url_github": "https://github.com/taoszhang/jevagent",
+      "url_hf": "https://huggingface.co/papers/2612.26255",
+      "arxiv_id": "2612.26255",
+      "doi": "",
+      "github_stars": 4,
+      "license_name": "",
+      "corroborating_sources": [
+        "Hugging Face Daily Papers"
+      ],
+      "abstract_en": "Existing agent systems typically make decisions in a System 2-like manner, relying on Large Language Models to generate a chain of thought before predicting the next action, and the latency of sequential token generation restricts their applicability to tasks that demand rapid responses. To investigate whether agents can respond quickly while performing long-horizon tasks effectively, we propose JevAgent, which for the first time introduces Jev to select the next action in an interactive environment through a single forward pass, emulating System 1 decision-making. We first build Jev by replacing the vocabulary prediction head of a pretrained Vision-Language Model with a linear decision head. Then the Jev model is fine-tuned on general vision-language understanding tasks to develop preliminary decision-making capabilities, and further trained on single step decisions from expert trajectories to adapt interactive tasks. Finally, reinforcement learning is applied using task-level rewards to improve long-horizon sequential action selection, with importance sampling over decision steps to reduce the computational cost of policy updates. Extensive experiments show that JevAgent ranks first in four of the six BALROG games, and also outperforms leading mobile GUI agents in step accuracy on AndroidControl and task success rate on AndroidWorld. These results highlight the potential of Jev-based agent systems for interactive tasks.",
+      "four_elements": {
+        "pain_point": "现有交互式智能体（游戏、手机GUI、网页导航）普遍让大语言模型先写一段思维链再输出动作，自回归逐词解码带来明显延迟，难以用于需要快速响应的场景；同时长程任务里每一步都要重新生成推理文本，成本随步数线性累积。",
+        "mechanism": "① 取预训练视觉语言模型，把词表预测头换成无偏置线性决策头，每行对应候选列表的一个位置，并用对应标签token的词表行初始化；② 去掉全注意力层的因果掩码（保留padding掩码），线性注意力层不变，取最后一个非padding位置的隐状态与决策头前N行做点积，softmax得到候选动作分布，一次前向完成选择；③ 两轮SFT：先用通用文本/视觉推理任务改写成候选选择题训练出Jev-Base，再用专家轨迹的单步决策样本适配具体交互任务得到JevAgent-SFT；④ 用环境交互的回合级奖励做RL，对决策步做重要性采样只对抽中的步反传梯度，降低长程策略更新成本；⑤ 外层harness负责构造决策请求、把选择映射为可执行动作并回填新观测。",
+        "experiments_summary": "摘要与正文片段称：BALROG六个游戏中四个排名第一，相对AutoMem与TAME在MiniHack高35.00、Crafter高23.64；AndroidControl步准确率比MobileRL-SFT高0.25，AndroidWorld任务成功率比MobileRL高2.56；Jev-Base在Decision Index v0.3的文本与视觉总分高于同数据条件下的Qwen3.8-27B-SFT及参考模型PPLX-v1.1。所给材料未单列随机种子数、训练卡数与耗时，也未说明这些差值对应的分母（任务数/轨迹数/尝试次数）与绝对百分点口径。（⚠️ 原文待核数字：8）",
+        "repro_and_reference": "代码仓库taoszhang/jevagent已公开，方法描述较完整（决策头替换、掩码修改、两轮SFT、重要性采样RL），复现路径清晰；但基座为27B级视觉语言模型，需多卡训练与大量环境交互采样，算力门槛不低，且BALROG/AndroidWorld的评测harness与专家轨迹数据是否完整放出需核实。",
+        "experiment_rows": [
+          {
+            "benchmark": "BALROG（MiniHack）",
+            "metric": "游戏得分",
+            "value": "原文未给出绝对值",
+            "baseline_delta": "较AutoMem/TAME高35.00",
+            "setup_note": "六游戏中的一项；分母与尝试次数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "BALROG（Crafter）",
+            "metric": "游戏得分",
+            "value": "原文未给出绝对值",
+            "baseline_delta": "较AutoMem/TAME高23.64",
+            "setup_note": "六游戏中的一项；分母与尝试次数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "AndroidControl",
+            "metric": "步准确率",
+            "value": "原文未给出绝对值",
+            "baseline_delta": "较MobileRL-SFT高0.25",
+            "setup_note": "单步决策口径；分母（步数/轨迹数）原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "AndroidWorld",
+            "metric": "任务成功率",
+            "value": "原文未给出绝对值",
+            "baseline_delta": "较MobileRL高2.56",
+            "setup_note": "长程任务口径；尝试次数与种子数原文未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Decision Index v0.3",
+            "metric": "文本与视觉总分",
+            "value": "原文未给出绝对值",
+            "baseline_delta": "高于同数据条件下的Qwen3.8-27B-SFT与PPLX-v1.1",
+            "setup_note": "Jev-Base中间阶段模型；具体分数与分母原文未单列",
+            "verified": false,
+            "unverified_numbers": [
+              "8"
+            ]
+          }
+        ],
+        "backbone_and_params": "基于Qwen3.8-27B修改架构（替换词表头为线性决策头），参数量约27B级；Jev-Base为中间阶段产物。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、卡数及耗时。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动范围。",
+        "verdict_label": "机制清晰但口径待补",
+        "verdict_reason": "把词表头换成线性决策头并配合重要性采样RL，是低成本实现System 1式单次前向决策的合理路径，且已在游戏与GUI两类基准上给出对照；但所给材料只给相对差值、未给绝对值、分母与种子波动，尚不足以判断增益幅度与稳定性。",
+        "critique_points": [
+          "核心假设是候选动作可枚举且单次前向足以覆盖长程依赖；一旦候选集变大、动作空间连续或观测分布偏离专家轨迹（如未见过的GUI界面、游戏新关卡），线性决策头的打分与去掉因果掩码后的注意力行为是否仍稳定，所给材料未提供分布外或扰动实验证据。",
+          "基线公平性存疑：对比对象AutoMem、TAME、MobileRL-SFT、MobileRL与GPT-6-Astra-Max的基座规模、训练数据与算力预算未在片段中对齐，且只报告相对增幅（35.00、23.64、0.25、2.56）而无绝对百分点、分母与种子方差，无法排除规模或调参差异带来的收益。",
+          "消融不足以独立识别新意：Jev-Base与Qwen3.8-27B-SFT的对比虽控制了数据条件，但未分离“线性决策头替换”“去因果掩码”“重要性采样RL”三者的各自贡献，也未说明重要性采样在步数分布不均时是否引入方差放大，需补充逐项消融与梯度偏差实测。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.0
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-deepseek-v4-1-flash-1214-and-open-weight",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek-V4.1-Flash-1214与开放权重格局",
+      "title_en": "DeepSeek-V4.1-Flash-1214 and Open-Weight Standing",
+      "one_line_takeaway": "展示模型自建推理引擎达836 tok/s，开放权重竞争态势值得关注。",
+      "url": "https://x.com/ZhihuFrontier/status/2133108254104559946",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-25782",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "杂乱操作现状：FetchBench++六范式SOTA审计",
+      "title_en": "Where Does Cluttered Manipulation Stand? A Six-Paradigm SOTA Audit on FetchBench++",
+      "one_line_takeaway": "对六类杂乱抓取范式做系统审计，工程价值尚可但偏评测整理。",
+      "url": "https://arxiv.org/abs/2612.25782",
+      "published_date": "2026-12-16",
+      "venue_or_source": "arXiv cs.RO",
+      "arxiv_id": "2612.25782"
+    },
+    {
+      "slug": "fold-vlm-infra-510gb-full-precision-deepseek-v4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "510GB full-precision DeepSeek-V4",
+      "title_en": "510GB full-precision DeepSeek-V4",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLM/comments/1ylyrem/510gb_fullprecision_deepseekv41flash1214_on_a/",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-26760",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "DuplexGUI：GUI智能体全双工交互基准",
+      "title_en": "DuplexGUI: Benchmarking Full-Duplex Interaction for GUI Agents",
+      "one_line_takeaway": "首个全双工GUI交互基准，填补动态意图与界面变化评测空白。",
+      "url": "https://arxiv.org/abs/2612.26760",
+      "published_date": "2026-12-16",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.26760"
+    },
+    {
+      "slug": "fold-gui-rl-while-playing-minecraft-skydive-waited-for-t",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "While playing Minecraft, Skydive waited for the user to go to sleep and…",
+      "title_en": "While playing Minecraft, Skydive waited for the user to go to sleep and then and then looked up ",
+      "one_line_takeaway": "属「可验证环境与轨迹合成 / GUI 攻防与控制安全」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/singularity/comments/1ylf9el/while_playing_minecraft_skydive_waited_for_the/",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-pushing-the-frontier-of-natural-conversat",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Gemini Live 1与Duplex 1推进自然对话",
+      "title_en": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "one_line_takeaway": "发布全双工自然对话模型，与GUI全双工交互方向相关但细节不足。",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-arena-api-and-agent-workspaces",
+      "section": "industry",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Arena API与智能体工作区",
+      "title_en": "Arena API and agent workspaces",
+      "one_line_takeaway": "统一模型API与智能体工作区上线，属产品动态，技术增量一般。",
+      "url": "https://x.com/arena/status/2133271793297404005",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-deepseek-v4",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "DeepSeek V4",
+      "title_en": "DeepSeek V4",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 90%）",
+      "url": "https://www.reddit.com/r/DeepSeek/comments/1ylexoa/deepseek_v41_flash_1214_a_speculative_522_on_the/",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-one-technical-claim-argued-that-deepseek",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "One technical claim argued that DeepSeek would more likely score around 41…",
+      "title_en": "One technical claim argued that DeepSeek would more likely score around 41 rather than 52 , beca",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-gemini-titanium-frontier-blue-red-team-cybersecurity/?ainews_item=86",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-23913",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in…",
+      "title_en": "Cosmos-Latent-Policy: Video Foundation Model is Action Policy Learner in Latent Space",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 88.1%, 99.1%）",
+      "url": "https://arxiv.org/abs/2612.23913",
+      "published_date": "2026-12-15",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.23913"
+    },
+    {
+      "slug": "fold-vlm-infra-gemini-decision-2-a-frontier-decision-mod",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Gemini Decision 2：前沿决策模型",
+      "title_en": "Gemini Decision 2: A frontier decision model",
+      "one_line_takeaway": "发布前沿决策模型，可能服务智能体决策，但信息过于简略。",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-25282",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in…",
+      "title_en": "RoVeRSI: Rolling-Verified Recursive Self-Improvement from Noisy Feedback in Batched Data Streams",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.25282",
+      "published_date": "2026-12-15",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.25282"
+    },
+    {
+      "slug": "fold-gui-rl-2611-09218",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance…",
+      "title_en": "BOXBOX: Recursive Harness Self-Improvement for Long-Running Performance Optimization",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2611.09218",
+      "published_date": "2026-12-14",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2611.09218"
+    },
+    {
+      "slug": "fold-vlm-infra-advancing-frontier-cyber-defense-with-gem",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Gemini Titanium推进前沿网络防御",
+      "title_en": "Advancing frontier cyber defense with Gemini Titanium",
+      "one_line_takeaway": "发布网络安全防御模型，与视觉或GUI智能体主线关联较弱。",
+      "url": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/",
+      "published_date": "2026-12-16",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-how-gemini-4-is-helping-scientists-accele",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Gemini 4如何帮助科学家加速研究",
+      "title_en": "How Gemini 4 is helping scientists accelerate their research",
+      "one_line_takeaway": "展示Gemini 4科研应用案例，属宣传性内容，技术增量有限。",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-global-post-election-report",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "OpenAI全球选举后报告",
+      "title_en": "Global post-election report",
+      "one_line_takeaway": "回顾ChatGPT在选举信息中的使用与防护，属例行公共报告。",
+      "url": "https://openai.com/index/global-post-election-report",
+      "published_date": "2026-12-17",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-lyria-4-evolving-music-generation-into-co",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Lyria 4：音乐生成走向协同创作",
+      "title_en": "Lyria 4: Evolving music generation into co-production",
+      "one_line_takeaway": "音乐生成模型版本更新，与计算机视觉及GUI智能体无关。",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/",
+      "published_date": "2026-12-15",
+      "venue_or_source": "Google DeepMind",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-perfectted-is-making-ai-everyone-s-advant",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "PerfectTed：让AI成为每个人的优势",
+      "title_en": "PerfectTed is making AI everyone’s advantage",
+      "one_line_takeaway": "抹茶品牌使用ChatGPT与API的客户案例，营销性质，价值很低。",
+      "url": "https://openai.com/business/customer-stories/perfectted",
+      "published_date": "2026-12-17",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-perplexity-hydra-1-flash-and-guardian-1-d",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Perplexity Hydra 1 Flash与Guardian 1 Decider",
+      "title_en": "Perplexity Hydra 1 Flash and Guardian 1 Decider",
+      "one_line_takeaway": "开源异步多智能体RL研究模型与轻量安全决策模型，值得关注。",
+      "url": "https://x.com/perplexity_ai/status/2133248476440117552",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-sdk-typescript-release-v0-1-57",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen SDK TypeScript发布v0.1.57",
+      "title_en": "SDK TypeScript Release v0.1.57",
+      "one_line_takeaway": "仅捆绑CLI版本号的SDK例行发布，无实质技术内容。",
+      "url": "https://github.com/QwenLM/qwen-code/releases/tag/sdk-typescript-v0.1.57",
+      "published_date": "2026-12-17",
+      "venue_or_source": "阿里通义 Qwen",
+      "arxiv_id": ""
+    }
+  ]
+}

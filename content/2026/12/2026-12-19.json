@@ -1,0 +1,621 @@
+{
+  "date": "2026-12-19",
+  "weekday_zh": "周六",
+  "generated_at_cst": "2026-12-19 09:21:05 CST",
+  "global_trend_summary": [
+    "今日共从增量候选池中精选 3 条高信噪比动态（GUI-RL 论文 0 篇、OSSL/OOD 论文 1 篇、开源与业界前沿 2 条），另折叠泛相关速览 20 条。",
+    "核心看点聚焦：[VLM/RL底座] Mistral 5 Nano 预览版…；[VLM/RL底座] 专家评审的测井解释基准与领域专用大模型。"
+  ],
+  "highlights_top3": [
+    "• [VLM/RL底座] mistral：Mistral 5 Nano 预览版：95.2B 总参、6.7B 激活的 MoE 小激活模型（Intelligence Index 35.7）",
+    "• [VLM/RL底座] Mohamed Bin Zayed University of Artificial Intelligence：专家评审的测井解释基准与领域专用大模型（Overall 0–100）",
+    "• [OSSL/OOD] Mosaic：用块级表征增强ViT的分布外检测（FPR95）"
+  ],
+  "special_conference_banner": {
+    "slug": "iclr-2027",
+    "name": "ICLR 2027",
+    "ccf_grade": "A（七版新升）",
+    "headline": "🎯 ICLR 2027 放榜特刊窗口已开启（CCF A（七版新升））：点击查看双课题录用筛选与赛道统计",
+    "url": "conferences/iclr-2027.html"
+  },
+  "source_health_alerts": [],
+  "llm_channel_used": "deepseek-backup",
+  "run_mode": "live",
+  "provenance": {
+    "run_mode": "live",
+    "distiller": "deepseek-backup",
+    "source_origin": "live_web"
+  },
+  "featured_items": [
+    {
+      "slug": "vlm-infra-nemochonk-activity-300-the-image-shows-the-git",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "inference-engine",
+        "multimodal-base"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "mistral",
+        "Latent Space"
+      ],
+      "title_zh": "Mistral 5 Nano 预览版：95.2B 总参、6.7B 激活的 MoE 小激活模型",
+      "title_en": "NEMOCHONK!! (Activity: 300): The image shows the GitHub repo mistral/Mistral5-NemoChonk-Preview ",
+      "one_line_pain": "小激活 MoE 模型常被质疑“参数少但实际不省”，该仓库用 95.2B/6.7B 的稀疏模型对标同类稀疏竞品，检验小激。",
+      "metric_badges": [
+        {
+          "text": "Intelligence Index 35.7",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "Terminal-Bench 4.1 32.8",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Latent Space [AINews]"
+      ],
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "url_primary": "https://www.reddit.com/r/LocalLLM/comments/1yn868g/nemochonk/",
+      "url_pdf": "",
+      "url_arxiv_html": "",
+      "url_github": "https://github.com/mistral/mistral5-nemochonk-preview",
+      "url_hf": "",
+      "arxiv_id": "",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "NEMOCHONK!! (Activity: 300): The image shows the GitHub repo mistral/Mistral5-NemoChonk-Preview , with a meme-like repeated commit/message label “NEMOCHONK!!” but a technically relevant file tree including .agents/skills , .claude/skills , .github , assets , and benchmarks . In comments, users cite benchmark results for Mistral 5 Nano Preview (Max) as a 95.2B total / 6.7B active-parameter MoE model scoring 35.7 on an “Intelligence Index,” ahead of listed comparators like Inkling 2 Small, Qwen4 35B A3B, and Qwen3.8-Flash-Next on several automation/terminal/code benchmarks. Commenters are cautiously optimistic, calling it strong for a “small” active-parameter model and potentially attractive for consumer hardware if KV-cache cost and quantization behavior are good. Some expect upcoming Qwen releases or third-party fine-tunes, e.g. “Mistral 5 Nano Unbound,” to determine whether it remains competitive. \n A commenter shared benchmark comparisons showing Mistral 5 Nano Preview (Max) at 95.2B total / 6.7B active parameters outperforming several sparse competitors on the overall Intelligence Index : 35.7 vs Inkling 2 Small   30.7 , Qwen4 35B A3B   24.7 , and Qwen3.8-Flash-Next   28.2 . It was especially strong on AutomationBench-AA ( 70.2 ), Terminal-Bench 4.1 ( 32.8 ), Terminal-Bench-Science ( 18.1 ), and CritPt v2 Hard ( 40.0 ), though it lagged Inkling on AA-Omniscience Accuracy and HLE-Diamond .",
+      "four_elements": {
+        "pain_point": "社区对“小激活参数 MoE”的常见疑虑是：总参数很大、激活参数很小，但 KV-cache 与量化后的实际部署成本未必低，且小激活模型在长程终端/自动化任务上容易掉点。该仓库被讨论的正是这类模型能否在消费级硬件上真正可用，以及相对同量级稀疏竞品是否仍有优势。",
+        "mechanism": "材料只给出仓库文件树（.agents/skills、.claude/skills、.github、assets、benchmarks）与社区转述的评测数字，未提供模型架构、路由策略、训练配方或评测脚本细节。可确认的机制信息仅为：MoE 结构，总参数 95.2B、每 token 激活 6.7B；其余机制原文未单列，无法从所给片段还原。",
+        "experiments_summary": "所给材料中的数字均来自评论区转述，非论文正文：Mistral 5 Nano Preview (Max) 在 Intelligence Index 上为 35.7，对照 Inkling 2 Small 30.7、Qwen4 35B A3B 24.7、Qwen3.8-Flash-Next 28.2；AutomationBench-AA 70.2、Terminal-Bench 4.1 32.8、Terminal-Bench-Science 18.1、CritPt v2 Hard 40.0；在 AA-Omniscience Accuracy 与 HLE-Diamond 上落后于 Inkling。模型规模、卡数、种子数、评测分母（任务数/轨迹数/多次尝试）原文未单列。",
+        "repro_and_reference": "仓库公开但材料未显示权重、评测脚本或训练细节；复现门槛取决于是否放出权重与 benchmark 运行配置。95.2B 总参即使只激活 6.7B，全精度权重仍需约 190GB 量级存储，消费级部署必须依赖量化，而量化后行为材料未给出。",
+        "experiment_rows": [
+          {
+            "benchmark": "Intelligence Index",
+            "metric": "综合指数",
+            "value": "35.7",
+            "baseline_delta": "较 Inkling 2 Small 30.7 高 5.0；较 Qwen4 35B A3B 24.7 高 11.0；较 Qwen3.8-Flash-Next 28.2 高 7.5",
+            "setup_note": "评论区转述，评测分母与尝试次数未说明",
+            "verified": false,
+            "unverified_numbers": [
+              "5.0",
+              "11.0",
+              "7.5"
+            ]
+          },
+          {
+            "benchmark": "AutomationBench-AA",
+            "metric": "得分",
+            "value": "70.2",
+            "baseline_delta": "",
+            "setup_note": "评论区转述，任务数与预算未说明",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Terminal-Bench 4.1",
+            "metric": "得分",
+            "value": "32.8",
+            "baseline_delta": "",
+            "setup_note": "评论区转述，轨迹数与尝试次数未说明",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "Terminal-Bench-Science",
+            "metric": "得分",
+            "value": "18.1",
+            "baseline_delta": "",
+            "setup_note": "评论区转述，分母未说明",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "CritPt v2 Hard",
+            "metric": "得分",
+            "value": "40.0",
+            "baseline_delta": "",
+            "setup_note": "评论区转述，分母未说明",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "MoE，总参数 95.2B，激活参数 6.7B（据评论区转述）；基座与训练数据原文未单列。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用卡型、卡数与耗时。",
+        "seeds_note": "所给材料未单列随机种子数及波动。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "所有数字均来自评论区转述而非论文正文，缺少评测分母、种子、算力与基线配置，无法判断 35.7 的领先是机制贡献还是评测口径差异。",
+        "critique_points": [
+          "核心主张“小激活 MoE 在自动化/终端任务上有竞争力”依赖长程多步任务，但材料未给出任务长度、工具调用次数或分布外扰动下的表现；在 AA-Omniscience 与 HLE-Diamond 上已落后于 Inkling，说明优势可能局限于特定任务族，泛化证据不足。",
+          "基线公平性无法核查：对照的 Inkling 2 Small、Qwen4 35B A3B、Qwen3.8-Flash-Next 的总参/激活参数量级不同，且未说明是否同预算调参、是否使用相同推理配置（如 Max 模式、思考预算）；Intelligence Index 的分母与多次尝试口径未给出，均值与最佳种子的差异可能改变排序。",
+          "缺少消融与受控对比：材料未提供控制数据与基座后的消融，无法区分 6.7B 激活带来的收益与 95.2B 总参数容量、训练数据规模或推理时算力扩张的贡献；需用同基座、同数据、同 token 预算的稠密对照与不同激活参数档位来独立识别机制新意。"
+        ],
+        "evidence_boundary": "仅基于原文摘要与元数据研判，正文消融与附录算力细节待核原文"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 7.4
+    },
+    {
+      "slug": "vlm-infra-2612-29327",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "subtopics": [
+        "rl-framework"
+      ],
+      "lab_tags": [],
+      "institution_tags": [
+        "Mohamed Bin Zayed University of Artificial Intelligence"
+      ],
+      "title_zh": "专家评审的测井解释基准与领域专用大模型",
+      "title_en": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+      "one_line_pain": "测井解释需在百万token级多变量深度曲线中定位薄层并做多步数值推理，旧评测只考知识题、无区间级长文本对照",
+      "metric_badges": [
+        {
+          "text": "Overall 0–100",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "1,075 QA对",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "code_only",
+      "openness_label": "仅代码开源",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Sambal Shikhar",
+        "Lee Ming Xiang",
+        "Zhaksylyk Kabashev",
+        "Jean Lahoud",
+        "Sandesh Bharadwaj",
+        "Sunil Kumar Sahu",
+        "Onkar Pandit",
+        "Martin Takáč",
+        "Rao Muhammad Anwer",
+        "Federico Castanedo",
+        "Hisham Cholakkal"
+      ],
+      "published_date": "2026-12-17",
+      "venue_or_source": "HF Daily Papers",
+      "url_primary": "https://arxiv.org/abs/2612.29327",
+      "url_pdf": "https://arxiv.org/pdf/2612.29327",
+      "url_arxiv_html": "https://arxiv.org/html/2612.29327",
+      "url_github": "https://github.com/sambalshikhar/wellllogbench",
+      "url_hf": "https://huggingface.co/papers/2612.29327",
+      "arxiv_id": "2612.29327",
+      "doi": "",
+      "github_stars": 0,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Well-log interpretation requires reasoning over long, multivariate, depth-indexed measurements. The oil and gas industry relies on it to identify hydrocarbon-bearing zones, estimate reserves, and plan well completions. Although large language models (LLMs) could accelerate this process, how well they handle it is largely unknown. We introduce WellLogBench, the first expert-reviewed benchmark for this task, built with over 1,000 hours of expert review: 1,075 validated QA pairs across six petrophysical categories and three reasoning levels, from single-formation interpretation to cross-formation and multi-well synthesis. To make raw LAS logs usable by LLMs, we develop Petrophys, a Python petrophysics library that turns million-token depth-indexed logs into compact, lithology-aware structured contexts with reproducible calculations; Dynamic Feature Selection (DFS) then cuts the context supplied to the model by up to 70%. We also present WellLog-LLM, a domain-specialized model family built on three open backbones: K2-Horizon-3.7B, K2-Horizon-7B, and Qwen3.5-27B. Each backbone is post-trained with DPO and GRPO, then refined through inference-time Group Relative Context Optimization (GRCO). On the full benchmark, GPT-5.6 Luna (high) leads with an Overall score of 71.4. WellLog-LLM-27B reaches 66.9, on par with one of the strongest open-weight models, the 763B DeepSeek V4.1 Flash, with 28x fewer parameters, and WellLog-LLM-7B comes within one point of it with 109x fewer. Both surpass the 1T-parameter Kimi-K2.6 and are on par with or better than the closed-source Gemini 2.5 Pro, and WellLog-LLM-3.7B is on par with Kimi-K2.6. Post-training raises the Overall score of every backbone by 9 to 11 points. Project page: https://welllogbench.com/ Petrophys: https://welllogbench.com/petrophys/ Hugging Face: https://huggingface.co/datasets/EnergyAI-MBZUAI/WellLogBench",
+      "four_elements": {
+        "pain_point": "油气行业靠测井曲线判断含烃层、估算储量、设计完井，但一条LAS文件可含30多条相互依赖的曲线、原始文本超200万token，而决定答案的层段可能只有几米厚。现有LLM测井工作要么只做岩性分类、要么调用工具，石油地学基准又多是知识考试题，没有针对长文本、区间级、跨井解释的专家参考答案评测，因此模型到底能不能可靠读测井基本未知。",
+        "mechanism": "①Petrophys库把原始LAS做质控、岩石物理派生量计算、分段和规则标记，转成紧凑的岩性感知结构化上下文，替代百万token原始文本；②Dynamic Feature Selection按问题动态裁剪送入模型的上下文，摘要称最多减少70%；③跨层/多井问题用层次化分解；④评测端用双裁判LLM-as-a-Judge：主裁判不看长日志、比对参考答案打12个子指标，数值裁判读日志上下文专评Numerical Accuracy，13个子指标归为RA、Trust、Style、RQ四组，组内等权平均后归一到0–100再合成Overall；⑤WellLog-LLM在三个开源基座上做DPO→GRPO后训练，再用推理时的Group Relative Context Optimization（GRCO）精修。",
+        "experiments_summary": "摘要给出全基准Overall：GPT-5.6 Luna(high) 71.4居首；WellLog-LLM-27B 66.9，与763B DeepSeek V4.1 Flash持平（参数少28倍）；WellLog-LLM-7B差约1分（参数少109倍）；两者超过1T的Kimi-K2.6，与Gemini 2.5 Pro持平或更好；3.7B与Kimi-K2.6持平。后训练使每个基座Overall提升9–11分。基准为1,075 QA对、40口公开井、3个盆地、6类岩石物理、3个推理层级，60/40分公开与私有榜。所给片段未单列种子数、方差、训练卡数与耗时，也未给出各基座后训练前后的逐项分数。",
+        "repro_and_reference": "代码与数据已公开（GitHub sambalshikhar/wellllogbench、HF数据集EnergyAI-MBZUAI/WellLogBench、Petrophys库与项目页），基准与库复现门槛低；但WellLog-LLM的DPO/GRPO/GRCO训练配方、超参、裁判模型与提示词细节在所给片段中未完整呈现，27B级后训练算力门槛不低，且私有榜40%数据不可见，完整复现需自行重建。",
+        "experiment_rows": [
+          {
+            "benchmark": "WellLogBench（全基准）",
+            "metric": "Overall（0–100）",
+            "value": "GPT-5.6 Luna(high) 71.4",
+            "baseline_delta": "",
+            "setup_note": "1,075 QA对，双LLM裁判，13子指标四组等权合成；种子与方差未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "WellLogBench（全基准）",
+            "metric": "Overall（0–100）",
+            "value": "WellLog-LLM-27B 66.9",
+            "baseline_delta": "与763B DeepSeek V4.1 Flash持平，参数少28倍",
+            "setup_note": "Qwen3.5-27B基座，DPO→GRPO→GRCO；种子与方差未单列",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "WellLogBench（全基准）",
+            "metric": "Overall（0–100）",
+            "value": "WellLog-LLM-7B 约65.9（摘要称差约1分）",
+            "baseline_delta": "与DeepSeek V4.1 Flash差约1分，参数少109倍",
+            "setup_note": "K2-Horizon-7B基座；原文未给精确小数",
+            "verified": false,
+            "unverified_numbers": [
+              "65.9"
+            ]
+          },
+          {
+            "benchmark": "WellLogBench（全基准）",
+            "metric": "Overall提升",
+            "value": "各基座+9至+11分",
+            "baseline_delta": "后训练前后对比",
+            "setup_note": "三个基座分别统计，未单列逐项分数",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "K2-Horizon-3.7B、K2-Horizon-7B、Qwen3.5-27B三个开源基座；对照模型含763B DeepSeek V4.1 Flash、1T Kimi-K2.6、GPT-5.6 Luna(high)、Gemini 2.5 Pro。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、卡数与耗时。",
+        "seeds_note": "所给材料未单列随机种子数及多次运行的波动。",
+        "verdict_label": "证据有待复核",
+        "verdict_reason": "1,075条经千小时专家审核的区间级QA与双裁判协议填补了测井长文本评测空白，27B模型以28倍参数差追平763B模型是可信的规模效率证据；但9–11分的后训练增益中，DFS上下文裁剪、GRCO推理时优化与DPO/GRPO各自贡献未被拆开，且全部结论依赖LLM裁判。",
+        "critique_points": [
+          "核心假设是Petrophys结构化上下文加DFS裁剪能保留决定答案的薄层证据，但摘要称最多削减70%上下文；若关键层段恰是被规则标记为低质量或缺失曲线的区间，或遇到训练井未覆盖的岩性/盆地，裁剪可能直接删掉证据，而所给片段未见按推理层级、按曲线缺失率分层的消融或跨盆地泛化结果。",
+          "评测完全依赖LLM-as-a-Judge：主裁判不看日志、数值裁判看日志，二者分工可能让数值错误与叙述质量脱钩；摘要称与盲评专家和替代裁判做过验证，但所给片段未给一致性数值、裁判间方差或多次运行波动，9–11分的后训练增益是否超出裁判噪声无法判断；同时对照模型（GPT-5.6 Luna high、Gemini 2.5 Pro）的推理预算与提示设置未说明，算力口径可能不对等。",
+          "控制基座与数据后，新意归属不清：DPO、GRPO、GRCO三段后训练与DFS、层次化分解同时引入，摘要只给合并后的+9至+11分，未给仅DPO、仅GRPO、仅GRCO或仅DFS的逐项消融，因此无法判断提升来自领域数据微调还是推理时上下文优化，也无法区分规模扩张与机制贡献。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.2
+    },
+    {
+      "slug": "ossl-ood-2612-29092",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "subtopics": [
+        "ossl-ood-core"
+      ],
+      "lab_tags": [],
+      "institution_tags": [],
+      "title_zh": "Mosaic：用块级表征增强ViT的分布外检测",
+      "title_en": "Mosaic: Improving Out-of-Distribution Detection in Vision Transformers with Patch Representations",
+      "one_line_pain": "旧检测器只看倒数第二层全局特征，漏掉块级异常；Mosaic把块特征池化成图像描述子并与全局马氏距离无权重相加",
+      "metric_badges": [
+        {
+          "text": "FPR95",
+          "verified": true,
+          "unverified_numbers": []
+        },
+        {
+          "text": "50个ViT检查点",
+          "verified": true,
+          "unverified_numbers": []
+        }
+      ],
+      "openness": "paper_only",
+      "openness_label": "仅论文",
+      "small_compute_friendly": false,
+      "small_compute_note": "4–8卡未显式单列",
+      "authors": [
+        "Md Tawheedul Islam Bhuian",
+        "Md Farhan Sadiq",
+        "Rahim Hossain",
+        "Kyoung-Don Kang"
+      ],
+      "published_date": "2026-12-17",
+      "venue_or_source": "arXiv cs.CV",
+      "url_primary": "https://arxiv.org/abs/2612.29092",
+      "url_pdf": "https://arxiv.org/pdf/2612.29092",
+      "url_arxiv_html": "https://arxiv.org/html/2612.29092",
+      "url_github": "",
+      "url_hf": "",
+      "arxiv_id": "2612.29092",
+      "doi": "",
+      "github_stars": null,
+      "license_name": "",
+      "corroborating_sources": [],
+      "abstract_en": "Out-of-distribution (OOD) detection is critical for reliable deployment of vision models in safety-sensitive applications. Existing post-hoc OOD detectors primarily rely on global representations from the penultimate layer, potentially missing distributional information retained in patch tokens. We first examine this gap using class-conditional Mahalanobis distances and find that global and patch representations detect partly different OOD samples at matched in-distribution acceptance. Motivated by this, we introduce Mosaic, a post-hoc OOD detector that aggregates patch-token representations into an image descriptor, models its class-conditional geometry separately, and combines Mahalanobis distances computed in global and patch feature spaces, without modifying the pretrained backbone. Extensive experiments across vision transformer architectures and pretraining objectives show that Mosaic consistently improves OOD detection, reducing average FPR95 by 4.84-4.86 percentage points over the global-feature baseline under class-balanced and long-tailed calibration, respectively.",
+      "four_elements": {
+        "pain_point": "部署视觉模型时，OOD输入常被高置信度误判为ID。现有事后检测器（马氏距离、马氏++）只用倒数第二层的全局图像向量，而ViT的块token里保留了空间局部信息；一个OOD样本在全局空间可能贴近某个ID类，但其块特征分布明显异常，全局分支看不到。原文用类条件马氏距离在匹配ID接受率（95%）下对比，发现全局与池化块分支各自能检出对方漏掉的NINCO样本，说明两者互补而非替代。",
+        "mechanism": "① 取倒数第二层经LayerNorm的块token（排除cls和前缀token），对每个特征通道在所有块上做max pooling，得到与空间位置解耦的紧凑块描述子；max pooling保证只在少数块出现的强响应不被平均稀释。② 全局向量与块描述子分别做L2归一化，各自按ID类估计类均值，并拟合跨类共享的协方差，用Ledoit–Wolf收缩保证病态/秩亏时协方差可逆且不引入额外超参。③ 测试时分别计算到最近ID类的负最小平方马氏距离作为ID置信度，两分支各自独立选最近类，分数直接无权重相加；不改动预训练骨干，也不需要OOD校准样本或学习融合权重。",
+        "experiments_summary": "原文称在50个ViT检查点上实验，覆盖多种ViT架构与预训练目标，在五个OOD数据集上取均值：相对全局马氏++基线，类均衡校准下平均FPR95降低4.84个百分点，长尾校准下降低4.86个百分点。摘要与正文片段未单列各数据集逐项数值、模型规模、卡数、种子数及训练/推理耗时；正文提到Table 2与Table 10显示该组合可提升多种距离型检测器，但具体数值在所给材料中不可见。",
+        "repro_and_reference": "方法为纯事后检测：只需预训练ViT检查点、ID校准集和OOD测试集，无需训练或微调骨干，算力门槛主要是前向推理与协方差估计（Ledoit–Wolf收缩为解析解，无额外超参），复现成本低。但所给材料未提供代码仓库链接，且缺少逐数据集结果表与超参细节（如校准集规模、协方差估计样本数），完整复现需自行确认这些设置。",
+        "experiment_rows": [
+          {
+            "benchmark": "五个OOD数据集均值（类均衡校准）",
+            "metric": "FPR95",
+            "value": "原文未单列绝对值",
+            "baseline_delta": "相对全局马氏++降低4.84个百分点",
+            "setup_note": "50个ViT检查点，事后检测，无骨干更新；分母为OOD样本，阈值按ID接受率设定",
+            "verified": true,
+            "unverified_numbers": []
+          },
+          {
+            "benchmark": "五个OOD数据集均值（长尾校准）",
+            "metric": "FPR95",
+            "value": "原文未单列绝对值",
+            "baseline_delta": "相对全局马氏++降低4.86个百分点",
+            "setup_note": "同上，校准集类别分布为长尾",
+            "verified": true,
+            "unverified_numbers": []
+          }
+        ],
+        "backbone_and_params": "原文未单列具体基座型号与参数量，仅说明覆盖多种ViT架构（如ViT、DeiT、SwinT、BEiT等）与预训练目标，共50个检查点。",
+        "gpu_and_duration": "所给材料未单列训练与推理所用GPU型号、数量及耗时；方法本身不涉及骨干训练。",
+        "seeds_note": "所给材料未单列随机种子数及波动；方法为确定性后处理，主要随机性来自校准集采样与协方差估计。",
+        "verdict_label": "机制简单但证据待补",
+        "verdict_reason": "互补性论证（匹配ID接受率下两分支互检对方漏检样本）与50个检查点上的稳定FPR95降幅是主要说服力；但所给材料缺少逐数据集数值、种子方差与算力/校准集规模细节，尚不足以判断增益是否稳健。",
+        "critique_points": [
+          "核心假设是块级max-pooled描述子的类条件几何在分布变化下仍与全局互补。若OOD样本的异常只体现在块间空间关系而非单通道极值（例如纹理局部合理但全局结构错位），max pooling会丢弃位置信息而失效；原文的互补性证据主要来自NINCO与五个数据集，对更细粒度或近ID的OOD（如语义近邻、对抗扰动）泛化证据在所给材料中未展示。",
+          "基线公平性方面，对比对象是全局马氏++，但未说明是否对块分支单独调过协方差收缩强度、校准集大小是否与全局分支一致，也未报告多种子方差；4.84/4.86个百分点的均值降幅在缺少逐数据集数值和波动范围时，无法排除个别数据集主导或校准集采样带来的差异。",
+          "消融上，Mosaic把max pooling、L2归一化、Ledoit–Wolf收缩与无权重分数相加打包在一起，所给材料未给出逐项消融（如换成平均池化、学习融合权重、仅块分支）来独立识别真正的新意；若仅块分支单独就接近组合效果，则“互补融合”的贡献会被高估。"
+        ],
+        "evidence_boundary": "已结合 arXiv HTML 正文片段与摘要研判"
+      },
+      "conference_slug": "",
+      "conference_track_tier": "",
+      "relative_score": 6.0
+    }
+  ],
+  "folded_items": [
+    {
+      "slug": "fold-vlm-infra-a-more-detailed-tradeoff-comparison-claim",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "A more detailed tradeoff comparison claims NemoChonk-Flash has fewer…",
+      "title_en": "A more detailed tradeoff comparison claims NemoChonk-Flash has fewer hallucinations and stronger",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-claude-conjectures/?ainews_item=60",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-2612-26425",
+      "section": "papers",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy…",
+      "title_en": "Correlation Is Not Agreement: Rethinking World Models as Robot Policy Evaluators",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 97.1%, 46%）",
+      "url": "https://arxiv.org/abs/2612.26425",
+      "published_date": "2026-12-16",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.26425"
+    },
+    {
+      "slug": "fold-gui-rl-2612-28647",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "组相对自验证策略优化：无标注GUI定位",
+      "title_en": "Group-Relative Self-Verified Policy Optimization for Label-Free GUI Grounding",
+      "one_line_takeaway": "针对组内奖励同质化失效，提出组相对自验证策略优化，缓解GUI定位无标注奖励稀疏问题。",
+      "url": "https://arxiv.org/abs/2612.28647",
+      "published_date": "2026-12-17",
+      "venue_or_source": "arXiv cs.AI",
+      "arxiv_id": "2612.28647"
+    },
+    {
+      "slug": "fold-vlm-infra-berriai-litellm-the-fastest-litest-ai-gat",
+      "section": "opensource",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "BerriAI/litellm: The fastest, litest AI Gateway. Rust core with Python SDK.…",
+      "title_en": "BerriAI/litellm: The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI ",
+      "one_line_takeaway": "属「推理引擎与系统优化 / 多模态基座与业界前沿」方向的边际/常规增量动态（来源：GitHub Trending）",
+      "url": "https://github.com/BerriAI/litellm",
+      "published_date": "2026-12-19",
+      "venue_or_source": "GitHub Trending",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-gui-rl-2612-29072",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "PEAR-Go: Learning to Use Robots Efficiently",
+      "title_en": "PEAR-Go: Learning to Use Robots Efficiently",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 80%, 78%）",
+      "url": "https://arxiv.org/abs/2612.29072",
+      "published_date": "2026-12-17",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.29072"
+    },
+    {
+      "slug": "fold-gui-rl-2612-22854",
+      "section": "papers",
+      "track": "gui-rl",
+      "track_label": "GUI-RL",
+      "title_zh": "Can Text-LLMs Directly Read and Write Audio? A Cross-Domain Auditory…",
+      "title_en": "Can Text-LLMs Directly Read and Write Audio? A Cross-Domain Auditory Check-up for Frontier Models",
+      "one_line_takeaway": "属「可验证环境与轨迹合成」方向的边际/常规增量动态（来源：HF Daily Papers）",
+      "url": "https://arxiv.org/abs/2612.22854",
+      "published_date": "2026-12-14",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.22854"
+    },
+    {
+      "slug": "fold-vlm-infra-several-users-focused-on-deployment-feasi",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Several users focused on deployment feasibility: despite being 95",
+      "title_en": "Several users focused on deployment feasibility: despite being 95",
+      "one_line_takeaway": "属「推理引擎与系统优化 / 多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-claude-conjectures/?ainews_item=62",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-how-we-built-intelligent-ui-in-chatgpt",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "ChatGPT智能UI的构建方式",
+      "title_en": "How we built Intelligent UI in ChatGPT",
+      "one_line_takeaway": "介绍响应格式、服务端编译器与客户端运行时，对GUI渲染基础设施有参考价值。",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui",
+      "published_date": "2026-12-18",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-model-efficiency-tokenization-and-robotic",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Model Efficiency, Tokenization, and Robotics",
+      "title_en": "Model Efficiency, Tokenization, and Robotics",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 40%）",
+      "url": "https://x.com/AkshatS07/status/2133635187804418415",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-one-benchmark-related-comparison-claimed",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "One benchmark-related comparison claimed the model used substantially fewer…",
+      "title_en": "One benchmark-related comparison claimed the model used substantially fewer reasoning tokens tha",
+      "one_line_takeaway": "属「RL 训练与并发调度框架」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-claude-conjectures/?ainews_item=66",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-introducing-gpt-live-1-2-with-full-duplex",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "GPT-Live-1.2：全双工视频发布",
+      "title_en": "Introducing GPT-Live-1.2 with full-duplex video",
+      "one_line_takeaway": "支持实时看听说的全双工视频交互，属产品能力发布，技术细节披露有限。",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2",
+      "published_date": "2026-12-18",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-from-better-models-to-faster-inference-wi",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "与Etched合作：从更好模型到更快推理",
+      "title_en": "From better models to faster inference with Etched",
+      "one_line_takeaway": "在Etched芯片上优化Kimi-K3内核达97%性能上限，属推理加速工程案例。",
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "published_date": "2026-12-18",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-staying-in-the-loop-measuring-human-overs",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "保持人在回路：测量智能体介导AI研究的人类监督",
+      "title_en": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "one_line_takeaway": "测量Codex实验设计中的人类监督程度，属AI治理评估，与VLM基础设施主线偏离。",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "published_date": "2026-12-18",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-qodo-reviews-code-1-5x-as-fast-with-50-fe",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qodo代码评审提速1.5倍、token减少50%",
+      "title_en": "Qodo reviews code 1.5x as fast with 50% fewer tokens",
+      "one_line_takeaway": "客户案例宣称代码评审提速与省token，属产品宣传，缺乏可复现技术细节。",
+      "url": "https://openai.com/business/customer-stories/qodo",
+      "published_date": "2026-12-18",
+      "venue_or_source": "OpenAI",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-ossl-ood-2612-29132",
+      "section": "papers",
+      "track": "ossl-ood",
+      "track_label": "OSSL/OOD",
+      "title_zh": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+      "title_en": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
+      "one_line_takeaway": "属「开放词表与码本对齐」方向的边际/常规增量动态（来源：HF Daily Papers，原文报告 28.47%, 42.87%）",
+      "url": "https://arxiv.org/abs/2612.29132",
+      "published_date": "2026-12-17",
+      "venue_or_source": "HF Daily Papers",
+      "arxiv_id": "2612.29132"
+    },
+    {
+      "slug": "fold-vlm-infra-qwen4-35b-has-made-me-lose-interest-in-qw",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Qwen4 35B has made me lose interest in Qwen4 27B (Activity: 1160)…",
+      "title_en": "Qwen4 35B has made me lose interest in Qwen4 27B (Activity: 1160): The post claims Qwen4-35B-A3B",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ymlhbx/qwen4_35b_has_made_me_lose_interest_in_qwen4_27b/",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-cool-combo-qwen4-35b-kiwix-wikipedia-acti",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Cool combo: Qwen4 35b + Kiwix/Wikipedia (Activity: 513)…",
+      "title_en": "Cool combo: Qwen4 35b + Kiwix/Wikipedia (Activity: 513): The post describes a fully local RAG/to",
+      "one_line_takeaway": "属「多模态基座与业界前沿」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ym0tr2/cool_combo_qwen4_35b_kiwixwikipedia/",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-llama",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "llama",
+      "title_en": "llama",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 75%）",
+      "url": "https://www.reddit.com/r/LocalLLaMA/comments/1ymkpxl/llamacpp_v120_released/",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-another-commenter-reported-their-preferre",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "Another commenter reported their preferred llama",
+      "title_en": "Another commenter reported their preferred llama",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]）",
+      "url": "https://latent.space/p/ainews-claude-conjectures/?ainews_item=80",
+      "published_date": "2026-12-18",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    },
+    {
+      "slug": "fold-vlm-infra-amd-vllm-optimizations",
+      "section": "industry",
+      "track": "vlm-infra",
+      "track_label": "VLM/RL底座",
+      "title_zh": "AMD vLLM optimizations",
+      "title_en": "AMD vLLM optimizations",
+      "one_line_takeaway": "属「推理引擎与系统优化」方向的边际/常规增量动态（来源：Latent Space [AINews]，原文报告 63%, 48%）",
+      "url": "https://x.com/vllm_project/status/2133231191285485989",
+      "published_date": "2026-12-17",
+      "venue_or_source": "Latent Space [AINews]",
+      "arxiv_id": ""
+    }
+  ]
+}
